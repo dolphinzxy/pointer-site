@@ -31,6 +31,7 @@ const materials = defineCollection({
 		fileFormat: z.string(),
 		pageCount: z.number().nullable(),
 		textMode: z.enum(['full', 'pdf-image', 'none']),
+		knowledgeTags: z.array(z.string()).default([]),
 	}),
 });
 

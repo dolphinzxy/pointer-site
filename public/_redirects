@@ -1,0 +1,9 @@
+/guide / 301
+/guide/ / 301
+/materials / 301
+/materials/ / 301
+/courses / 301
+/courses/ / 301
+/notes / 301
+/notes/ / 301
+/notes/* /courses/linear-algebra/ 301

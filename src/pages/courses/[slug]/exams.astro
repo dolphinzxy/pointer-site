@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { courses, type Course } from '../../../data/courses';
+
+export function getStaticPaths() {
+	return courses.map((course) => ({
+		params: { slug: course.slug },
+		props: { course },
+	}));
+}
+
+interface Props {
+	course: Course;
+}
+
+const { course } = Astro.props;
+const materials = (await getCollection('materials'))
+	.filter((item) => item.data.courseSlug === course.slug)
+	.sort(
+		(a, b) =>
+			(b.data.year ?? 0) - (a.data.year ?? 0) ||
+			a.data.category.localeCompare(b.data.category, 'zh-CN') ||
+			a.data.title.localeCompare(b.data.title, 'zh-CN'),
+	);
+
+const years = new Map<number | null, typeof materials>();
+const topics = new Map<string, typeof materials>();
+
+for (const item of materials) {
+	const yearGroup = years.get(item.data.year) ?? [];
+	yearGroup.push(item);
+	years.set(item.data.year, yearGroup);
+
+	for (const tag of item.data.knowledgeTags) {
+		const topicGroup = topics.get(tag) ?? [];
+		topicGroup.push(item);
+		topics.set(tag, topicGroup);
+	}
+}
+
+function materialUrl(id: string) {
+	const [, ...parts] = id.split('/');
+	return `/materials/${course.slug}/${parts.join('/')}/`;
+}
+---
+
+<PageLayout title={`${course.name} · 往年试卷`} description={`${course.name}往年试卷。`}>
+	<header class="exam-head">
+		<div class="page-container">
+			<div class="exam-tools">
+				<a class="button" href={`/courses/${course.slug}/`}>复习讲义</a>
+				{course.slug === 'computer-organization' && (
+					<a class="button button--primary" href={`/courses/${course.slug}/quick-reference/`}>
+						开卷速查
+					</a>
+				)}
+			</div>
+			<p class="eyebrow">{course.code}</p>
+			<h1>{course.name}往年试卷</h1>
+		</div>
+	</header>
+
+	<div class="page-container exam-layout">
+		<aside class="exam-toc">
+			<p>分类</p>
+			<a href="#years">按年份</a>
+			{course.examTopics
+				? course.examTopics.map((topic) => (
+						<a class="sub" href={`#topic-${topic.id}`}>{topic.title}</a>
+					))
+				: [...topics.keys()].map((topic) => (
+						<a class="sub" href={`#topic-${encodeURIComponent(topic)}`}>{topic}</a>
+					))}
+		</aside>
+
+		<div class="exam-body">
+			<section id="years">
+				<h2>按年份</h2>
+				<div class="year-list">
+					{[...years.entries()].map(([year, items]) => (
+						<details>
+							<summary>
+								<span>{year ?? '年份未标注'}</span>
+								<small>{items.length}</small>
+							</summary>
+							<div>
+								{items.map((item) => (
+									<a href={materialUrl(item.id)}>
+										<span>{item.data.category}</span>
+										<strong>{item.data.title.split('｜').at(-1)}</strong>
+										<em>打开 →</em>
+									</a>
+								))}
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+
+			<section id="topics">
+				<h2>按知识点</h2>
+				{course.examTopics && course.examTopicPdf ? (
+					<div class="topic-index">
+						{course.examTopics.map((topic) => (
+							<a id={`topic-${topic.id}`} href={`${course.examTopicPdf}#page=${topic.page}`}>
+								<strong>{topic.title}</strong>
+								<em>打开 →</em>
+							</a>
+						))}
+					</div>
+				) : (
+					<div class="topic-groups">
+						{[...topics.entries()]
+							.sort(([a], [b]) => a.localeCompare(b, 'zh-CN'))
+							.map(([topic, items]) => (
+								<details id={`topic-${encodeURIComponent(topic)}`}>
+									<summary>
+										<span>{topic}</span>
+										<small>{items.length}</small>
+									</summary>
+									<div>
+										{items.map((item) => (
+											<a href={materialUrl(item.id)}>
+												<span>{item.data.year ?? '未标注'}</span>
+												<strong>{item.data.category}</strong>
+												<em>打开 →</em>
+											</a>
+										))}
+									</div>
+								</details>
+							))}
+					</div>
+				)}
+			</section>
+		</div>
+	</div>
+</PageLayout>
+
+<style>
+	.exam-head {
+		padding-block: 3rem 4rem;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-tint);
+	}
+	.exam-tools {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.75rem;
+		margin-bottom: 3rem;
+	}
+	.exam-head h1 {
+		max-width: 1040px;
+		margin-bottom: 0;
+		font-size: clamp(3.5rem, 8vw, 6.8rem);
+	}
+	.exam-layout {
+		display: grid;
+		grid-template-columns: 250px minmax(0, 1fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		padding-block: 4.5rem;
+		align-items: start;
+	}
+	.exam-toc {
+		position: sticky;
+		top: 105px;
+		max-height: calc(100vh - 130px);
+		overflow-y: auto;
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+	}
+	.exam-toc p {
+		margin: 0 0 0.7rem;
+		font-size: 18px;
+		font-weight: 800;
+	}
+	.exam-toc a {
+		display: block;
+		padding-block: 0.4rem;
+		color: var(--ink-soft);
+		font-size: 17px;
+		text-decoration: none;
+	}
+	.exam-toc a.sub {
+		padding-left: 1rem;
+		font-size: 16px;
+	}
+	.exam-toc a:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+	.exam-body {
+		min-width: 0;
+	}
+	.exam-body section + section {
+		margin-top: 6rem;
+		padding-top: 4rem;
+		border-top: 1px solid var(--line);
+	}
+	.exam-body h2 {
+		font-size: clamp(2.2rem, 4vw, 3.4rem);
+	}
+	.year-list,
+	.topic-groups {
+		border-top: 2px solid var(--ink);
+	}
+	.topic-index {
+		display: grid;
+		border-top: 2px solid var(--ink);
+	}
+	.topic-index a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1.1rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.topic-index strong {
+		font-family: var(--font-display);
+		font-size: 1.55rem;
+	}
+	.topic-index em {
+		color: var(--accent-dark);
+		font-size: 17px;
+		font-style: normal;
+		font-weight: 700;
+	}
+	details {
+		border-bottom: 1px solid var(--line);
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1rem;
+		cursor: pointer;
+		font-family: var(--font-display);
+		font-size: 1.7rem;
+	}
+	summary small {
+		color: var(--ink-soft);
+		font-family: var(--font-body);
+		font-size: 16px;
+	}
+	details > div {
+		display: grid;
+		padding-bottom: 0.75rem;
+	}
+	details a {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr) auto;
+		gap: 1rem;
+		padding-block: 0.75rem;
+		border-top: 1px solid var(--line);
+		color: var(--ink);
+		text-decoration: none;
+	}
+	details a:hover strong {
+		color: var(--accent-dark);
+	}
+	details a span,
+	details a em {
+		color: var(--ink-soft);
+		font-size: 16px;
+		font-style: normal;
+	}
+	details a strong {
+		font-size: 18px;
+	}
+	details a em {
+		color: var(--accent-dark);
+		font-weight: 700;
+	}
+	@media (max-width: 900px) {
+		.exam-layout {
+			grid-template-columns: 1fr;
+		}
+		.exam-toc {
+			position: static;
+			max-height: none;
+			overflow: visible;
+			order: 2;
+		}
+		.exam-body {
+			order: 1;
+		}
+	}
+	@media (max-width: 560px) {
+		.exam-tools .button {
+			flex: 1 1 100%;
+		}
+		details a {
+			grid-template-columns: 1fr auto;
+		}
+		details a span {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

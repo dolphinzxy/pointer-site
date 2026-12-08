@@ -1,6 +1,6 @@
 ---
 title: "线性代数｜2013Spring-midterm-ans"
-description: "线性代数课程资料，提供网页正文和原始文件阅读。"
+description: "线性代数 期中答案与解析。"
 pubDate: 2026-12-08
 course: "线性代数"
 courseSlug: "linear-algebra"
@@ -12,6 +12,8 @@ previewUrl: "/materials/linear-algebra/2013spring-midterm-ans.pdf"
 fileFormat: "pdf"
 pageCount: 3
 textMode: "full"
+knowledgeTags:
+  - "综合"
 ---
 ## 第 1 页
 

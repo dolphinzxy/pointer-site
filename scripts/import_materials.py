@@ -29,7 +29,7 @@ class CourseSource:
 
 
 COURSES = (
-    CourseSource("computer-organization", "计算机组成原理", COURSE_ROOT / "计算机组成原理" / "Exams", "期末考试"),
+    CourseSource("computer-organization", "计算系统基础Ⅱ", COURSE_ROOT / "计算机组成原理" / "Exams", "期末考试"),
     CourseSource("cryptography", "密码学原理", COURSE_ROOT / "密码学原理" / "Exams", "期末考试"),
     CourseSource("software-engineering", "软件工程与计算2", COURSE_ROOT / "软件工程与计算2" / "Exams", "期末考试"),
     CourseSource("data-structures", "数据结构与算法", COURSE_ROOT / "数据结构与算法" / "Exams", "期末考试"),
@@ -37,6 +37,60 @@ COURSES = (
     CourseSource("linear-algebra", "线性代数", MATH_ROOT / "Finals", "期末考试"),
     CourseSource("linear-algebra", "线性代数", MATH_ROOT / "Mid-Finals", "期中考试"),
 )
+
+TAG_KEYWORDS = {
+    "computer-organization": {
+        "数据表示": ("补码", "浮点", "IEEE", "进制", "编码", "数据表示"),
+        "运算器": ("加法器", "ALU", "运算", "溢出", "乘法", "除法"),
+        "存储系统": ("Cache", "cache", "缓存", "主存", "页表", "虚拟存储", "存储"),
+        "指令系统": ("指令", "寻址", "操作码", "有效地址", "汇编"),
+        "流水线": ("流水线", "冒险", "数据旁路", "CPI", "MIPS"),
+        "I/O": ("中断", "DMA", "I/O", "磁盘", "RAID", "总线"),
+    },
+    "cryptography": {
+        "完美保密": ("完美保密", "Vigen", "Caesar", "一次性密码本"),
+        "分组密码": ("分组密码", "AES", "DES", "工作模式"),
+        "公钥密码": ("RSA", "Diffie", "ElGamal", "公钥", "离散对数"),
+        "哈希与MAC": ("Hash", "哈希", "MAC", "生日攻击", "抗碰撞"),
+        "数字签名": ("签名", "Signature", "认证"),
+        "密码协议": ("协议", "零知识", "挑战", "密钥交换"),
+    },
+    "software-engineering": {
+        "需求工程": ("需求", "用例", "用户需求", "系统需求"),
+        "体系结构": ("体系结构", "Controller", "Service", "Repository", "三层"),
+        "详细设计": ("顺序图", "类图", "控制策略", "详细设计"),
+        "设计模式": ("设计模式", "策略模式", "工厂", "观察者"),
+        "软件测试": ("测试", "覆盖", "圈复杂度", "用例"),
+        "项目管理": ("项目", "进度", "风险", "配置管理"),
+    },
+    "data-structures": {
+        "复杂度": ("复杂度", "时间", "空间", "O("),
+        "线性结构": ("链表", "栈", "队列", "线性表"),
+        "树": ("树", "AVL", "堆", "Huffman", "遍历"),
+        "图": ("图", "Dijkstra", "Prim", "Floyd", "拓扑"),
+        "查找": ("查找", "哈希", "散列", "B-树", "折半"),
+        "排序": ("排序", "归并", "快速排序", "堆排序"),
+        "算法设计": ("算法", "递归", "分治", "动态规划", "贪心"),
+    },
+    "database-systems": {
+        "数据模型": ("数据模型", "三级模式", "两级映像", "DBMS"),
+        "关系代数": ("关系代数", "投影", "选择", "连接", "除法"),
+        "SQL": ("SQL", "SELECT", "GRANT", "REVOKE", "视图"),
+        "数据库设计": ("E-R", "ER", "主码", "外码", "概念模型"),
+        "范式": ("函数依赖", "候选码", "范式", "2NF", "3NF"),
+        "事务与恢复": ("事务", "ACID", "日志", "检查点", "恢复"),
+        "并发控制": ("并发", "锁", "可串行化", "两段锁", "意向锁"),
+        "NoSQL": ("NoSQL", "列族", "图数据库", "文档数据库"),
+    },
+    "linear-algebra": {
+        "行列式": ("行列式", "余子式", "代数余子式", "克拉默"),
+        "矩阵与秩": ("矩阵", "秩", "逆矩阵", "伴随矩阵"),
+        "线性方程组": ("方程组", "基础解系", "通解", "自由元"),
+        "特征值": ("特征值", "特征向量", "对角化", "相似"),
+        "二次型": ("二次型", "正定", "惯性指数", "合同"),
+        "线性空间": ("线性空间", "基", "维数", "坐标", "过渡矩阵"),
+    },
+}
 
 
 def safe_text(value: str) -> str:
@@ -69,6 +123,14 @@ def material_kind(name: str, section: str) -> str:
     if is_midterm:
         return "期中真题"
     return "期末真题"
+
+
+def knowledge_tags(course_slug: str, text: str) -> list[str]:
+    tags = []
+    for tag, words in TAG_KEYWORDS.get(course_slug, {}).items():
+        if any(word.lower() in text.lower() for word in words):
+            tags.append(tag)
+    return tags[:4] or ["综合"]
 
 
 def text_quality(text: str, pages: int) -> tuple[bool, bool]:
@@ -216,7 +278,7 @@ def write_material(
     year = detect_year(source.stem)
     kind = material_kind(source.stem, course.section)
     title = f"{course.name}｜{source.stem}"
-    description = f"{course.name}课程资料，提供网页正文和原始文件阅读。"
+    description = f"{course.name} {kind}。"
     copied_source = public_dir / f"{slug}{suffix}"
     pdf_output = public_dir / f"{slug}.pdf"
     public_dir.mkdir(parents=True, exist_ok=True)
@@ -225,6 +287,7 @@ def write_material(
     body = ""
     pages = None
     text_mode = "none"
+    extracted_plain = ""
     preview_path = pdf_output if suffix == ".pdf" else None
 
     try:
@@ -235,21 +298,30 @@ def write_material(
                 f"/materials/{course.slug}/{slug}",
             )
             text_mode = "pdf-image" if scanned or garbled else "full"
+            with pymupdf.open(source) as document:
+                extracted_plain = "\n".join(page.get_text("text") for page in document)
         elif suffix == ".md":
             body = source.read_text(encoding="utf-8")
+            body = re.sub(r"(?m)^#\s+", "## ", body)
             body = re.sub(r"^>\s*\[!NOTE\]\s*", "> ", body, flags=re.MULTILINE)
+            body = re.sub(r"(?m)^>\s*查看更多复习资料.*$", "", body)
+            body = re.sub(r"(?m)^【\*\*By .*?$\n?", "", body)
             text_mode = "full"
+            extracted_plain = body
         elif suffix == ".docx":
             text = docx_text(source)
             body = paragraphs_to_html(text)
             text_mode = "full" if text.strip() else "none"
+            extracted_plain = text
         elif suffix in {".doc", ".rtf"}:
             text = office.convert_word(source, pdf_output)
             body = paragraphs_to_html(text)
             text_mode = "full" if text.strip() else "pdf-image"
+            extracted_plain = text
         elif suffix == ".ppt":
             body = office.convert_powerpoint(source, pdf_output)
             text_mode = "full" if body.strip() else "pdf-image"
+            extracted_plain = body
         else:
             text_mode = "none"
     except Exception as exc:
@@ -277,14 +349,14 @@ def write_material(
         f"fileFormat: {yaml_string(suffix.lstrip('.'))}",
         f"pageCount: {pages if pages is not None else 'null'}",
         f"textMode: {yaml_string(text_mode)}",
+        "knowledgeTags:",
+        *[f"  - {yaml_string(tag)}" for tag in knowledge_tags(course.slug, source.stem + "\n" + extracted_plain)],
         "---",
         "",
     ]
     markdown = "\n".join(frontmatter)
     if body.strip():
         markdown += body.strip() + "\n"
-    else:
-        markdown += '<p class="material-reader-note">使用页面顶部的原文阅读器查看完整内容。</p>\n'
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / f"{slug}.md").write_text(markdown, encoding="utf-8")
 
@@ -333,6 +405,12 @@ def main() -> None:
             )
     finally:
         office.close()
+
+    topic_index = MATH_ROOT / "线性代数期末复习·按知识点.pdf"
+    if topic_index.exists():
+        topic_target = PUBLIC_ROOT / "linear-algebra" / "topic-index.pdf"
+        topic_target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(topic_index, topic_target)
 
     print(f"Imported {len(records)} materials")
     for course in dict.fromkeys(record["course"] for record in records):

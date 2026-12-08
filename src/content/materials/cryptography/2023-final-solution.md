@@ -1,6 +1,6 @@
 ---
 title: "密码学原理｜2023-Final-Solution"
-description: "密码学原理课程资料，提供网页正文和原始文件阅读。"
+description: "密码学原理 期末答案与解析。"
 pubDate: 2026-12-08
 course: "密码学原理"
 courseSlug: "cryptography"
@@ -12,6 +12,10 @@ previewUrl: ""
 fileFormat: "docx"
 pageCount: null
 textMode: "full"
+knowledgeTags:
+  - "公钥密码"
+  - "哈希与MAC"
+  - "数字签名"
 ---
 <div class="paper-text">
 <p>期末考试</p>

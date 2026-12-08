@@ -1,6 +1,6 @@
 ---
 title: "线性代数｜历年期末卷教材相关题目"
-description: "线性代数课程资料，提供网页正文和原始文件阅读。"
+description: "线性代数 期末真题。"
 pubDate: 2026-12-08
 course: "线性代数"
 courseSlug: "linear-algebra"
@@ -12,6 +12,11 @@ previewUrl: "/materials/linear-algebra/material.pdf"
 fileFormat: "pdf"
 pageCount: 11
 textMode: "full"
+knowledgeTags:
+  - "行列式"
+  - "矩阵与秩"
+  - "线性方程组"
+  - "特征值"
 ---
 ## 第 1 页
 

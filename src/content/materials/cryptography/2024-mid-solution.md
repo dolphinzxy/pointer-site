@@ -1,6 +1,6 @@
 ---
 title: "密码学原理｜2024-Mid-Solution"
-description: "密码学原理课程资料，提供网页正文和原始文件阅读。"
+description: "密码学原理 期中答案与解析。"
 pubDate: 2026-12-08
 course: "密码学原理"
 courseSlug: "cryptography"
@@ -12,6 +12,10 @@ previewUrl: "/materials/cryptography/2024-mid-solution.pdf"
 fileFormat: "pdf"
 pageCount: 18
 textMode: "full"
+knowledgeTags:
+  - "完美保密"
+  - "分组密码"
+  - "公钥密码"
 ---
 ## 第 1 页
 

@@ -1,0 +1,228 @@
+---
+import katex from 'katex';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { getCourse } from '../../../data/courses';
+
+export function getStaticPaths() {
+	return [{ params: { slug: 'computer-organization' } }];
+}
+
+const course = getCourse('computer-organization');
+
+if (!course) {
+	throw new Error('Missing course: computer-organization');
+}
+
+const groups = [
+	{
+		id: 'performance',
+		title: '系统性能',
+		items: [
+			['CPU 时间', String.raw`T_{\mathrm{CPU}}=\frac{IC\times CPI}{f}`],
+			['MIPS', String.raw`\mathrm{MIPS}=\frac{f}{CPI\times 10^6}`],
+			['平均 CPI', String.raw`CPI=\sum_i p_i\,CPI_i`],
+			['加速比', String.raw`S=\frac{T_{\mathrm{old}}}{T_{\mathrm{new}}}`],
+		],
+	},
+	{
+		id: 'representation',
+		title: '数据表示',
+		items: [
+			['补码范围', String.raw`-2^{n-1}\leq x\leq 2^{n-1}-1`],
+			['补码减法', String.raw`A-B=A+\overline B+1`],
+			['IEEE 754', String.raw`(-1)^S(1.F)2^{E-127}`],
+			['规格化最小正数', String.raw`2^{-126}`],
+		],
+	},
+	{
+		id: 'arithmetic',
+		title: '运算器',
+		items: [
+			['全加器进位', String.raw`C_{\mathrm{out}}=XY+(X\oplus Y)C_{\mathrm{in}}`],
+			['和位', String.raw`F=X\oplus Y\oplus C_{\mathrm{in}}`],
+			['串行进位延迟', String.raw`T_n\approx nT_{\mathrm{carry}}`],
+			['先行进位', String.raw`C_i=G_i+P_iC_{i-1}`],
+		],
+	},
+	{
+		id: 'cache',
+		title: '存储层次',
+		items: [
+			['平均访存时间', String.raw`\mathrm{AMAT}=T_{\mathrm{hit}}+mT_{\mathrm{miss}}`],
+			['多级 Cache', String.raw`\mathrm{AMAT}=T_1+p_1T_2+p_1p_2T_3`],
+			['组数', String.raw`S=\frac{C}{B\times W}`],
+			['地址划分', String.raw`\text{Address}=\text{Tag}+\text{Set}+\text{Offset}`],
+		],
+	},
+	{
+		id: 'pipeline',
+		title: '指令与流水线',
+		items: [
+			['有效地址', String.raw`EA=\text{Disp}+R_{\mathrm{index}}`],
+			['流水线周期', String.raw`T=(k+n-1)T_{\mathrm{clk}}`],
+			['吞吐率', String.raw`TP=\frac{n}{T}`],
+			['加速比', String.raw`S=\frac{nk}{k+n-1}`],
+		],
+	},
+	{
+		id: 'storage',
+		title: '磁盘与 RAID',
+		items: [
+			['平均旋转延迟', String.raw`\frac{60}{2R}`],
+			['访问时间', String.raw`T_{\mathrm{access}}=T_s+T_r+T_t`],
+			['RAID 1 容量', String.raw`C=\frac12\sum C_i`],
+			['RAID 5 容量', String.raw`C=(N-1)C_{\mathrm{disk}}`],
+		],
+	},
+	{
+		id: 'io',
+		title: 'I/O',
+		items: [
+			['每秒中断次数', String.raw`N=\frac{\text{传输率}}{\text{每次传输字节数}}`],
+			['I/O 时间占比', String.raw`P=\frac{N\,C_{\mathrm{ISR}}}{f}`],
+			['DMA', String.raw`\text{CPU 只设置块地址、长度和方向}`],
+			['中断优先级', String.raw`\text{优先级越高，越先获得响应}`],
+		],
+	},
+].map((group) => ({
+	...group,
+	items: group.items.map(([label, latex]) => ({
+		label,
+		html: katex.renderToString(latex, { displayMode: true, throwOnError: false }),
+	})),
+}));
+---
+
+<PageLayout title="计算系统基础Ⅱ · 开卷速查" description="计算系统基础Ⅱ开卷速查。">
+	<header class="cheat-head">
+		<div class="page-container">
+			<div class="cheat-tools">
+				<a class="button button--primary" href="/courses/computer-organization/">返回讲义</a>
+				<a class="button" href="/courses/computer-organization/exams/">往年试卷</a>
+			</div>
+			<p class="eyebrow">{course.code}</p>
+			<h1>开卷速查</h1>
+		</div>
+	</header>
+
+	<div class="page-container cheat-layout">
+		<aside class="cheat-toc">
+			<p>公式分类</p>
+			{groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+		</aside>
+		<article>
+			{groups.map((group) => (
+				<section id={group.id}>
+					<h2>{group.title}</h2>
+					<div class="formula-grid">
+						{group.items.map((item) => (
+							<div class="formula-card">
+								<h3>{item.label}</h3>
+								<Fragment set:html={item.html} />
+							</div>
+						))}
+					</div>
+				</section>
+			))}
+		</article>
+	</div>
+</PageLayout>
+
+<style>
+	.cheat-head {
+		padding-block: 3rem 4rem;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-tint);
+	}
+	.cheat-tools {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.75rem;
+		margin-bottom: 3rem;
+	}
+	.cheat-head h1 {
+		margin: 0;
+		font-size: clamp(3.7rem, 9vw, 7rem);
+	}
+	.cheat-layout {
+		display: grid;
+		grid-template-columns: 230px minmax(0, 1fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		padding-block: 4.5rem;
+		align-items: start;
+	}
+	.cheat-toc {
+		position: sticky;
+		top: 105px;
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+	}
+	.cheat-toc p {
+		font-size: 18px;
+		font-weight: 800;
+	}
+	.cheat-toc a {
+		display: block;
+		padding-block: 0.45rem;
+		color: var(--ink-soft);
+		font-size: 17px;
+		text-decoration: none;
+	}
+	.cheat-toc a:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+	article {
+		min-width: 0;
+	}
+	article section + section {
+		margin-top: 5rem;
+		padding-top: 4rem;
+		border-top: 1px solid var(--line);
+	}
+	article h2 {
+		font-size: clamp(2rem, 4vw, 3.2rem);
+	}
+	.formula-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.formula-card {
+		min-width: 0;
+		padding: 1.35rem;
+		border: 1px solid var(--line);
+		background: var(--paper-strong);
+	}
+	.formula-card h3 {
+		font-family: var(--font-body);
+		font-size: 19px;
+	}
+	.formula-card :global(.katex-display) {
+		margin: 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+		padding-top: 0.4rem;
+	}
+	@media (max-width: 900px) {
+		.cheat-layout {
+			grid-template-columns: 1fr;
+		}
+		.cheat-toc {
+			position: static;
+			order: 2;
+		}
+		article {
+			order: 1;
+		}
+	}
+	@media (max-width: 620px) {
+		.formula-grid {
+			grid-template-columns: 1fr;
+		}
+		.cheat-tools .button {
+			flex: 1 1 100%;
+		}
+	}
+</style>

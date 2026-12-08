@@ -1,339 +1,74 @@
 ---
-import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { courses } from '../data/courses';
-
-const materials = await getCollection('materials');
-const materialCounts = new Map(
-	courses.map((course) => [
-		course.slug,
-		materials.filter((item) => item.data.courseSlug === course.slug).length,
-	]),
-);
 ---
 
-<PageLayout title={`${SITE_TITLE} · 课程复习与真题资料库`} description={SITE_DESCRIPTION}>
-	<section class="hero">
-		<div class="page-container hero-grid">
-			<div class="hero-copy" data-enter>
-				<p class="eyebrow">Pointer / Study archive</p>
-				<h1>课程复习与历年真题资料库</h1>
-				<p class="hero-lede">
-					六门课程，{materials.length} 份期中、期末与答案资料。每份试卷都有独立网页，可以从课程目录直接跳转阅读。
-				</p>
-				<div class="hero-actions">
-					<a class="button button--primary" href="#courses">按课程复习 <span aria-hidden="true">↓</span></a>
-					<a class="button" href="/materials">浏览试题档案 <span aria-hidden="true">→</span></a>
-				</div>
-			</div>
-			<div class="hero-index" aria-label="课程目录">
-				{courses.map((course, index) => (
-					<a href={`/courses/${course.slug}/`}>
-						<span>{String(index + 1).padStart(2, '0')}</span>
-						<strong>{course.name}</strong>
-						<em>{materialCounts.get(course.slug) ?? 0} 份</em>
-					</a>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<section class="section course-section" id="courses">
+<PageLayout title="Pointer · 课程" description="Pointer 的课程入口。">
+	<header class="home-head">
 		<div class="page-container">
-			<header class="section-head">
-				<p class="eyebrow">Courses</p>
-				<h2>六门课程，六条复习路线</h2>
-				<p>先看课程知识结构，再按年份打开真题、答案和解析。</p>
-			</header>
-			<div class="course-grid">
-				{courses.map((course, index) => (
-					<a class="course-card" href={`/courses/${course.slug}/`}>
-						<span class="course-number">{String(index + 1).padStart(2, '0')}</span>
-						<div>
-							<p class="course-code">{course.code}</p>
-							<h3>{course.name}</h3>
-							<p>{course.intro}</p>
-						</div>
-						<footer>
-							<span>{materialCounts.get(course.slug) ?? 0} 份资料</span>
-							<span aria-hidden="true">打开课程 →</span>
-						</footer>
-					</a>
-				))}
-			</div>
+			<h1>课程</h1>
 		</div>
-	</section>
-
-	<section class="section workflow-section">
-		<div class="page-container workflow-grid">
-			<header class="section-head">
-				<p class="eyebrow">Reading flow</p>
-				<h2>打开资料只需三步</h2>
-				<p>不用下载整个压缩包，也不需要在文件夹里来回寻找。</p>
-			</header>
-			<ol class="steps">
-				<li>
-					<span>01</span>
-					<div><h3>选择课程</h3><p>从知识结构和年份两个方向找到复习范围。</p></div>
-				</li>
-				<li>
-					<span>02</span>
-					<div><h3>打开试卷</h3><p>每份题目、答案和解析都有独立的 HTML 阅读页。</p></div>
-				</li>
-				<li>
-					<span>03</span>
-					<div><h3>对照阅读</h3><p>网页正文用于搜索，原始 PDF 用于核对公式、图形与排版。</p></div>
-				</li>
-			</ol>
-		</div>
-	</section>
-
-	<section class="section archive-section">
-		<div class="page-container archive-grid">
-			<div>
-				<p class="eyebrow">Exam archive</p>
-				<h2>从课程进入试卷档案</h2>
-				<p>
-					数据库、数据结构、软件工程、计算机组成原理、密码学和线性代数的期中、期末与答案资料已经统一归档。
-				</p>
-				<a class="button button--primary" href="/materials">打开全部资料 <span aria-hidden="true">→</span></a>
-			</div>
-			<div class="archive-facts">
-				<div><strong>{materials.length}</strong><span>份资料</span></div>
-				<div><strong>{courses.length}</strong><span>门课程</span></div>
-				<div><strong>HTML</strong><span>直接跳转阅读</span></div>
-			</div>
+	</header>
+	<section class="home-courses">
+		<div class="page-container">
+			{courses.map((course, index) => (
+				<a href={`/courses/${course.slug}/`}>
+					<span>{String(index + 1).padStart(2, '0')}</span>
+					<h2>{course.name}</h2>
+					<strong aria-hidden="true">→</strong>
+				</a>
+			))}
 		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.hero {
-		padding-block: clamp(3.25rem, 6vw, 5.5rem);
-		border-bottom: 1px solid var(--line);
+	.home-head {
+		padding-block: clamp(4rem, 8vw, 7rem) 2rem;
 	}
-	.hero-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
-		gap: clamp(2rem, 6vw, 6rem);
-		align-items: end;
+	.home-head h1 {
+		margin: 0;
+		font-size: clamp(4.5rem, 12vw, 10rem);
+		line-height: 0.9;
 	}
-	.hero-copy h1 {
-		max-width: 820px;
-		font-size: clamp(3.45rem, 6.6vw, 6rem);
-		letter-spacing: -0.055em;
+	.home-courses {
+		padding-bottom: 6rem;
 	}
-	.hero-lede {
-		max-width: 720px;
-		margin: 1.4rem 0 0;
-		color: var(--ink-soft);
-		font-size: clamp(1.15rem, 2vw, 1.4rem);
-	}
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.8rem;
-		margin-top: 2rem;
-	}
-	.hero-index {
+	.home-courses .page-container {
 		border-top: 2px solid var(--ink);
 	}
-	.hero-index a {
+	.home-courses a {
 		display: grid;
-		grid-template-columns: 2.2rem 1fr auto;
-		gap: 1rem;
-		align-items: baseline;
-		padding: 1rem 0;
-		border-bottom: 1px solid var(--line);
-		color: var(--ink);
-		text-decoration: none;
-	}
-	.hero-index a:hover strong {
-		color: var(--accent-dark);
-	}
-	.hero-index span,
-	.hero-index em {
-		color: var(--ink-soft);
-		font-size: 16px;
-		font-style: normal;
-	}
-	.hero-index strong {
-		font-size: 20px;
-	}
-	.section {
-		padding-block: clamp(4.5rem, 9vw, 8rem);
-		border-bottom: 1px solid var(--line);
-	}
-	.section-head {
-		max-width: 820px;
-		margin-bottom: 3rem;
-	}
-	.section-head p:last-child {
-		max-width: 680px;
-		margin-bottom: 0;
-		color: var(--ink-soft);
-	}
-	.course-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: 4rem minmax(0, 1fr) auto;
 		gap: 1.25rem;
-	}
-	.course-card {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 1rem 1.5rem;
-		min-height: 320px;
-		padding: clamp(1.5rem, 3vw, 2.2rem);
-		border: 1px solid var(--line);
-		background: var(--paper-strong);
-		color: var(--ink);
-		text-decoration: none;
-		transition:
-			transform 180ms ease,
-			border-color 180ms ease;
-	}
-	.course-card:hover {
-		transform: translateY(-3px);
-		border-color: var(--accent);
-	}
-	.course-number {
-		color: var(--accent);
-		font-family: var(--font-display);
-		font-size: 2rem;
-		line-height: 1;
-	}
-	.course-code {
-		margin: 0 0 0.35rem;
-		color: var(--accent-dark);
-		font-size: 16px;
-		font-weight: 800;
-		letter-spacing: 0.1em;
-	}
-	.course-card h3 {
-		font-size: clamp(1.65rem, 3vw, 2.35rem);
-	}
-	.course-card p {
-		color: var(--ink-soft);
-		font-size: 18px;
-	}
-	.course-card footer {
-		grid-column: 1 / -1;
-		display: flex;
-		align-self: end;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-top: 1.2rem;
-		border-top: 1px solid var(--line);
-		font-size: 17px;
-		font-weight: 700;
-	}
-	.workflow-section {
-		background: var(--paper-tint);
-	}
-	.workflow-grid {
-		display: grid;
-		grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
-		gap: clamp(2rem, 6vw, 6rem);
-		align-items: start;
-	}
-	.steps {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		border-top: 2px solid var(--ink);
-	}
-	.steps li {
-		display: grid;
-		grid-template-columns: 4rem 1fr;
-		gap: 1.25rem;
-		padding-block: 1.6rem;
-		border-bottom: 1px solid var(--line);
-	}
-	.steps li > span {
-		color: var(--accent);
-		font-family: var(--font-display);
-		font-size: 1.7rem;
-	}
-	.steps h3,
-	.steps strong {
-		display: block;
-		margin: 0 0 0.35rem;
-		font-family: var(--font-display);
-		font-size: 1.45rem;
-	}
-	.steps p {
-		margin: 0;
-		color: var(--ink-soft);
-		font-size: 18px;
-	}
-	.archive-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(300px, 0.7fr);
-		gap: clamp(2rem, 7vw, 7rem);
 		align-items: center;
+		padding-block: clamp(1.1rem, 2.6vw, 1.8rem);
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
+		text-decoration: none;
 	}
-	.archive-grid p:not(.eyebrow) {
-		max-width: 660px;
-		color: var(--ink-soft);
+	.home-courses a:hover h2 {
+		color: var(--accent-dark);
 	}
-	.archive-facts {
-		display: grid;
-		gap: 1px;
-		border: 1px solid var(--line);
-		background: var(--line);
-	}
-	.archive-facts div {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 1.2rem 1.4rem;
-		background: var(--paper-strong);
-	}
-	.archive-facts strong {
+	.home-courses span,
+	.home-courses strong {
+		color: var(--accent);
 		font-family: var(--font-display);
-		font-size: 2.4rem;
+		font-size: 1.8rem;
+		font-weight: 500;
 	}
-	.archive-facts span {
-		color: var(--ink-soft);
-		font-size: 18px;
-	}
-	[data-enter] {
-		animation: enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-	}
-	@keyframes enter {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-	@media (max-width: 880px) {
-		.hero-grid,
-		.workflow-grid,
-		.archive-grid {
-			grid-template-columns: 1fr;
-		}
-		.course-grid {
-			grid-template-columns: 1fr;
-		}
-		.hero-index {
-			max-width: 620px;
-		}
+	.home-courses h2 {
+		margin: 0;
+		font-size: clamp(2rem, 4.6vw, 3.8rem);
 	}
 	@media (max-width: 560px) {
-		.course-card {
-			min-height: auto;
+		.home-courses a {
+			grid-template-columns: 2.6rem 1fr auto;
+			gap: 0.75rem;
 		}
-		.course-card footer {
-			flex-direction: column;
-		}
-		.steps li {
-			grid-template-columns: 3rem 1fr;
+		.home-courses span,
+		.home-courses strong {
+			font-size: 1.35rem;
 		}
 	}
 </style>

@@ -12,6 +12,8 @@ export interface Course {
 	intro: string;
 	sourceUrl: string;
 	topics: CourseTopic[];
+	examTopicPdf?: string;
+	examTopics?: Array<CourseTopic & { page: number }>;
 }
 
 export const courses: Course[] = [
@@ -68,8 +70,8 @@ export const courses: Course[] = [
 	},
 	{
 		slug: 'computer-organization',
-		name: '计算机组成原理',
-		shortName: '计组',
+		name: '计算系统基础Ⅱ',
+		shortName: '计算系统',
 		code: 'CO',
 		intro: '从数据表示与运算器出发，理解存储层次、指令系统、CPU 和 I/O。',
 		sourceUrl: 'https://eaglecoder.cn/notes/final-review/systems/',
@@ -112,6 +114,15 @@ export const courses: Course[] = [
 			{ id: 'eigenvalues', title: '特征值与对角化', summary: '区分代数重数和几何重数，判断相似与正交对角化。' },
 			{ id: 'quadratic-forms', title: '实二次型', summary: '使用配方、正交变换和顺序主子式判断标准形与正定性。' },
 			{ id: 'vector-spaces', title: '线性空间、基与坐标', summary: '掌握基、维数、坐标和过渡矩阵的方向。' },
+		],
+		examTopicPdf: '/materials/linear-algebra/topic-index.pdf',
+		examTopics: [
+			{ id: 'determinant', title: '第 1 章 行列式', summary: '', page: 1 },
+			{ id: 'matrix', title: '第 2 章 矩阵与向量', summary: '', page: 4 },
+			{ id: 'systems', title: '第 3 章 线性方程组', summary: '', page: 14 },
+			{ id: 'eigen', title: '第 4 章 特征值与对角化', summary: '', page: 20 },
+			{ id: 'quadratic', title: '第 5 章 二次型', summary: '', page: 40 },
+			{ id: 'space', title: '第 6 章 线性空间', summary: '', page: 51 },
 		],
 	},
 ];

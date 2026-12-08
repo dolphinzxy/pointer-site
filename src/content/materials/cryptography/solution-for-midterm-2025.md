@@ -1,6 +1,6 @@
 ---
 title: "密码学原理｜Solution for Midterm 2025"
-description: "密码学原理课程资料，提供网页正文和原始文件阅读。"
+description: "密码学原理 期中答案与解析。"
 pubDate: 2026-12-08
 course: "密码学原理"
 courseSlug: "cryptography"
@@ -12,6 +12,9 @@ previewUrl: "/materials/cryptography/solution-for-midterm-2025.pdf"
 fileFormat: "pdf"
 pageCount: 16
 textMode: "full"
+knowledgeTags:
+  - "完美保密"
+  - "密码协议"
 ---
 ## 第 1 页
 

@@ -39,7 +39,6 @@ npm run preview
 
 构建产物位于 `dist/`。部署前请把 `astro.config.mjs` 中的 `site` 改为最终的网站域名。
 
-更完整的修改说明见 [使用说明.md](./使用说明.md)。
 
 ## 部署到 Cloudflare Pages
 

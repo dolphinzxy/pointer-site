@@ -1,6 +1,6 @@
 ---
 title: "密码学原理｜2021-Final-Solution"
-description: "密码学原理课程资料，提供网页正文和原始文件阅读。"
+description: "密码学原理 期末答案与解析。"
 pubDate: 2026-12-08
 course: "密码学原理"
 courseSlug: "cryptography"
@@ -12,6 +12,10 @@ previewUrl: "/materials/cryptography/2021-final-solution.pdf"
 fileFormat: "pdf"
 pageCount: 3
 textMode: "full"
+knowledgeTags:
+  - "分组密码"
+  - "公钥密码"
+  - "数字签名"
 ---
 ## 第 1 页
 

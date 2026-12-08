@@ -1,6 +1,6 @@
 ---
 title: "软件工程与计算2｜NJU-软工-真题-期末解析"
-description: "软件工程与计算2课程资料，提供网页正文和原始文件阅读。"
+description: "软件工程与计算2 期末答案与解析。"
 pubDate: 2026-12-08
 course: "软件工程与计算2"
 courseSlug: "software-engineering"
@@ -12,6 +12,11 @@ previewUrl: "/materials/software-engineering/nju.pdf"
 fileFormat: "pdf"
 pageCount: 66
 textMode: "full"
+knowledgeTags:
+  - "需求工程"
+  - "体系结构"
+  - "详细设计"
+  - "设计模式"
 ---
 ## 第 1 页
 

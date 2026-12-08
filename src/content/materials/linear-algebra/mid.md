@@ -1,6 +1,6 @@
 ---
 title: "线性代数｜mid"
-description: "线性代数课程资料，提供网页正文和原始文件阅读。"
+description: "线性代数 期中真题。"
 pubDate: 2026-12-08
 course: "线性代数"
 courseSlug: "linear-algebra"
@@ -12,6 +12,8 @@ previewUrl: ""
 fileFormat: "docx"
 pageCount: null
 textMode: "full"
+knowledgeTags:
+  - "综合"
 ---
 <div class="paper-text">
 <p>24秋</p>
