@@ -15,4 +15,23 @@ const notes = defineCollection({
 	}),
 });
 
-export const collections = { notes };
+const materials = defineCollection({
+	loader: glob({ base: './src/content/materials', pattern: '**/*.md' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		course: z.string(),
+		courseSlug: z.string(),
+		category: z.string(),
+		year: z.number().nullable(),
+		originalName: z.string(),
+		fileUrl: z.string(),
+		previewUrl: z.string(),
+		fileFormat: z.string(),
+		pageCount: z.number().nullable(),
+		textMode: z.enum(['full', 'pdf-image', 'none']),
+	}),
+});
+
+export const collections = { notes, materials };

@@ -1,18 +1,16 @@
 ---
-import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
 <header>
-	<nav>
-		<h2>
-			<a href="/" aria-label={`${SITE_TITLE} 首页`}>{SITE_TITLE}<span>.</span></a>
-		</h2>
-		<div class="internal-links">
+	<div class="page-container header-inner">
+		<a class="brand" href="/" aria-label="Pointer 首页">Pointer<span>.</span></a>
+		<nav aria-label="主导航">
 			<HeaderLink href="/">首页</HeaderLink>
-			<HeaderLink href="/notes">课程笔记</HeaderLink>
-			<HeaderLink href="/about">关于</HeaderLink>
-		</div>
+			<HeaderLink href="/courses">课程</HeaderLink>
+			<HeaderLink href="/materials">试题档案</HeaderLink>
+			<HeaderLink href="/guide">使用说明</HeaderLink>
+		</nav>
 		<a
 			class="github-link"
 			href="https://github.com/dolphinzxy"
@@ -21,72 +19,85 @@ import HeaderLink from './HeaderLink.astro';
 		>
 			GitHub <span aria-hidden="true">↗</span>
 		</a>
-	</nav>
+	</div>
 </header>
+
 <style>
 	header {
 		position: sticky;
 		top: 0;
-		z-index: 20;
-		padding: 0 1.25rem;
-		background: rgba(255, 255, 255, 0.9);
-		border-bottom: 1px solid rgb(var(--gray-light));
+		z-index: 30;
+		border-bottom: 1px solid var(--line);
+		background: color-mix(in srgb, var(--paper) 96%, transparent);
 		backdrop-filter: blur(14px);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1.1rem;
+	.header-inner {
+		display: flex;
+		min-height: 76px;
+		align-items: center;
+		gap: 2rem;
 	}
-
-	h2 a,
-	h2 a.active {
+	.brand {
+		flex: 0 0 auto;
+		color: var(--ink);
+		font-family: var(--font-display);
+		font-size: 1.55rem;
+		font-weight: 600;
+		letter-spacing: -0.04em;
 		text-decoration: none;
 	}
-	h2 a span {
+	.brand span {
 		color: var(--accent);
 	}
 	nav {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-		max-width: 1120px;
-		min-height: 68px;
-		margin: 0 auto;
-	}
-	nav a {
-		padding: 0.55rem 0.15rem;
-		color: var(--black);
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		color: var(--accent);
-	}
-	.internal-links {
-		display: flex;
-		gap: 1.25rem;
+		gap: 1.6rem;
 		margin-left: auto;
 	}
-	.github-link {
-		font-size: 0.88rem;
+	nav :global(a) {
+		padding: 0.35rem 0;
+		color: var(--ink);
+		font-size: 18px;
 		font-weight: 700;
+		text-decoration: none;
 	}
-	@media (max-width: 720px) {
-		header {
-			padding: 0 1rem;
+	nav :global(a:hover),
+	nav :global(a.active) {
+		color: var(--accent-dark);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 8px;
+	}
+	.github-link {
+		flex: 0 0 auto;
+		color: var(--ink-soft);
+		font-size: 17px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.github-link:hover {
+		color: var(--accent-dark);
+	}
+	@media (max-width: 900px) {
+		.header-inner {
+			flex-wrap: wrap;
+			gap: 0.6rem 1.25rem;
+			padding-block: 0.8rem;
 		}
 		nav {
-			flex-wrap: wrap;
-			gap: 0.4rem 1rem;
-			padding: 0.7rem 0;
-		}
-		.internal-links {
 			order: 3;
 			width: 100%;
 			justify-content: space-between;
-			margin: 0;
+			gap: 0.75rem;
+			overflow-x: auto;
 		}
+		nav :global(a) {
+			font-size: 17px;
+			white-space: nowrap;
+		}
+	}
+	@media (max-width: 560px) {
 		.github-link {
 			display: none;
 		}

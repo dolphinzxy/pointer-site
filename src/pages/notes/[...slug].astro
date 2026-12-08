@@ -13,9 +13,9 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'notes'>;
 
 const note = Astro.props;
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
 ---
 
-<NoteLayout {...note.data}>
+<NoteLayout {...note.data} headings={headings}>
 	<Content />
 </NoteLayout>

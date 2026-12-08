@@ -1,0 +1,52 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import MaterialLayout from '../../../layouts/MaterialLayout.astro';
+
+export async function getStaticPaths() {
+	const materials = await getCollection('materials');
+	return materials.map((entry) => {
+		const [courseSlug, ...slugParts] = entry.id.split('/');
+		const slug = slugParts.join('/');
+		const siblings = materials
+			.filter((item) => item.data.courseSlug === entry.data.courseSlug)
+			.sort(
+				(a, b) =>
+					(b.data.year ?? 0) - (a.data.year ?? 0) ||
+					a.data.category.localeCompare(b.data.category, 'zh-CN') ||
+					a.data.title.localeCompare(b.data.title, 'zh-CN'),
+			)
+			.map((item) => {
+				const [, ...parts] = item.id.split('/');
+				return {
+					title: item.data.title,
+					href: `/materials/${item.data.courseSlug}/${parts.join('/')}/`,
+					category: item.data.category,
+					year: item.data.year,
+					current: item.id === entry.id,
+				};
+			});
+		return {
+			params: { course: courseSlug, slug },
+			props: { entry, siblings },
+		};
+	});
+}
+
+interface Props {
+	entry: CollectionEntry<'materials'>;
+	siblings: {
+		title: string;
+		href: string;
+		category: string;
+		year: number | null;
+		current?: boolean;
+	}[];
+}
+
+const { entry, siblings } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<MaterialLayout entry={entry.data} siblings={siblings}>
+	<Content />
+</MaterialLayout>

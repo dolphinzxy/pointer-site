@@ -1,0 +1,320 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getCourse } from '../data/courses';
+
+interface Sibling {
+	title: string;
+	href: string;
+	category: string;
+	year: number | null;
+	current?: boolean;
+}
+
+interface Props {
+	entry: CollectionEntry<'materials'>['data'];
+	siblings: Sibling[];
+}
+
+const { entry, siblings } = Astro.props;
+const course = getCourse(entry.courseSlug);
+const displayTitle = entry.year ? `${entry.year} ${entry.category}` : entry.originalName.replace(/\.[^.]+$/, '');
+const groupedSiblings = siblings.reduce<Record<string, Sibling[]>>((groups, item) => {
+	(groups[item.category] ??= []).push(item);
+	return groups;
+}, {});
+---
+
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+	<head>
+		<BaseHead title={`${entry.title} · Pointer`} description={entry.description} />
+		<meta name="page-type" content="software" />
+		<meta name="site-kind" content="software" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">跳到正文</a>
+		<Header />
+		<main id="main">
+			<header class="material-head">
+				<div class="page-container">
+					<nav class="breadcrumb" aria-label="面包屑">
+						<a href="/courses">课程</a>
+						<span>/</span>
+						<a href={`/courses/${entry.courseSlug}/`}>{entry.course}</a>
+					</nav>
+					<p class="eyebrow">{entry.category} / {entry.year ?? '年份未标注'}</p>
+					<h1>{displayTitle}</h1>
+					<div class="material-facts">
+						<span>{entry.course}</span>
+						<span>{entry.pageCount ? `${entry.pageCount} 页` : entry.fileFormat.toUpperCase()}</span>
+						<span>{entry.originalName}</span>
+					</div>
+					<div class="material-actions">
+						{entry.previewUrl && (
+							<a class="button button--primary" href={entry.previewUrl} target="_blank" rel="noopener">
+								打开原文阅读器 ↗
+							</a>
+						)}
+						<a class="button" href={entry.fileUrl} download>
+							下载原始文件
+						</a>
+					</div>
+				</div>
+			</header>
+
+			<div class="page-container material-layout">
+				<aside class="material-toc">
+					<a class="back-link" href={`/courses/${entry.courseSlug}/`}>← 返回{course?.shortName ?? entry.course}</a>
+					<p>课程资料</p>
+					{Object.entries(groupedSiblings).map(([category, items]) => (
+						<details open={category.includes(entry.category.replace(/(期中|期末)/, ''))}>
+							<summary>{category}<span>{items.length}</span></summary>
+							<div>
+								{items.map((item) => (
+									<a class:list={{ current: item.current }} href={item.href}>
+										<span>{item.year ?? '未标注'}</span>
+										<strong>{item.title.split('｜').at(-1)}</strong>
+									</a>
+								))}
+							</div>
+						</details>
+					))}
+				</aside>
+
+				<article class="material-body">
+					{entry.previewUrl && (
+						<section class="reader-section" aria-labelledby="reader-title">
+							<h2 id="reader-title">原文阅读器</h2>
+							<div class="pdf-frame">
+								<iframe
+									src={`${entry.previewUrl}#view=FitH`}
+									title={`${entry.title} 原文阅读器`}
+									loading="lazy"
+								></iframe>
+							</div>
+						</section>
+					)}
+
+					<section class:list={['reader-section', 'text-reader']} aria-labelledby="text-title">
+						<h2 id="text-title">网页正文</h2>
+						<div class="article-body">
+							<slot />
+						</div>
+					</section>
+				</article>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.material-head {
+		padding-block: 3.5rem 4.5rem;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-tint);
+	}
+	.breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		align-items: center;
+		margin-bottom: 2rem;
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.breadcrumb a {
+		text-decoration: none;
+	}
+	.breadcrumb a:hover {
+		text-decoration: underline;
+	}
+	.material-head h1 {
+		max-width: 1000px;
+		margin-bottom: 1.2rem;
+		font-size: clamp(3rem, 7vw, 6rem);
+	}
+	.material-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem 1.2rem;
+		color: var(--ink-soft);
+		font-size: 17px;
+	}
+	.material-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 2rem;
+	}
+	.material-layout {
+		display: grid;
+		grid-template-columns: minmax(230px, 0.28fr) minmax(0, 0.72fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		padding-block: 4rem 2rem;
+		align-items: start;
+	}
+	.material-toc {
+		position: sticky;
+		top: 105px;
+		max-height: calc(100vh - 130px);
+		overflow-y: auto;
+		padding-right: 0.5rem;
+	}
+	.back-link {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		color: var(--ink);
+		font-size: 18px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.back-link:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+	.material-toc > p {
+		margin-bottom: 0.6rem;
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+		font-size: 18px;
+		font-weight: 800;
+	}
+	.material-toc details {
+		border-bottom: 1px solid var(--line);
+	}
+	.material-toc summary {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 0.8rem;
+		cursor: pointer;
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.material-toc summary span {
+		color: var(--ink-soft);
+	}
+	.material-toc details > div {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0.1rem 0 0.8rem 0.8rem;
+	}
+	.material-toc details a {
+		display: grid;
+		grid-template-columns: 4.2rem 1fr;
+		gap: 0.65rem;
+		padding: 0.42rem 0.5rem;
+		color: var(--ink-soft);
+		font-size: 16px;
+		line-height: 1.45;
+		text-decoration: none;
+	}
+	.material-toc details a:hover,
+	.material-toc details a.current {
+		background: var(--paper-strong);
+		color: var(--accent-dark);
+	}
+	.material-toc details a strong {
+		font-weight: 600;
+	}
+	.material-body {
+		min-width: 0;
+	}
+	.reader-section + .reader-section {
+		margin-top: 5rem;
+		padding-top: 4rem;
+		border-top: 1px solid var(--line);
+	}
+	.reader-section h2 {
+		font-size: clamp(2rem, 4vw, 3rem);
+	}
+	.pdf-frame {
+		overflow: hidden;
+		border: 1px solid var(--line);
+		background: #d9d3c6;
+	}
+	.pdf-frame iframe {
+		display: block;
+		width: 100%;
+		height: min(78vh, 900px);
+		border: 0;
+	}
+	.article-body {
+		max-width: 880px;
+		font-size: 20px;
+		line-height: 1.85;
+	}
+	.article-body :global(h1) {
+		margin-top: 2.5rem;
+		font-size: clamp(2.2rem, 4vw, 3.3rem);
+	}
+	.article-body :global(h2) {
+		margin-top: 3rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid var(--line);
+		font-size: clamp(1.8rem, 3vw, 2.5rem);
+	}
+	.article-body :global(h3) {
+		margin-top: 2rem;
+		font-size: 1.45rem;
+	}
+	.article-body :global(p),
+	.article-body :global(li) {
+		font-size: 20px;
+	}
+	.article-body :global(ul),
+	.article-body :global(ol) {
+		padding-left: 1.4rem;
+	}
+	.article-body :global(table) {
+		display: block;
+		overflow-x: auto;
+	}
+	.article-body :global(.page-images) {
+		display: grid;
+		gap: 1.5rem;
+		margin-top: 1.5rem;
+	}
+	.article-body :global(.exam-page-image) {
+		margin: 0;
+		border: 1px solid var(--line);
+		background: var(--paper-strong);
+	}
+	.article-body :global(.exam-page-image img) {
+		width: 100%;
+		height: auto;
+	}
+	.material-reader-note {
+		padding: 1rem 1.2rem;
+		border-left: 4px solid var(--accent);
+		background: var(--paper-strong);
+	}
+	@media (max-width: 900px) {
+		.material-layout {
+			grid-template-columns: 1fr;
+		}
+		.material-toc {
+			position: static;
+			max-height: none;
+			order: 2;
+			overflow: visible;
+			padding-top: 2rem;
+			border-top: 1px solid var(--line);
+		}
+		.material-body {
+			order: 1;
+		}
+	}
+	@media (max-width: 620px) {
+		.material-actions .button {
+			width: 100%;
+		}
+		.pdf-frame iframe {
+			height: 68vh;
+		}
+	}
+</style>

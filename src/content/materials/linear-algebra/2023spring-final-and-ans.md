@@ -1,0 +1,19 @@
+---
+title: "线性代数｜2023Spring-final&ans"
+description: "线性代数课程资料，提供网页正文和原始文件阅读。"
+pubDate: 2026-12-08
+course: "线性代数"
+courseSlug: "linear-algebra"
+category: "期末答案与解析"
+year: 2023
+originalName: "2023Spring-final&ans.pdf"
+fileUrl: "/materials/linear-algebra/2023spring-final-and-ans.pdf"
+previewUrl: "/materials/linear-algebra/2023spring-final-and-ans.pdf"
+fileFormat: "pdf"
+pageCount: 4
+textMode: "pdf-image"
+---
+<div class="page-images"><figure class="exam-page-image"><img src="/materials/linear-algebra/2023spring-final-and-ans/page-001.jpg" alt="第 1 页" loading="lazy"></figure>
+<figure class="exam-page-image"><img src="/materials/linear-algebra/2023spring-final-and-ans/page-002.jpg" alt="第 2 页" loading="lazy"></figure>
+<figure class="exam-page-image"><img src="/materials/linear-algebra/2023spring-final-and-ans/page-003.jpg" alt="第 3 页" loading="lazy"></figure>
+<figure class="exam-page-image"><img src="/materials/linear-algebra/2023spring-final-and-ans/page-004.jpg" alt="第 4 页" loading="lazy"></figure></div>

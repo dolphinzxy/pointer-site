@@ -1,189 +1,202 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 
-type Props = CollectionEntry<'notes'>['data'];
+type Props = CollectionEntry<'notes'>['data'] & {
+	headings?: MarkdownHeading[];
+};
 
-const { title, description, pubDate, updatedDate, course, tags, sourceUrl } = Astro.props;
+const { title, description, course, tags, headings = [] } = Astro.props;
+const toc = headings.filter((heading) => heading.depth <= 3);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software">
 	<head>
 		<BaseHead title={`${title} · Pointer`} description={description} />
-		<style>
-			main {
-				width: 100%;
-				max-width: none;
-				margin: 0;
-				padding: 0;
-			}
-			.note-shell {
-				width: min(900px, calc(100% - 2rem));
-				margin: 0 auto;
-				padding: 3.5rem 0 1rem;
-			}
-			.note-header {
-				padding-bottom: 2.5rem;
-				border-bottom: 1px solid rgb(var(--gray-light));
-			}
-			.back-link {
-				display: inline-block;
-				margin-bottom: 2rem;
-				color: rgb(var(--gray));
-				font-size: 0.85rem;
-				font-weight: 700;
-				text-decoration: none;
-			}
-			.back-link:hover {
-				color: var(--accent);
-			}
-			.meta-row {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 0.6rem 1rem;
-				margin-bottom: 1rem;
-				color: rgb(var(--gray));
-				font-size: 0.82rem;
-			}
-			.course {
-				padding: 0.25rem 0.55rem;
-				border-radius: 999px;
-				background: rgba(35, 55, 255, 0.08);
-				color: var(--accent);
-				font-weight: 700;
-			}
-			h1 {
-				max-width: 780px;
-				margin: 0;
-				font-size: clamp(2.3rem, 7vw, 4.4rem);
-				letter-spacing: -0.045em;
-			}
-			.description {
-				max-width: 720px;
-				margin: 1.25rem 0 0;
-				color: rgb(var(--gray));
-				font-size: 1.08rem;
-			}
-			.tag-list {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.45rem;
-				margin-top: 1.5rem;
-			}
-			.tag {
-				padding: 0.25rem 0.6rem;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 999px;
-				color: rgb(var(--gray));
-				font-size: 0.76rem;
-			}
-			.source-link {
-				display: inline-block;
-				margin-top: 1.5rem;
-				font-size: 0.84rem;
-				font-weight: 700;
-				text-decoration: none;
-			}
-			.prose {
-				max-width: 780px;
-				margin: 0 auto;
-				padding: 2.5rem 0 4rem;
-			}
-			.prose :global(h2) {
-				margin: 2.8rem 0 1rem;
-				padding-top: 0.5rem;
-				font-size: clamp(1.55rem, 4vw, 2.1rem);
-			}
-			.prose :global(h3) {
-				margin: 2rem 0 0.75rem;
-				font-size: 1.25rem;
-			}
-			.prose :global(p),
-			.prose :global(li) {
-				line-height: 1.85;
-			}
-			.prose :global(ul),
-			.prose :global(ol) {
-				padding-left: 1.3rem;
-			}
-			.prose :global(blockquote) {
-				margin: 1.5rem 0;
-				padding: 1rem 1.2rem;
-				border-left-color: var(--accent);
-				background: rgba(35, 55, 255, 0.045);
-				font-size: 0.95rem;
-			}
-			.prose :global(code) {
-				font-size: 0.88em;
-			}
-			.prose :global(pre) {
-				overflow-x: auto;
-				background: rgb(15, 18, 25);
-				color: #f6f7fb;
-			}
-			.prose :global(table) {
-				display: block;
-				overflow-x: auto;
-				border-collapse: collapse;
-				font-size: 0.88rem;
-			}
-			.prose :global(th),
-			.prose :global(td) {
-				padding: 0.6rem 0.8rem;
-				border: 1px solid rgb(var(--gray-light));
-				text-align: left;
-			}
-			@media (max-width: 720px) {
-				.note-shell {
-					padding-top: 2.25rem;
-				}
-				.note-header {
-					padding-bottom: 2rem;
-				}
-			}
-		</style>
+		<meta name="page-type" content="software" />
+		<meta name="site-kind" content="software" />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">跳到正文</a>
 		<Header />
-		<main>
-			<div class="note-shell">
-				<article>
-					<header class="note-header">
-						<a class="back-link" href="/notes">← 返回课程笔记</a>
-						<div class="meta-row">
-							<span class="course">{course}</span>
-							<span><FormattedDate date={pubDate} /></span>
-							{updatedDate && <span>更新于 <FormattedDate date={updatedDate} /></span>}
-						</div>
-						<h1>{title}</h1>
-						<p class="description">{description}</p>
-						{tags.length > 0 && (
-							<div class="tag-list" aria-label="笔记标签">
-								{tags.map((tag) => <span class="tag">{tag}</span>)}
-							</div>
-						)}
-						{sourceUrl && (
-							<a
-								class="source-link"
-								href={sourceUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								查看原始参考资料 <span aria-hidden="true">↗</span>
-							</a>
-						)}
-					</header>
-					<div class="prose">
-						<slot />
+		<main id="main">
+			<header class="note-head">
+				<div class="page-container">
+					<nav class="breadcrumb" aria-label="面包屑">
+						<a href="/courses">课程</a>
+						<span>/</span>
+						<a href="/courses/linear-algebra/">{course}</a>
+					</nav>
+					<p class="eyebrow">Review notes</p>
+					<h1>{title}</h1>
+					<p>{description}</p>
+					<div class="tags" aria-label="笔记标签">
+						{tags.map((tag) => <span>{tag}</span>)}
 					</div>
+				</div>
+			</header>
+
+			<div class="page-container note-layout">
+				<aside class="note-toc">
+					<a class="back-link" href="/courses/linear-algebra/">← 返回课程</a>
+					<p>讲义目录</p>
+					{toc.map((heading) => (
+						<a class:list={{ level3: heading.depth === 3 }} href={`#${heading.slug}`}>
+							{heading.text}
+						</a>
+					))}
+				</aside>
+				<article class="note-body">
+					<slot />
 				</article>
 			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.note-head {
+		padding-block: 3.5rem 4.5rem;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-tint);
+	}
+	.breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		align-items: center;
+		margin-bottom: 2rem;
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.breadcrumb a {
+		text-decoration: none;
+	}
+	.breadcrumb a:hover {
+		text-decoration: underline;
+	}
+	.note-head h1 {
+		max-width: 980px;
+		font-size: clamp(3.5rem, 9vw, 7rem);
+	}
+	.note-head > .page-container > p:not(.eyebrow) {
+		max-width: 780px;
+		margin-bottom: 0;
+		color: var(--ink-soft);
+		font-size: clamp(1.1rem, 2vw, 1.3rem);
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 1.5rem;
+	}
+	.tags span {
+		padding: 0.35rem 0.7rem;
+		border: 1px solid var(--line);
+		background: var(--paper-strong);
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.note-layout {
+		display: grid;
+		grid-template-columns: minmax(230px, 0.28fr) minmax(0, 0.72fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		padding-block: 4rem 2rem;
+		align-items: start;
+	}
+	.note-toc {
+		position: sticky;
+		top: 105px;
+		max-height: calc(100vh - 130px);
+		overflow-y: auto;
+		padding-right: 0.5rem;
+	}
+	.back-link {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		color: var(--ink);
+		font-size: 18px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.back-link:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+	.note-toc > p {
+		margin: 0;
+		padding: 1rem 0 0.6rem;
+		border-top: 2px solid var(--ink);
+		font-size: 18px;
+		font-weight: 800;
+	}
+	.note-toc > a:not(.back-link) {
+		display: block;
+		padding-block: 0.42rem;
+		color: var(--ink-soft);
+		font-size: 17px;
+		line-height: 1.45;
+		text-decoration: none;
+	}
+	.note-toc > a.level3 {
+		padding-left: 1rem;
+		font-size: 16px;
+	}
+	.note-toc > a:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+	.note-body {
+		min-width: 0;
+		max-width: 880px;
+		font-size: 20px;
+		line-height: 1.85;
+	}
+	.note-body :global(h1) {
+		display: none;
+	}
+	.note-body :global(h2) {
+		margin-top: 4rem;
+		padding-top: 1.2rem;
+		border-top: 1px solid var(--line);
+		font-size: clamp(2rem, 4vw, 3.1rem);
+	}
+	.note-body :global(h3) {
+		margin-top: 2.2rem;
+		font-size: 1.55rem;
+	}
+	.note-body :global(p),
+	.note-body :global(li) {
+		font-size: 20px;
+	}
+	.note-body :global(ul),
+	.note-body :global(ol) {
+		padding-left: 1.35rem;
+	}
+	.note-body :global(table) {
+		display: block;
+		overflow-x: auto;
+	}
+	@media (max-width: 900px) {
+		.note-layout {
+			grid-template-columns: 1fr;
+		}
+		.note-toc {
+			position: static;
+			max-height: none;
+			order: 2;
+			overflow: visible;
+			padding-top: 2rem;
+			border-top: 1px solid var(--line);
+		}
+		.note-body {
+			order: 1;
+		}
+	}
+</style>

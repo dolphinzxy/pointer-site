@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { courses } from '../../data/courses';
+
+const materials = (await getCollection('materials')).sort(
+	(a, b) =>
+		(b.data.year ?? 0) - (a.data.year ?? 0) ||
+		a.data.course.localeCompare(b.data.course, 'zh-CN') ||
+		a.data.category.localeCompare(b.data.category, 'zh-CN') ||
+		a.data.title.localeCompare(b.data.title, 'zh-CN'),
+);
+const byCourse = new Map(
+	courses.map((course) => [
+		course.slug,
+		materials.filter((item) => item.data.courseSlug === course.slug),
+	]),
+);
+
+function materialUrl(id: string, courseSlug: string) {
+	const [, ...parts] = id.split('/');
+	return `/materials/${courseSlug}/${parts.join('/')}/`;
+}
+---
+
+<PageLayout
+	title="试题档案 · Pointer"
+	description="六门课程历年期中期末试卷、答案与解析资料索引。"
+>
+	<header class="page-head">
+		<div class="page-container page-head-grid">
+			<div>
+				<p class="eyebrow">Exam archive</p>
+				<h1>试题档案</h1>
+				<p class="page-lede">按课程和年份整理的全部期中、期末、答案与解析资料。</p>
+			</div>
+			<div class="archive-total">
+				<strong>{materials.length}</strong>
+				<span>份在线资料</span>
+			</div>
+		</div>
+	</header>
+
+	<section class="archive">
+		<div class="page-container">
+			{courses.map((course) => {
+				const items = byCourse.get(course.slug) ?? [];
+				const categories = [...new Set(items.map((item) => item.data.category))];
+				return (
+					<details class="course-archive">
+						<summary>
+							<span>{course.name}</span>
+							<em>{items.length} 份资料</em>
+						</summary>
+						<div class="archive-body">
+							<p class="archive-intro">{course.intro}</p>
+							<div class="category-grid">
+								{categories.map((category) => {
+									const categoryItems = items.filter((item) => item.data.category === category);
+									return (
+										<section>
+											<h2>{category}</h2>
+											<div class="archive-links">
+												{categoryItems.map((item) => (
+													<a href={materialUrl(item.id, course.slug)}>
+														<span>{item.data.year ?? '年份未标注'}</span>
+														<strong>{item.data.title.split('｜').at(-1)}</strong>
+														<em>打开 →</em>
+													</a>
+												))}
+											</div>
+										</section>
+									);
+								})}
+							</div>
+							<a class="course-link" href={`/courses/${course.slug}/`}>查看课程复习路线 →</a>
+						</div>
+					</details>
+				);
+			})}
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.page-head {
+		padding-block: clamp(4rem, 9vw, 7rem);
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-tint);
+	}
+	.page-head-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 3rem;
+		align-items: end;
+	}
+	.page-head h1 {
+		font-size: clamp(4rem, 10vw, 8rem);
+	}
+	.page-lede {
+		max-width: 720px;
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: clamp(1.15rem, 2vw, 1.35rem);
+	}
+	.archive-total {
+		display: grid;
+		justify-items: end;
+		font-size: 18px;
+		font-weight: 700;
+	}
+	.archive-total strong {
+		font-family: var(--font-display);
+		font-size: clamp(4rem, 8vw, 7rem);
+		line-height: 1;
+	}
+	.archive {
+		padding-block: 2rem 6rem;
+	}
+	.course-archive {
+		border-bottom: 1px solid var(--line);
+	}
+	.course-archive summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1.5rem;
+		cursor: pointer;
+		list-style: none;
+	}
+	.course-archive summary::-webkit-details-marker {
+		display: none;
+	}
+	.course-archive summary span {
+		font-family: var(--font-display);
+		font-size: clamp(1.8rem, 3vw, 2.7rem);
+		font-weight: 600;
+	}
+	.course-archive summary em {
+		color: var(--ink-soft);
+		font-size: 17px;
+		font-style: normal;
+		font-weight: 700;
+	}
+	.archive-body {
+		padding: 0 0 2.5rem;
+	}
+	.archive-intro {
+		max-width: 760px;
+		color: var(--ink-soft);
+		font-size: 19px;
+	}
+	.category-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem;
+		margin-top: 1.5rem;
+	}
+	.category-grid section {
+		min-width: 0;
+	}
+	.category-grid h2 {
+		padding-bottom: 0.65rem;
+		border-bottom: 2px solid var(--ink);
+		font-family: var(--font-body);
+		font-size: 20px;
+	}
+	.archive-links {
+		display: grid;
+	}
+	.archive-links a {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+		gap: 0.8rem;
+		padding-block: 0.8rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.archive-links a:hover strong {
+		color: var(--accent-dark);
+	}
+	.archive-links span,
+	.archive-links em {
+		color: var(--ink-soft);
+		font-size: 16px;
+		font-style: normal;
+	}
+	.archive-links strong {
+		font-size: 18px;
+	}
+	.archive-links em {
+		color: var(--accent-dark);
+		font-weight: 700;
+	}
+	.course-link {
+		display: inline-block;
+		margin-top: 2rem;
+		font-size: 18px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	@media (max-width: 800px) {
+		.page-head-grid,
+		.category-grid {
+			grid-template-columns: 1fr;
+		}
+		.archive-total {
+			justify-items: start;
+		}
+	}
+	@media (max-width: 560px) {
+		.archive-links a {
+			grid-template-columns: 4.5rem 1fr;
+		}
+		.archive-links em {
+			display: none;
+		}
+	}
+</style>

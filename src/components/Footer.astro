@@ -1,45 +1,76 @@
----
-const today = new Date();
----
-
 <footer>
-	<div class="footer-inner">
-		<p>&copy; {today.getFullYear()} Pointer · 课程笔记与学习记录</p>
-		<a href="https://github.com/dolphinzxy" target="_blank" rel="noopener noreferrer">
-			github.com/dolphinzxy <span aria-hidden="true">↗</span>
-		</a>
+	<div class="page-container footer-grid">
+		<div>
+			<a class="footer-brand" href="/">Pointer<span>.</span></a>
+			<p>课程复习、历年真题与学习记录。</p>
+		</div>
+		<nav aria-label="页脚导航">
+			<a href="/courses">课程</a>
+			<a href="/materials">试题档案</a>
+			<a href="/guide">使用说明</a>
+			<a href="https://github.com/dolphinzxy" target="_blank" rel="noopener noreferrer">
+				GitHub
+			</a>
+		</nav>
 	</div>
 </footer>
+
 <style>
 	footer {
-		margin-top: 5rem;
-		padding: 2rem 1rem;
-		border-top: 1px solid rgb(var(--gray-light));
-		color: rgb(var(--gray));
+		margin-top: 6rem;
+		border-top: 1px solid var(--line);
+		background: var(--green);
+		color: #f6f1e7;
 	}
-	.footer-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		max-width: 1120px;
-		margin: 0 auto;
-		font-size: 0.82rem;
+	.footer-grid {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 3rem;
+		align-items: end;
+		padding-block: 3.5rem;
 	}
-	footer p {
-		margin: 0;
-	}
-	footer a {
+	.footer-brand {
+		display: inline-block;
+		margin-bottom: 0.5rem;
+		color: white;
+		font-family: var(--font-display);
+		font-size: clamp(2.7rem, 6vw, 5rem);
+		font-weight: 600;
+		letter-spacing: -0.05em;
 		text-decoration: none;
-		color: rgb(var(--gray));
 	}
-	footer a:hover {
-		color: var(--accent);
+	.footer-brand span {
+		color: #f2a38d;
 	}
-	@media (max-width: 720px) {
-		.footer-inner {
-			flex-direction: column;
-			align-items: flex-start;
+	p {
+		margin: 0;
+		color: #f6f1e7;
+		font-size: 19px;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 1.5rem;
+		justify-content: flex-end;
+	}
+	nav a {
+		color: #f6f1e7;
+		font-size: 18px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+	nav a:hover {
+		color: #f6b6a2;
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+	@media (max-width: 760px) {
+		.footer-grid {
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+		nav {
+			justify-content: flex-start;
 		}
 	}
 </style>
