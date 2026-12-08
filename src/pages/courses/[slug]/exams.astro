@@ -23,6 +23,7 @@ const selfAuthoredAnchors: Record<string, string> = {
 	'cryptography': 'questions',
 };
 const selfAuthoredAnchor = selfAuthoredAnchors[course.slug];
+const isLinearAlgebra = course.slug === 'linear-algebra';
 const materials = (await getCollection('materials'))
 	.filter((item) => item.data.courseSlug === course.slug)
 	.sort(
@@ -32,13 +33,35 @@ const materials = (await getCollection('materials'))
 			a.data.title.localeCompare(b.data.title, 'zh-CN'),
 	);
 
-const years = new Map<number | null, typeof materials>();
+function groupByYear(items: typeof materials) {
+	const groups = new Map<number | null, typeof materials>();
 
-for (const item of materials) {
-	const yearGroup = years.get(item.data.year) ?? [];
-	yearGroup.push(item);
-	years.set(item.data.year, yearGroup);
+	for (const item of items) {
+		const yearGroup = groups.get(item.data.year) ?? [];
+		yearGroup.push(item);
+		groups.set(item.data.year, yearGroup);
+	}
+
+	return groups;
 }
+
+function linearAlgebraSection(item: (typeof materials)[number]) {
+	const filename = item.data.originalName;
+	const labels = `${item.data.title} ${filename}`;
+
+	if (/^(?:19|20)\d{2}.*final/i.test(filename)) return 'final-exam';
+	if (/^(?:19|20)\d{2}.*(?:midterm|mid)/i.test(filename)) return 'midterm-exam';
+	if (/期末|final/i.test(labels)) return 'final-other';
+	return 'midterm-other';
+}
+
+const years = groupByYear(materials);
+const linearFinalExams = materials.filter((item) => linearAlgebraSection(item) === 'final-exam');
+const linearFinalOther = materials.filter((item) => linearAlgebraSection(item) === 'final-other');
+const linearMidtermExams = materials.filter((item) => linearAlgebraSection(item) === 'midterm-exam');
+const linearMidtermOther = materials.filter((item) => linearAlgebraSection(item) === 'midterm-other');
+const linearFinalYears = groupByYear(linearFinalExams);
+const linearMidtermYears = groupByYear(linearMidtermExams);
 
 function materialUrl(id: string) {
 	const [, ...parts] = id.split('/');
@@ -68,32 +91,113 @@ function materialUrl(id: string) {
 	<div class="page-container exam-layout">
 		<aside class="exam-toc">
 			<p>分类</p>
-			<a href="#years">按年份</a>
+			{isLinearAlgebra ? (
+				<>
+					<a href="#finals">期末试卷</a>
+					<a href="#midterms">期中试卷</a>
+				</>
+			) : (
+				<a href="#years">按年份</a>
+			)}
 		</aside>
 
 		<div class="exam-body">
-			<section id="years">
-				<h2>按年份</h2>
-				<div class="year-list">
-					{[...years.entries()].map(([year, items]) => (
-						<details>
-							<summary>
-								<span>{year ?? '年份未标注'}</span>
-								<small>{items.length}</small>
-							</summary>
-							<div>
-								{items.map((item) => (
-									<a href={materialUrl(item.id)}>
-										<span>{item.data.category}</span>
-										<strong>{item.data.title.split('｜').at(-1)}</strong>
-										<em>打开 →</em>
-									</a>
-								))}
-							</div>
-						</details>
-					))}
-				</div>
-			</section>
+			{isLinearAlgebra ? (
+				<>
+					<section class="linear-exam-section" id="finals">
+						<h2>期末试卷</h2>
+						<h3>按年份</h3>
+						<div class="year-list">
+							{[...linearFinalYears.entries()].map(([year, items]) => (
+								<details>
+									<summary>
+										<span>{year ?? '年份未标注'}</span>
+										<small>{items.length}</small>
+									</summary>
+									<div>
+										{items.map((item) => (
+											<a href={materialUrl(item.id)}>
+												<span>{item.data.category}</span>
+												<strong>{item.data.title.split('｜').at(-1)}</strong>
+												<em>打开 →</em>
+											</a>
+										))}
+									</div>
+								</details>
+							))}
+						</div>
+
+						<h3>其余资料</h3>
+						<div class="other-list">
+							{linearFinalOther.map((item) => (
+								<a href={materialUrl(item.id)}>
+									<span>{item.data.year ?? '年份未标注'}</span>
+									<strong>{item.data.title.split('｜').at(-1)}</strong>
+									<em>打开 →</em>
+								</a>
+							))}
+						</div>
+					</section>
+
+					<section class="linear-exam-section" id="midterms">
+						<h2>期中试卷</h2>
+						<h3>按年份</h3>
+						<div class="year-list">
+							{[...linearMidtermYears.entries()].map(([year, items]) => (
+								<details>
+									<summary>
+										<span>{year ?? '年份未标注'}</span>
+										<small>{items.length}</small>
+									</summary>
+									<div>
+										{items.map((item) => (
+											<a href={materialUrl(item.id)}>
+												<span>{item.data.category}</span>
+												<strong>{item.data.title.split('｜').at(-1)}</strong>
+												<em>打开 →</em>
+											</a>
+										))}
+									</div>
+								</details>
+							))}
+						</div>
+
+						<h3>其余资料</h3>
+						<div class="other-list">
+							{linearMidtermOther.map((item) => (
+								<a href={materialUrl(item.id)}>
+									<span>{item.data.year ?? '年份未标注'}</span>
+									<strong>{item.data.title.split('｜').at(-1)}</strong>
+									<em>打开 →</em>
+								</a>
+							))}
+						</div>
+					</section>
+				</>
+			) : (
+				<section id="years">
+					<h2>按年份</h2>
+					<div class="year-list">
+						{[...years.entries()].map(([year, items]) => (
+							<details>
+								<summary>
+									<span>{year ?? '年份未标注'}</span>
+									<small>{items.length}</small>
+								</summary>
+								<div>
+									{items.map((item) => (
+										<a href={materialUrl(item.id)}>
+											<span>{item.data.category}</span>
+											<strong>{item.data.title.split('｜').at(-1)}</strong>
+											<em>打开 →</em>
+										</a>
+									))}
+								</div>
+							</details>
+						))}
+					</div>
+				</section>
+			)}
 		</div>
 	</div>
 </PageLayout>
@@ -153,6 +257,15 @@ function materialUrl(id: string) {
 	.exam-body h2 {
 		font-size: clamp(2.2rem, 4vw, 3.4rem);
 	}
+	.exam-body h3 {
+		margin: 2.2rem 0 0.8rem;
+		font-size: 1.6rem;
+	}
+	.linear-exam-section + .linear-exam-section {
+		margin-top: 6rem;
+		padding-top: 4rem;
+		border-top: 1px solid var(--line);
+	}
 	.year-list {
 		border-top: 2px solid var(--ink);
 	}
@@ -178,7 +291,8 @@ function materialUrl(id: string) {
 		display: grid;
 		padding-bottom: 0.75rem;
 	}
-	details a {
+	details a,
+	.other-list a {
 		display: grid;
 		grid-template-columns: 9rem minmax(0, 1fr) auto;
 		gap: 1rem;
@@ -187,19 +301,24 @@ function materialUrl(id: string) {
 		color: var(--ink);
 		text-decoration: none;
 	}
-	details a:hover strong {
+	details a:hover strong,
+	.other-list a:hover strong {
 		color: var(--accent-dark);
 	}
 	details a span,
-	details a em {
+	details a em,
+	.other-list a span,
+	.other-list a em {
 		color: var(--ink-soft);
 		font-size: 18px;
 		font-style: normal;
 	}
-	details a strong {
+	details a strong,
+	.other-list a strong {
 		font-size: 18px;
 	}
-	details a em {
+	details a em,
+	.other-list a em {
 		color: var(--accent-dark);
 		font-weight: 700;
 	}
@@ -221,10 +340,12 @@ function materialUrl(id: string) {
 		.exam-tools .button {
 			flex: 1 1 100%;
 		}
-		details a {
+		details a,
+		.other-list a {
 			grid-template-columns: 1fr auto;
 		}
-		details a span {
+		details a span,
+		.other-list a span {
 			grid-column: 1 / -1;
 		}
 	}
