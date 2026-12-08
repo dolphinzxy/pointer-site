@@ -21,7 +21,6 @@ const selfAuthoredAnchors: Record<string, string> = {
 	'data-structures': 'questions',
 	'software-engineering': 'questions',
 	'cryptography': 'questions',
-	'linear-algebra': 'questions',
 };
 const selfAuthoredAnchor = selfAuthoredAnchors[course.slug];
 const materials = (await getCollection('materials'))
@@ -34,18 +33,11 @@ const materials = (await getCollection('materials'))
 	);
 
 const years = new Map<number | null, typeof materials>();
-const topics = new Map<string, typeof materials>();
 
 for (const item of materials) {
 	const yearGroup = years.get(item.data.year) ?? [];
 	yearGroup.push(item);
 	years.set(item.data.year, yearGroup);
-
-	for (const tag of item.data.knowledgeTags) {
-		const topicGroup = topics.get(tag) ?? [];
-		topicGroup.push(item);
-		topics.set(tag, topicGroup);
-	}
 }
 
 function materialUrl(id: string) {
@@ -77,13 +69,6 @@ function materialUrl(id: string) {
 		<aside class="exam-toc">
 			<p>分类</p>
 			<a href="#years">按年份</a>
-			{course.examTopics
-				? course.examTopics.map((topic) => (
-						<a class="sub" href={`#topic-${topic.id}`}>{topic.title}</a>
-					))
-				: [...topics.keys()].map((topic) => (
-						<a class="sub" href={`#topic-${encodeURIComponent(topic)}`}>{topic}</a>
-					))}
 		</aside>
 
 		<div class="exam-body">
@@ -108,42 +93,6 @@ function materialUrl(id: string) {
 						</details>
 					))}
 				</div>
-			</section>
-
-			<section id="topics">
-				<h2>按知识点</h2>
-				{course.examTopics && course.examTopicPdf ? (
-					<div class="topic-index">
-						{course.examTopics.map((topic) => (
-							<a id={`topic-${topic.id}`} href={`${course.examTopicPdf}#page=${topic.page}`}>
-								<strong>{topic.title}</strong>
-								<em>打开 →</em>
-							</a>
-						))}
-					</div>
-				) : (
-					<div class="topic-groups">
-						{[...topics.entries()]
-							.sort(([a], [b]) => a.localeCompare(b, 'zh-CN'))
-							.map(([topic, items]) => (
-								<details id={`topic-${encodeURIComponent(topic)}`}>
-									<summary>
-										<span>{topic}</span>
-										<small>{items.length}</small>
-									</summary>
-									<div>
-										{items.map((item) => (
-											<a href={materialUrl(item.id)}>
-												<span>{item.data.year ?? '未标注'}</span>
-												<strong>{item.data.category}</strong>
-												<em>打开 →</em>
-											</a>
-										))}
-									</div>
-								</details>
-							))}
-					</div>
-				)}
 			</section>
 		</div>
 	</div>
@@ -194,10 +143,6 @@ function materialUrl(id: string) {
 		font-size: 17px;
 		text-decoration: none;
 	}
-	.exam-toc a.sub {
-		padding-left: 1rem;
-		font-size: 18px;
-	}
 	.exam-toc a:hover {
 		color: var(--accent-dark);
 		text-decoration: underline;
@@ -205,41 +150,11 @@ function materialUrl(id: string) {
 	.exam-body {
 		min-width: 0;
 	}
-	.exam-body section + section {
-		margin-top: 6rem;
-		padding-top: 4rem;
-		border-top: 1px solid var(--line);
-	}
 	.exam-body h2 {
 		font-size: clamp(2.2rem, 4vw, 3.4rem);
 	}
-	.year-list,
-	.topic-groups {
+	.year-list {
 		border-top: 2px solid var(--ink);
-	}
-	.topic-index {
-		display: grid;
-		border-top: 2px solid var(--ink);
-	}
-	.topic-index a {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-block: 1.1rem;
-		border-bottom: 1px solid var(--line);
-		color: var(--ink);
-		text-decoration: none;
-	}
-	.topic-index strong {
-		font-family: var(--font-display);
-		font-size: 1.55rem;
-	}
-	.topic-index em {
-		color: var(--accent-dark);
-		font-size: 17px;
-		font-style: normal;
-		font-weight: 700;
 	}
 	details {
 		border-bottom: 1px solid var(--line);
