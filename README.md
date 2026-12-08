@@ -38,3 +38,17 @@ npm run preview
 ```
 
 构建产物位于 `dist/`。部署前请把 `astro.config.mjs` 中的 `site` 改为最终的网站域名。
+
+## 部署到 Cloudflare Pages
+
+项目已连接 Cloudflare Pages 项目 `pointer-site`。修改内容后执行：
+
+```powershell
+npm run deploy
+```
+
+生产地址：
+
+```text
+https://pointer-site-7di.pages.dev
+```
