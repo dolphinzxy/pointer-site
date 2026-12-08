@@ -15,6 +15,15 @@ interface Props {
 }
 
 const { course } = Astro.props;
+const selfAuthoredAnchors: Record<string, string> = {
+	'computer-organization': 'finals',
+	'database-systems': 'practice',
+	'data-structures': 'questions',
+	'software-engineering': 'questions',
+	'cryptography': 'questions',
+	'linear-algebra': 'questions',
+};
+const selfAuthoredAnchor = selfAuthoredAnchors[course.slug];
 const materials = (await getCollection('materials'))
 	.filter((item) => item.data.courseSlug === course.slug)
 	.sort(
@@ -50,6 +59,9 @@ function materialUrl(id: string) {
 		<div class="page-container">
 			<div class="exam-tools">
 				<a class="button" href={`/courses/${course.slug}/`}>复习讲义</a>
+				{selfAuthoredAnchor && (
+					<a class="button" href={`/courses/${course.slug}/#${selfAuthoredAnchor}`}>自编题</a>
+				)}
 				{course.slug === 'computer-organization' && (
 					<a class="button button--primary" href={`/courses/${course.slug}/quick-reference/`}>
 						开卷速查
@@ -184,7 +196,7 @@ function materialUrl(id: string) {
 	}
 	.exam-toc a.sub {
 		padding-left: 1rem;
-		font-size: 16px;
+		font-size: 18px;
 	}
 	.exam-toc a:hover {
 		color: var(--accent-dark);
@@ -245,7 +257,7 @@ function materialUrl(id: string) {
 	summary small {
 		color: var(--ink-soft);
 		font-family: var(--font-body);
-		font-size: 16px;
+		font-size: 18px;
 	}
 	details > div {
 		display: grid;
@@ -266,7 +278,7 @@ function materialUrl(id: string) {
 	details a span,
 	details a em {
 		color: var(--ink-soft);
-		font-size: 16px;
+		font-size: 18px;
 		font-style: normal;
 	}
 	details a strong {

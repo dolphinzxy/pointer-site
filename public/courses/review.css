@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --paper: #fdfcf9;
+  --ink: #25251f;
+  --accent: #395341;
+  --line: #d8d7ce;
+  --soft: #f3f3ef;
+  --column: 45rem;
+  --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --book: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --math: "Cambria Math", Cambria, "Times New Roman", var(--book);
+  --code: Consolas, "Cascadia Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 6.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.85 var(--book); }
+a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: fixed; z-index: 10; inset: .5rem auto auto .75rem; padding: .4rem .8rem; background: var(--paper); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.mast { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+.mast-inner { width: min(var(--column), calc(100% - 2.5rem)); min-height: 3.5rem; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: .35rem 1rem; flex-wrap: wrap; padding-block: .5rem; }
+.mast h1 { margin: 0; font: 700 1.13rem/1.35 var(--book); }
+.mast h1 a { color: inherit; text-decoration: none; }
+.mast nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font: .95rem/1.4 var(--sans); }
+.mast nav a { display: inline-flex; align-items: center; min-height: 2rem; text-decoration: none; }
+.mast a:hover { text-decoration: underline; }
+main { width: min(var(--column), calc(100% - 2.5rem)); margin-inline: auto; padding-block: 2.6rem 4rem; }
+h1, h2, h3, h4 { line-height: 1.38; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1.4rem; }
+h2 { font-size: 1.6rem; margin: 2.9rem 0 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+main > :first-child:is(h2, section, article) > h2:first-child, main > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.22rem; margin: 1.8rem 0 .65rem; }
+h4 { font-size: 1.05rem; margin: 1.3rem 0 .6rem; }
+p { margin: .7rem 0; }
+ul, ol { padding-inline-start: 1.65em; }
+.topic-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; }
+li { margin-block: .25rem; }
+main details { border-block-end: 1px solid var(--line); padding: .55rem .15rem; }
+summary { cursor: pointer; font-weight: 700; }
+summary::marker { color: var(--accent); }
+hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 2rem; }
+blockquote { border-inline-start: 2px solid var(--line); margin: 1rem 0; padding-inline-start: 1rem; }
+img { max-width: 100%; height: auto; }
+code, pre, kbd { font-family: var(--code); font-size: .91em; }
+code, kbd { padding: .12em .24em; background: var(--soft); overflow-wrap: anywhere; }
+pre { background: var(--soft); padding: .75rem 1rem; overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.formula, math { font-family: var(--math); }
+.formula { overflow-x: auto; padding-block: .2rem; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-block: .75rem 1rem; }
+th, td { text-align: start; vertical-align: top; padding: .4rem .65rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); }
+.course-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.course-list > li { margin: 0; border-bottom: 1px solid var(--line); }
+.course-list > li > a { display: block; font-size: 1.15rem; text-decoration: none; padding: .62rem 0; }
+.course-list > li > a:hover { text-decoration: underline; }
+.course-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: 0 0 .75rem; }
+
+@media (max-width: 38rem) {
+  body { font-size: 16px; }
+  main { padding-top: 1.8rem; }
+  .mast-inner { gap: .1rem .75rem; }
+  .mast nav { gap: .1rem .8rem; }
+  th, td { padding-inline: .4rem; }
+}
+
+@media print {
+  :root { --paper: white; --ink: black; --accent: black; }
+  @page { margin: 17mm; }
+  body { font-size: 11pt; line-height: 1.55; }
+  .mast { position: static; }
+  .mast-inner, main { width: 100%; }
+  .skip, .mast nav { display: none; }
+  main { padding-block: 1rem 0; }
+  h1, h2, h3, h4, summary { break-after: avoid; }
+  tr, img { break-inside: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .table-wrap { overflow: visible; }
+}

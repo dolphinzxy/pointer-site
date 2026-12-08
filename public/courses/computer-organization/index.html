@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>计算系统基础Ⅱ讲义</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fcfbf8;--ink:#232b27;--muted:#49554f;--line:#d8ded7;--soft:#f1f4ef;--accent:#24573d;--column:43rem;--head:62px;--sans:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--code:Consolas,"Cascadia Mono",ui-monospace,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.21em}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:4px;background:transparent}
+input:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid #50845d;outline-offset:3px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:10px;z-index:20;background:var(--paper);padding:4px 12px}
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast>div,main{width:min(calc(100% - 48px),var(--column));margin-inline:auto}
+.mast>div{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:var(--head)}
+.mast h1{font:600 18px/1.5 var(--sans);margin:0}
+.contents{margin:0}
+summary{color:var(--accent);font-size:1em;line-height:1.75}
+.contents>summary{list-style:none;padding:7px 0 7px 10px;font-size:17px}
+.contents>summary::after{content:"";width:7px;height:7px;margin:0 2px 3px 9px;display:inline-block;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.contents[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+.contents>summary::-webkit-details-marker{display:none}
+.contents nav{position:absolute;right:0;top:calc(100% - 1px);width:min(320px,100%);background:var(--paper);border:1px solid #c5cdc5;box-shadow:0 9px 24px #1b342613;max-height:75vh;max-height:75dvh;overflow:auto;overscroll-behavior:contain;padding:12px 19px 14px;border-radius:3px}
+.contents ol{list-style:decimal;margin:0;padding-left:28px}
+.contents li::marker{font-size:16px;color:var(--muted)}
+.contents nav a{display:block;text-decoration:none;color:var(--ink);font-size:17px;padding:4px 0}
+.contents nav a:hover,.contents nav a:focus{color:var(--accent);text-decoration:underline}
+.contents nav>div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+main{padding-bottom:64px}
+.chapter,.topic,.exam-q,[id^="reference"],[id$="--practice"],#lab{scroll-margin-top:calc(var(--head) + 18px)}
+.chapter{padding:50px 0 6px}
+.chapter+.chapter{border-top:1px solid var(--line);margin-top:55px}
+h2,h3{line-height:1.4;text-wrap:pretty;color:#19291e}
+.chapter>h2{font-family:var(--serif);font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,3.2vw,43px);margin:0 0 17px}
+h2:focus,h3:focus{outline:none}
+h3{font-size:clamp(22px,2vw,27px);font-weight:680;letter-spacing:-.025em;margin:39px 0 13px}
+p,dl,ol,ul,figure,fieldset,pre{margin:0}
+p+p,.topic>p,.topic>.walk,.unfold>p,.exam-q>p{margin-top:.72em}
+b,strong{font-weight:680}
+.table-frame{margin:19px 0;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.72}
+th,td{text-align:left;vertical-align:top;padding:10px 11px}
+th{font-size:inherit;font-weight:620;color:var(--ink);border-top:1px solid #a7b5aa;border-bottom:1px solid #b8c4ba;background:#f2f4ef}
+td{border-bottom:1px solid var(--line)}
+caption{text-align:left;font-size:inherit;color:var(--ink);font-weight:630;padding-bottom:5px}
+#basics--s1 table{margin:0}
+#basics--s1 th,#basics--s1 td{width:33.33%}
+#basics--s1 th:last-child,#basics--s1 td:last-child{text-align:right;padding-right:16px;font-variant-numeric:tabular-nums}
+code,pre,textarea[spellcheck=false]{font-family:var(--code),var(--sans)}
+code,.null{font-size:.96em}
+p code,td code{color:#244632}
+.null{font-family:var(--code);font-style:normal}
+.equation{font:600 18px/1.85 var(--code),var(--sans);color:#253e2c;margin:18px 0;padding:5px 0 5px 14px;border-left:2px solid #a1b49e;overflow-wrap:anywhere}
+.equation sub,.equation sup{font-size:.8em}
+.steps,.bullets{padding-left:1.65em;margin:14px 0}
+.steps li,.bullets li{margin:6px 0}
+.walk{margin:18px 0;display:grid;grid-template-columns:minmax(110px,24%) 1fr;gap:9px 15px}
+.walk dt{font-weight:620}
+.walk dd{margin:0}
+.topic details,.ask details,.exam-q details,.exam>details,.appendix details{margin:12px 0}
+summary::marker{color:#466b50;font-size:.85em}
+details>.unfold{margin:9px 0 15px 6px;border-left:1px solid var(--line);padding-left:16px}
+details>.unfold p:first-child{margin-top:0}
+.ask,.quiz{margin:22px 0 12px}
+.ask{border-left:2px solid #a8b8a6;padding:1px 0 1px 16px}
+.ask>p,.quiz legend{font-weight:600}
+.ask details{margin:6px 0 0}
+.quiz{border:0;padding:0;min-width:0}
+.quiz legend{padding:0}
+.choices,.tabs,.quorum-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:baseline;margin:8px 0}
+.choices button,.tabs button,.quorum-controls select{font-size:17px;line-height:1.6;padding:6px 12px;background:var(--paper);border:1px solid #bdc9be;border-radius:4px;text-align:left}
+.choices button:hover,.tabs button:hover{background:var(--soft)}
+.choices button.correct,.tabs button[aria-pressed=true]{background:#e6eee4;border-color:#668a66}
+.choices button.wrong{background:#f7ede7;border-color:#b38871}
+.feedback{color:var(--accent)}
+.feedback.bad,.error{color:#874331}
+.feedback:empty,.sql-output:empty{display:none}
+.demo{margin:18px 0}
+.demo .table-frame{margin:10px 0 12px}
+.demo-output{margin:10px 0 0}
+.demo-output p{margin:3px 0}
+.quorum-controls label{margin-right:8px}
+.quorum-controls select{margin-left:5px}
+pre{white-space:pre;overflow-x:auto;font-size:16.5px;line-height:1.7;tab-size:4}
+.paper-code,.plain-code,.sql-tools{border:1px solid var(--line);border-radius:4px;background:#f5f6f2}
+.plain-code,.paper-code{padding:13px 15px}
+.plain-code,.sql{margin:16px 0}
+.sql-tools,.print-answer{display:none}
+.enhanced .sql-tools{display:block}
+.enhanced .paper-code{display:none}
+.sql textarea{display:block;border:0;background:transparent;border-radius:4px 4px 0 0;width:100%;max-width:100%;font:16.5px/1.65 var(--code),var(--sans);padding:12px 15px 2px;resize:vertical;min-height:4.5em;white-space:pre;overflow:auto}
+.sql textarea:focus-visible{outline-offset:-2px}
+.run-row{display:flex;align-items:center;gap:16px;padding:8px 13px 12px}
+.run{font-size:16px;background:var(--accent);border-color:var(--accent);color:white;padding:5px 13px;line-height:1.6}
+.run:hover{background:#1b4630}
+.run:disabled{opacity:.65;cursor:wait}
+.restore{border:0;color:var(--accent);font-size:16px;padding:6px}
+.sql-output{margin:10px 0 12px}
+.sql-output .table-frame{margin:8px 0}
+.sql-output .error{white-space:pre-wrap}
+.bridge{margin:21px 0;display:flex;align-items:center;justify-content:center}
+.bridge>div{min-width:22%;padding:7px 10px;border:1px solid #a6b4a7;text-align:center}
+.bridge b,.bridge span{display:block;font-size:17px}
+.bridge b{font-family:var(--code)}
+.bridge i{font-style:normal;color:#5a735d}
+.bridge .accent{background:#edf2e8}
+.erfig{margin:22px 0;text-align:center;padding:8px}
+.er-attr{display:inline-grid;place-items:center;min-width:72px;height:36px;border:1px solid #778a78;border-radius:50%}
+.er-line{width:1px;height:17px;background:#778a78;margin:auto}
+.er-row{display:flex;align-items:center;justify-content:center}
+.ent{padding:5px 19px;border:1px solid #778a78}
+.er-row i{width:clamp(32px,8vw,73px);border-bottom:1px solid #778a78;line-height:1.3;font:16px var(--code);transform:translateY(-9px)}
+.diamond{display:inline-grid;place-items:center;width:44px;height:44px;margin:0 9px;transform:rotate(45deg);border:1px solid #778a78;background:#edf2e8}
+.diamond b{transform:rotate(-45deg);font-size:16px}
+.draft textarea{display:block;width:100%;margin:8px 0;border:1px solid #b3c1b3;background:var(--paper);border-radius:3px;padding:8px 12px;resize:vertical;line-height:1.7}
+.exam-q{margin-top:32px}
+.exam-q>h3{margin:0 0 9px}
+.appendix{margin-top:50px;padding-top:15px;border-top:1px solid var(--line)}
+.sources{list-style:none;margin:0;padding:0}
+.sources a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.sources a span{white-space:nowrap}
+@media(max-width:620px){
+ :root{--head:53px}
+ body{font-size:17px;line-height:1.85}
+ .mast>div,main{width:calc(100% - 36px)}
+ .mast h1,.contents>summary{font-size:17px}
+ .chapter{padding-top:30px}
+ .chapter+.chapter{margin-top:34px}
+ .chapter>h2{font-size:30px;margin-bottom:15px}
+ h3{font-size:22px;margin-top:30px}
+ th,td{padding:7px 9px}
+ table,.choices button,.tabs button,.bridge span,.bridge b{font-size:16.5px}
+ .walk{display:block}
+ .walk dt:not(:first-child){margin-top:9px}
+ .choices,.tabs{gap:6px}
+ .quiz legend{line-height:1.75}
+ .choices button,.tabs button{padding:6px 9px}
+ details>.unfold{padding-left:10px;margin-left:3px}
+ .bridge>div{min-width:23%;padding:5px}
+ .ent{padding:4px 12px}
+ .erfig{padding:5px 0}
+ .equation{padding-left:10px;font-size:17px}
+ pre,.sql textarea{font-size:16px}
+ .sql textarea,.plain-code,.paper-code{padding-left:10px;padding-right:10px}
+ .quorum-controls label{margin-right:3px}
+ .run,.restore{min-height:38px}
+}
+@media print {
+ @page{size:A4;margin:18mm}
+ body{font-size:11pt;line-height:1.55;background:white;color:black}
+ main,.mast>div{width:auto;max-width:none;padding:0}
+ .mast{position:static;border:0}
+ .mast h1{font-size:17pt}
+ .contents,.skip,.sql-tools,.run-row,.draft,.feedback,.sql-output,.tabs,.quorum-controls,.appendix,.choices button,.demo-output:empty{display:none!important}
+ .enhanced .paper-code,.print-answer{display:block}
+ .chapter{padding-top:10px}
+ .chapter+.chapter{margin-top:16px}
+ .chapter>h2{font-size:20pt;margin:9px 0}
+ h3{font-size:14pt;margin:16px 0 6px}
+ h2,h3,summary{break-after:avoid}
+ p{orphans:3;widows:3}
+ table,summary{font-size:10.5pt}
+ th,td{padding:4px 7px}
+ .table-frame,.quiz,.ask,.plain-code,.sql{margin:8px 0}
+ pre,.equation{font-size:10pt;white-space:pre-wrap;overflow-wrap:anywhere}
+ .table-frame{overflow:visible}
+ tr,.quiz,.ask,.bridge,.erfig,.sql{break-inside:avoid}
+ .choices{display:none}
+ .unfold{border:0}
+}
+
+/* 正文沿用教材的章、节、目三级层次；交互控件单独用黑体。 */
+:root{--paper:#fdfcf9;--ink:#25251f;--muted:#58584f;--accent:#39483d;--line:#d8d7ce;--soft:#f3f3ef;--column:45rem;--head:56px;--book:"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--math:"Cambria Math",Cambria,"Times New Roman",var(--book)}
+body{font-family:var(--book);font-size:19px;line-height:1.87;text-rendering:optimizeLegibility}
+.mast{border-color:#dbd9d0}
+.mast h1{font:600 18px/1.45 var(--book);letter-spacing:.045em}
+.contents,.run-row,.choices,.tabs,.quorum-controls,.draft summary,.sources,.source-section details{font-family:var(--sans)}
+.contents>summary{color:var(--ink);font-size:16px}
+.contents nav{width:min(28rem,100%);padding:9px 16px 12px;background:#fffefa;border-color:#cecdc4;border-radius:2px;box-shadow:0 8px 22px #24271f15}
+.contents nav ul,.contents nav ol{padding:0;margin:0;list-style:none}
+.contents .toc-row{position:relative;border:0;margin:0}
+.contents .toc-row>a{padding:8px 40px 8px 1px;font:600 16.5px/1.6 var(--sans);color:var(--ink)}
+.contents .toc-children{margin:0}
+.toc-children>summary{list-style:none;position:absolute;top:0;right:0;width:40px;height:42px;display:grid;place-content:center;color:var(--muted)}
+.toc-children>summary::-webkit-details-marker{display:none}
+.toc-children>summary:after{content:"";display:block;width:7px;height:7px;border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+.toc-children[open]>summary:after{transform:rotate(225deg)}
+.contents .toc-branch{border-left:1px solid var(--line);margin:1px 0 10px 5px;padding-left:14px}
+.contents .toc-branch a{font:normal 16px/1.6 var(--sans);padding:4px 0}
+.contents .toc-branch .toc-sub{padding-left:1.35em;color:var(--muted);font-size:15.5px}
+.contents nav>.toc-flat{margin:0;border:0;padding:6px 1px;font-size:16.5px}
+.contents nav>:nth-last-child(3){margin-top:6px}
+.book-front{display:none}
+.book-front:target{display:block;padding:38px 0 12px}
+.print-contents{display:none}
+main{padding-bottom:75px}
+.chapter{padding:57px 0 0}
+.chapter+.chapter,.backmatter{border-top:1px solid var(--line);margin-top:64px}
+.chapter>h2,.backmatter>h2,.book-front>h2,.print-contents>h2{font:700 clamp(26px,3vw,35px)/1.5 var(--book);color:var(--ink);letter-spacing:.045em;text-align:center;margin:0 0 23px}
+h2 .chapter-mark{display:inline-block;margin-right:1em;white-space:nowrap;letter-spacing:.035em}
+h2 .chapter-topic{text-wrap:balance}
+h3{font:520 clamp(22px,2.3vw,27px)/1.55 var(--book);letter-spacing:.02em;color:var(--ink);margin:41px 0 17px;text-align:center}
+h4{font:700 20px/1.6 var(--book);margin:23px 0 10px;color:var(--ink)}
+.num{font-family:Georgia,"Times New Roman",var(--book);letter-spacing:0}
+h2,h3,h4{overflow-wrap:break-word}
+main p{margin:8px 0;text-indent:2em}
+p+p{margin-top:8px}
+p strong,.problem strong{white-space:nowrap}
+p b,p strong,.quiz legend{font-weight:700}
+.worked,.result{margin:21px 0 20px}
+.definition{margin:16px 0}
+.problem,.sol-label{break-after:avoid}
+.section>h3+h4{margin-top:10px}
+.section>h3+.anchor+h4{margin-top:10px}
+.section .steps li{padding-left:.1em}
+.steps{margin:12px 0;padding-left:2em}
+.math,.numbered-math,.equation{font-family:var(--math);font-size:1.06em;line-height:1.7;text-align:center;text-indent:0}
+.math,.numbered-math{margin:16px 0;overflow-wrap:anywhere}
+.numbered-math{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.numbered-math>div{padding-left:2.3em}
+.numbered-math>span{white-space:nowrap;font-size:.94em}
+main sub,main sup{font-size:.75em;line-height:0}
+.equation{margin:15px 0;padding:0;border:0;color:var(--ink)}
+.table-frame{margin:17px 0}
+table{font-size:.94em;line-height:1.65}
+th{background:transparent;border-top:1.4px solid #716e64;border-bottom:1px solid #9f9b8f}
+td{border-bottom:1px solid var(--line)}
+th,td{padding:7px 12px}
+tbody tr:last-child td{border-bottom:1px solid #a4a197}
+caption{text-align:center;font-weight:600;padding-bottom:7px}
+a{color:var(--accent)}
+p code,td code{color:var(--ink)}
+pre,.plain-code,.paper-code,.sql textarea{color:#252722}
+.plain-code,.paper-code,.sql-tools{border-radius:2px;background:#f6f5f0;border-color:#d6d5cb}
+.run{border-radius:2px;background:var(--accent)}
+.choices button,.tabs button,.quorum-controls select{font-family:var(--sans);font-size:16px;border-radius:2px;border-color:#c1c4b9}
+.choices button.correct,.tabs button[aria-pressed=true]{background:#e8ece5}
+.demo-output,.demo p,.sql-output p,.cross-nav,.front-start,.draft p,.source-section p{text-indent:0}
+.demo-output,.demo p,.sql-output,.draft{font-family:var(--sans);font-size:.94em}
+.demo .table-frame{font-family:var(--book);font-size:1.06em}
+.erfig{color:var(--ink)}
+.erfig .diamond{background:#f1f2ec}
+.problem-list{margin:12px 0;padding:0;list-style:none}
+.problem-list>li{display:grid;grid-template-columns:2.05em minmax(0,1fr);align-items:start;margin:16px 0}
+.problem-list .item-number{display:block;text-align:left;font:normal 1em/1.85 Georgia,serif;text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.item-number:hover,.item-number:focus-visible{text-decoration:underline}
+.problem-list .item-body{min-width:0}
+.item-body>p:first-child,.item-body>.anchor+p,.item-body>div>p:first-child,.item-body fieldset,.item-body fieldset legend,.item-body .unfold p{margin-top:0}
+.item-body>p,.item-body>div>p,.item-body .unfold p,.feedback{text-indent:0}
+.item-body>p:last-child,.item-body>div>p:last-child{margin-bottom:0}
+.item-body fieldset{margin:0;border:0;padding:0;min-width:0}
+.quiz legend{font:inherit}
+.quiz .choices{margin:7px 0 3px}
+.result p strong,.worked p strong{letter-spacing:.02em}
+.cross-nav{text-align:right;font-size:.94em;margin:18px 0 0}
+.backmatter{padding:52px 0 0}
+main .backmatter p strong{white-space:normal}
+.choices button,.run-row button,.tabs button,.restore{min-height:38px}
+section[id],h4[id],div[id],li[id],main [id^="sql-"],.anchor,[id^="def-"]{scroll-margin-top:calc(var(--head) + 18px)}
+.anchor{display:block;height:0}
+.source-section details{font-size:17px;margin:12px 0}
+.source-section .unfold{margin-left:4px}
+.backmatter details>.unfold,.exercises .unfold{border-color:var(--line)}
+.lab-section details{margin:15px 0}
+.lab-section .unfold p{text-indent:0}
+.front-start{text-align:right}
+@media(max-width:620px){
+ :root{--head:51px}
+ body{font-size:18px;line-height:1.82}
+ .mast>div,main{width:calc(100% - 36px)}
+ .mast h1{font-size:17px}
+ .chapter{padding-top:34px}
+ .chapter+.chapter,.backmatter{margin-top:39px}
+ .chapter>h2,.backmatter>h2,.book-front>h2{font-size:25px;line-height:1.5;margin-bottom:18px;letter-spacing:.015em}
+ h2 .chapter-mark{margin-right:.65em}
+ h3{font-size:22px;margin:32px 0 12px}
+ h4{font-size:18.5px;margin:18px 0 9px}
+ .numbered-math>div{padding-left:0}
+ main p{text-indent:1.6em}
+ .worked,.result{margin:17px 0}
+ .backmatter{padding-top:31px}
+ .choices button,.tabs button{padding:5px 9px}
+ .problem-list>li{grid-template-columns:1.7em minmax(0,1fr);margin:14px 0}
+ table{font-size:.93em}
+ th,td{padding:6px 7px}
+ .table-frame{margin:14px 0}
+}
+@media(max-width:400px){
+ .chapter>h2{font-size:24px}
+ h2 .chapter-mark{margin-right:.5em}
+ .contents nav{padding-inline:12px}
+ .ent{padding:4px 9px}
+}
+@media print{
+ :root{--paper:white;--ink:black}
+ body{font:11pt/1.58 var(--book);color:black;background:white}
+ .mast h1{font-size:15pt;text-align:center}
+ .mast>div{display:block;min-height:0}
+ .book-front,.print-contents{display:block}
+ .book-front,.print-contents,.chapter,.backmatter{padding-top:6mm;border:0!important}
+ main{padding:0;margin-block:0}
+ .chapter,.backmatter,.print-contents{break-before:page}
+ .chapter+.chapter,.backmatter{margin:0}
+ .chapter>h2,.backmatter>h2,.book-front>h2,.print-contents>h2{font-size:18pt;margin:7mm 0 5mm}
+ h3{font-size:14pt;margin:6mm 0 3mm}
+ h4{font-size:11.5pt;margin:3mm 0 2mm;break-after:avoid}
+ h4+span,h4+.anchor{break-after:avoid}
+ .chapter>.section>h3,.exercises h3,.lab-section h3,.answer-section h3{break-after:avoid}
+ main p{margin:1.5mm 0}
+ .print-contents a{text-decoration:none;color:black}
+ .print-contents dl{columns:2;column-gap:12mm}
+ .print-contents dl>div{break-inside:avoid;margin-bottom:3mm}
+ .print-contents dt{font-weight:bold}.print-contents dd{margin:0 0 0 1em}
+ .cross-nav,.front-start,.item-body .draft,.source-section>details,.source-section>details *,.feedback,.print-answer{display:none!important}
+ .choice-print{display:block}
+ .choices{display:flex!important;gap:1mm 4mm;flex-wrap:wrap}
+ .choices button{display:inline!important;min-height:0;border:0;background:transparent;font:inherit;padding:0}
+ .numbered-math,.math,.equation,.table-frame,.worked,.result,.definition{margin:3mm 0}
+ .problem-list>li{margin:3mm 0;break-inside:avoid}
+ .sql-tools,.tabs,.quorum-controls{display:none!important}
+ .enhanced .paper-code,.paper-code{display:block!important}
+ .sql{break-inside:avoid}
+ .plain-code,.paper-code,.sql{font-size:9.5pt}
+ tr{break-inside:avoid}
+ th,td{padding:1.1mm 2mm}
+ table{font-size:10pt}
+ .source-section{break-before:auto}
+ a,.item-number{color:black}
+}
+
+/* 位段、地址映射与实验控件采用讲义正文的纸色和细线。 */
+.figure{margin:18px auto}.figure figcaption{text-align:center;margin-bottom:6px;font-size:.94em}
+.bitstrip,.maprow{display:flex;align-items:stretch;gap:0;text-align:center}
+.bitstrip span,.maprow span{border:1px solid #999e91;padding:4px 8px;min-width:0;font-size:.9em;line-height:1.5}
+.bitstrip span+span{border-left:0}.bitstrip span:nth-child(2),.maprow span:last-child{background:var(--soft)}
+.bitstrip b,.maprow b{display:block;font:500 1em/1.55 var(--code),var(--book);overflow-wrap:anywhere}
+.f32 span:last-child{flex:1}.maprow{align-items:center;justify-content:center}.maprow span{min-width:22%}.maprow em{font-style:normal;padding:0 12px;font-size:.9em}.maprow em::after{content:" →"}
+.controls{display:flex;gap:10px 14px;align-items:end;flex-wrap:wrap;margin:12px 0;font:16px/1.6 var(--sans)}
+.controls label{display:grid;gap:3px}.controls input,.controls select{font:inherit;border:1px solid #b6bbae;border-radius:2px;background:var(--paper);padding:4px 7px;color:var(--ink);max-width:100%}
+.controls input{width:13em}.controls button{background:var(--accent);color:white;border-color:var(--accent);padding:4px 13px;min-height:36px}
+.lab .result{overflow-x:auto}.lab .result p{font:16px/1.7 var(--sans);text-indent:0}.draft small{display:block;color:var(--muted)}.draft textarea{min-height:6em}.draft summary{font-size:.95em}.source-section .unfold p{text-indent:0}
+.contents .print-action{border:0;color:var(--muted);font:16px/1.6 var(--sans);padding:5px 0}.print-action:hover{text-decoration:underline}
+.worked .sol-label{margin-bottom:0}.sol-label+.steps{margin-top:2px}.source-section .srcpdf{white-space:nowrap}
+@media(max-width:440px){.bitstrip span{padding:4px}.f32 b{font-size:.88em}.maprow em{padding:0 5px}.controls input{width:11em}}
+@media print{.controls,.lab .result,.draft,.print-action{display:none!important}.source-section details{display:block!important}.source-section details>summary,.source-section details>.unfold,.source-section details p,.source-section details a{display:revert!important}.bitstrip,.maprow{break-inside:avoid} .figure{break-inside:avoid}.choices button{color:black!important;background:transparent!important}}
+
+
+/* 期末区沿用书页正文、边线和字号。 */
+.mast h1 a{color:inherit;text-decoration:none}
+.header-actions,.mode-links{display:flex;align-items:center;gap:.95em}
+.mode-links{font-family:var(--book);white-space:nowrap}
+.mode-links a,.contents>summary,.contents .print-action{font-size:1em}
+.mode-links a:not([aria-current]),.quick-index a,.year-link,.topic-links a{color:var(--accent)}
+.mode-links a{text-decoration:none}
+.mode-links a[aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.29em}
+.contents nav>div.print-row{margin:5px 0 0;padding:6px 0 0}
+.contents .print-action{font:inherit;min-height:40px}
+.review-view{padding-top:57px;scroll-margin-top:calc(var(--head) + 18px)}
+.review-view>h2{font:700 clamp(26px,3vw,35px)/1.5 var(--book);text-align:center;margin:0 0 23px;letter-spacing:.045em}
+.review-view p{overflow-wrap:anywhere}
+.review-view .table-frame,.review-view .table-frame table{font-size:inherit}
+.review-view .table-frame table{min-width:min(100%,26rem)}
+.exam-list{margin:1.2em 0}
+.exam-year{border-top:1px solid var(--line);scroll-margin-top:calc(var(--head) + 18px)}
+.exam-year:last-child{border-bottom:1px solid var(--line)}
+.exam-year>summary{padding:.62em 0;font-weight:700}
+.exam-year>.exam-paper{padding:1px 0 1.4em}
+.exam-year .year-source,.exam-year .topic-links,.quick-index,.quick-message,#quick-search-panel p{text-indent:0}
+.exam-year .year-source{margin:.15em 0 .8em}
+.exam-problem{padding-top:.75em;margin-top:.55em}
+.exam-problem h3,.quick-topic h3{font:700 1.14em/1.55 var(--book);margin:.45em 0;text-align:left}
+.exam-problem .question>p:first-child,.exam-solution .unfold>p:first-child{margin-top:.3em}
+.exam-solution{margin:.65em 0}
+.exam-paper details>.unfold{padding:0 0 0 .9em}
+.topic-links{margin-top:.7em}
+.topic-links a+a{margin-left:.65em}
+.exam-paper pre{font-size:1em}
+.year-extras{font:700 1.14em/1.6 var(--book);text-align:left;margin:1.9em 0 .55em}
+#quick-search-panel{margin:1.15em 0}
+.lookup-actions{display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}
+#quick-search-panel label{font-weight:700}
+#topic-search{min-width:0;width:16em;max-width:100%;font:inherit;color:var(--ink);border:1px solid #b1b3a7;background:var(--paper);border-radius:2px;padding:.25em .55em}
+#quick-print{font:inherit;color:var(--accent);padding:.25em .55em}
+.quick-index{display:flex;flex-wrap:wrap;column-gap:.9em;row-gap:.15em;margin:.65em 0 1.4em;padding:0;list-style:none}
+.quick-index a{text-decoration:none}.quick-index a:hover{text-decoration:underline}
+.quick-topic{padding:1.15em 0 .75em;border-top:1px solid var(--line)}
+.quick-topic p{margin:.36em 0;text-indent:0}
+.quick-topic .topic-links{margin-top:.55em}
+.quick-topic .topic-links a{display:inline-block}
+.quick-topic .topic-links a+a{margin-left:0}
+.exam-list .topic-links,.quick-topic .topic-links{word-spacing:.15em}
+.review-view :where(details,input,button,a){scroll-margin-top:calc(var(--head) + 18px)}
+.draft,.draft summary,.lab .result p,.cross-nav,.source-section details,.figure figcaption,.numbered-math>span{font-size:inherit}
+.draft-status{color:var(--muted);text-indent:0}
+@media(max-width:530px){
+ .mast:not(.print-layout)>div{display:grid;grid-template-columns:1fr auto;row-gap:1px;padding:4px 0 3px}
+ .header-actions{display:contents}
+ .mode-links{grid-row:2;grid-column:1/-1;line-height:1.45;padding:0 0 .28em;gap:1.2em}
+ .contents{grid-row:1;grid-column:2}
+ :root{--head:82px}
+ .review-view{padding-top:34px}
+ .review-view>h2{font-size:25px}
+ .lookup-actions{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .lookup-actions label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ #topic-search{width:100%}
+}
+@media print{
+ .mast>div{display:block!important;padding:0}
+ .header-actions,.web-only,.exam-paper .topic-links,.exam-paper .year-source,.quick-topic .topic-links{display:none!important}
+ .review-view{padding-top:6mm}
+ .review-view>h2{font-size:18pt;margin:4mm 0 5mm}
+ .exam-year>summary,.quick-topic h3,.exam-problem h3,.year-extras{font-size:12pt}
+ .quick-topic{margin:0;padding:2.5mm 0 1.5mm;break-inside:avoid}
+ .quick-topic h3,.exam-problem h3,.exam-year>summary{break-after:avoid}
+ .review-view .table-frame{overflow:visible}
+ .review-view p{margin:1.5mm 0}
+}
+
+.review-view article[id], .review-view h3[id]{scroll-margin-top:calc(var(--head) + 18px)}
+
+@media(max-width:620px){
+ .exam-paper .table-frame:has(th:nth-child(6)) table{min-width:32rem}
+}
+</style>
+<style>
+.contents .reading-home { display: inline-block; margin: .5rem 0 .15rem; color: var(--accent); font-family: var(--sans); text-decoration: underline; text-underline-offset: .2em; }
+.mast a:focus-visible, .mast summary:focus-visible, .mast button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contents nav { overscroll-behavior: contain; }
+.source-list { padding-inline-start: 1.5em; }
+.source-list li { padding-block: .14em; }
+@media print { .reading-home { display: none !important; } }
+</style>
+<link href="../site-review.css" rel="stylesheet"/>
+<style>
+.source-note,.source-index{margin:1.2em 0;border-top:1px solid var(--line);padding:.5em 0 0}
+.source-note>summary,.source-index>summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.source-note p,.source-index p{text-indent:0}
+.source-note>p,.source-note>div,.source-index>div{margin:.55em 0}
+.source-index h3{font-size:1rem;margin:.9em 0 .3em}
+.source-index-links{display:flex;flex-wrap:wrap;gap:.2em 1.1em;list-style:none;padding:0;margin:.4em 0 .75em}
+.source-index-links li{margin:0}
+.source-index-links a,.source-note a{overflow-wrap:anywhere}
+.source-note [id],.source-note[id],.source-index[id],.source-index [id]{scroll-margin-top:calc(var(--head) + 18px)}
+@media print {
+ .source-index{display:none!important}
+ .source-note{break-inside:auto;margin:.75em 0 0}
+ .source-note>summary{break-after:avoid;display:block}
+ .source-note::details-content{content-visibility:visible}
+}
+</style>
+<link href="/courses/site-integration.css" rel="stylesheet"/></head><body class="fr-course"><a class="skip" href="#ch1">跳到正文</a><header class="mast"><div><h1><a data-route="learn" href="#learn">计算系统基础Ⅱ讲义</a></h1><div class="header-actions"><a class="course-archive-link" href="/courses/computer-organization/exams/">往年试卷</a><nav aria-label="主要导航" class="mode-links"><a data-route="finals" href="#finals">期末题目</a><a data-route="quick" href="#quick">开卷速查</a></nav><details class="contents"><summary>目录</summary><nav aria-label="讲义目录"><ul><li><a class="review-home" href="/">全部课程</a></li></ul><ul data-directory="learn"><li class="toc-row"><a class="" href="#preface">前言</a></li><li class="toc-row"><a class="" href="#ch1">第 1 章　计算机系统与数据表示</a><details class="toc-children"><summary aria-label="展开或收起第 1 章　计算机系统与数据表示的目录"></summary><div class="toc-branch"><a class="" href="#u1-1">1.1　存储程序计算机与 CPU 性能</a><a class="toc-sub" href="#u1-1-1">1.1.1　指令集体系结构与计算机组织</a><a class="toc-sub" href="#u1-1-2">1.1.2　时钟频率、指令数与 CPI</a><a class="" href="#u1-2">1.2　整数与浮点数的机器级表示</a><a class="toc-sub" href="#u1-2-1">1.2.1　整数编码与符号扩展</a><a class="toc-sub" href="#u1-2-2">1.2.2　IEEE 754 的符号、阶码与尾数</a><a class="" href="#u1-3">1.3　奇偶校验、海明码与 CRC</a><a class="toc-sub" href="#u1-3-1">1.3.1　校验组与错误定位</a><a class="" href="#exercises-1">习题一</a></div></details></li><li class="toc-row"><a class="" href="#ch2">第 2 章　整数与浮点数运算</a><details class="toc-children"><summary aria-label="展开或收起第 2 章　整数与浮点数运算的目录"></summary><div class="toc-branch"><a class="" href="#u2-1">2.1　加法器与补码溢出</a><a class="toc-sub" href="#u2-1-1">2.1.1　全加器与进位链</a><a class="toc-sub" href="#u2-1-2">2.1.2　补码加减法</a><a class="" href="#u2-2">2.2　移位乘法与除法</a><a class="toc-sub" href="#u2-2-1">2.2.1　乘法与 Booth 判别</a><a class="toc-sub" href="#u2-2-2">2.2.2　恢复余数除法</a><a class="" href="#u2-3">2.3　浮点运算与十进制运算</a><a class="toc-sub" href="#u2-3-1">2.3.1　对阶与规格化</a><a class="toc-sub" href="#u2-3-2">2.3.2　就近舍入与偶数规则</a><a class="toc-sub" href="#u2-3-3">2.3.3　8421 BCD 的加法修正</a><a class="" href="#exercises-2">习题二</a></div></details></li><li class="toc-row"><a class="" href="#ch3">第 3 章　主存储器与高速缓存</a><details class="toc-children"><summary aria-label="展开或收起第 3 章　主存储器与高速缓存的目录"></summary><div class="toc-branch"><a class="" href="#u3-1">3.1　半导体存储器与主存扩展</a><a class="toc-sub" href="#u3-1-1">3.1.1　存储介质与层次</a><a class="toc-sub" href="#u3-1-2">3.1.2　位扩展与字扩展</a><a class="" href="#u3-2">3.2　Cache 映射与地址划分</a><a class="toc-sub" href="#u3-2-1">3.2.1　标记、组号与块内偏移</a><a class="" href="#u3-3">3.3　替换算法、写策略与访存时间</a><a class="toc-sub" href="#u3-3-1">3.3.1　组内替换次序</a><a class="toc-sub" href="#u3-3-2">3.3.2　写命中与写缺失</a><a class="" href="#exercises-3">习题三</a></div></details></li><li class="toc-row"><a class="" href="#ch4">第 4 章　外部存储器与虚拟存储器</a><details class="toc-children"><summary aria-label="展开或收起第 4 章　外部存储器与虚拟存储器的目录"></summary><div class="toc-branch"><a class="" href="#u4-1">4.1　磁盘访问时间与调度</a><a class="toc-sub" href="#u4-1-1">4.1.1　寻道、旋转等待与传输</a><a class="toc-sub" href="#u4-1-2">4.1.2　扫描调度的折返位置</a><a class="" href="#u4-2">4.2　磁盘阵列与固态存储</a><a class="toc-sub" href="#u4-2-1">4.2.1　条带、镜像与校验</a><a class="toc-sub" href="#u4-2-2">4.2.2　SSD、光盘与磁带</a><a class="" href="#u4-3">4.3　分页、分段与地址转换</a><a class="toc-sub" href="#u4-3-1">4.3.1　分页保留页内偏移</a><a class="toc-sub" href="#u4-3-2">4.3.2　连续分区、分段和段页式</a><a class="" href="#u4-4">4.4　快表与数据 Cache 的访问过程</a><a class="toc-sub" href="#u4-4-1">4.4.1　地址翻译、权限检查与数据访问</a><a class="" href="#exercises-4">习题四</a></div></details></li><li class="toc-row"><a class="" href="#ch5">第 5 章　总线与指令系统</a><details class="toc-children"><summary aria-label="展开或收起第 5 章　总线与指令系统的目录"></summary><div class="toc-branch"><a class="" href="#u5-1">5.1　总线仲裁、时序与带宽</a><a class="toc-sub" href="#u5-1-1">5.1.1　一次总线事务</a><a class="toc-sub" href="#u5-1-2">5.1.2　同步与异步传输</a><a class="" href="#u5-2">5.2　指令格式、字节序与过程调用</a><a class="toc-sub" href="#u5-2-1">5.2.1　操作码、操作数与地址字段</a><a class="toc-sub" href="#u5-2-2">5.2.2　字节序与栈</a><a class="" href="#u5-3">5.3　寻址方式与有效地址</a><a class="toc-sub" href="#u5-3-1">5.3.1　有效地址 EA 与操作数</a><a class="" href="#exercises-5">习题五</a></div></details></li><li class="toc-row"><a class="" href="#ch6">第 6 章　指令周期与流水线</a><details class="toc-children"><summary aria-label="展开或收起第 6 章　指令周期与流水线的目录"></summary><div class="toc-branch"><a class="" href="#u6-1">6.1　指令周期与流水线性能</a><a class="toc-sub" href="#u6-1-1">6.1.1　取指、间址、执行与中断</a><a class="" href="#u6-2">6.2　流水线冒险、转发与停顿</a><a class="toc-sub" href="#u6-2-1">6.2.1　三类冒险的判别</a><a class="toc-sub" href="#u6-2-2">6.2.2　停顿时的控制信号</a><a class="" href="#u6-3">6.3　分支预测、精确异常与多发射</a><a class="toc-sub" href="#u6-3-1">6.3.1　双位饱和计数器</a><a class="toc-sub" href="#u6-3-2">6.3.2　指令级并行与提交</a><a class="" href="#exercises-6">习题六</a></div></details></li><li class="toc-row"><a class="" href="#ch7">第 7 章　寄存器、微操作与控制器</a><details class="toc-children"><summary aria-label="展开或收起第 7 章　寄存器、微操作与控制器的目录"></summary><div class="toc-branch"><a class="" href="#u7-1">7.1　寄存器与微操作序列</a><a class="toc-sub" href="#u7-1-1">7.1.1　寄存器的内容与用途</a><a class="toc-sub" href="#u7-1-2">7.1.2　微操作的依赖与并行</a><a class="" href="#u7-2">7.2　硬布线控制器与微程序控制器</a><a class="toc-sub" href="#u7-2-1">7.2.1　控制信号的产生与定序</a><a class="" href="#exercises-7">习题七</a></div></details></li><li class="toc-row"><a href="#ch8">第 8 章　输入输出与 DMA</a></li><li class="toc-row"><a href="#system-worked">贯通计算题</a></li><li class="toc-row"><a class="" href="#case">综合练习　追踪一次数组求和</a></li><li class="toc-row"><a class="" href="#labs">附录 A　演算实验</a><details class="toc-children"><summary aria-label="展开或收起附录 A　演算实验的目录"></summary><div class="toc-branch"><a class="" href="#lab-1">A.1　四位加法器</a><a class="" href="#lab-2">A.2　同一串块号的命中与替换</a><a class="" href="#lab-3">A.3　双位饱和计数器</a></div></details></li><li class="toc-row"><a class="" href="#answers">附录 B　习题答案与提示</a><details class="toc-children"><summary aria-label="展开或收起附录 B　习题答案与提示的目录"></summary><div class="toc-branch"><a class="" href="#ans1">习题一</a><a class="" href="#ans2">习题二</a><a class="" href="#ans3">习题三</a><a class="" href="#ans4">习题四</a><a class="" href="#ans5">习题五</a><a class="" href="#ans6">习题六</a><a class="" href="#ans7">习题七</a><a class="" href="#caseans">综合练习解析</a></div></details></li><li class="toc-row"><a href="#systems-audit">资料索引</a></li></ul><ul data-directory="finals"><li class="toc-row"><a href="#paper-2025">2025 年期末回忆</a></li><li class="toc-row"><a href="#paper-2024">2024 年期末回忆</a></li><li class="toc-row"><a href="#paper-2021">2021 年期末回忆</a></li><li class="toc-row"><a href="#paper-2020">2020 年期末回忆</a></li><li class="toc-row"><a href="#paper-2013">2013 年 A 卷</a></li><li class="toc-row"><a href="#paper-2012">2012 年 A 卷</a></li><li class="toc-row"><a href="#paper-2015">2015 年期中卷</a></li><li class="toc-row"><a href="#paper-2014-mid">2014 年期中卷</a></li></ul><ul data-directory="quick"><li class="toc-row"><a href="#q-perf">CPU 性能与单位</a></li><li class="toc-row"><a href="#q-float">补码、IEEE 754 与浮点运算</a></li><li class="toc-row"><a href="#q-codes">奇偶校验、海明码与 CRC</a></li><li class="toc-row"><a href="#q-alu">加法器、Booth、除法与 BCD</a></li><li class="toc-row"><a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></li><li class="toc-row"><a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></li><li class="toc-row"><a href="#q-vm">页表、TLB 与虚实地址</a></li><li class="toc-row"><a href="#q-disk">磁盘延迟、调度与 RAID</a></li><li class="toc-row"><a href="#q-bus">总线带宽与握手时序</a></li><li class="toc-row"><a href="#q-isa">指令格式、寻址与字节序</a></li><li class="toc-row"><a href="#q-pipe">流水线时空图、RAW 与旁路</a></li><li class="toc-row"><a href="#q-branch">分支预测、控制冒险与异常</a></li><li class="toc-row"><a href="#q-io">I/O 中断、DMA 与优先级</a></li><li class="toc-row"><a href="#q-control">取指微操作与控制器</a></li></ul><div class="print-row"><button class="print-action" id="print" type="button">打印当前内容</button></div></nav></details></div></div></header><main><div data-view="learn" id="learn"><section class="book-front" id="preface"><h2>前言</h2><p>从一句数组求和出发，可以追问三个问题：内存里的位串表示什么数，这个数存在哪个地址，处理器在哪一拍能够使用它。前两章讨论表示与运算，第三、四章追踪数据在存储层次中的位置，后三章沿着指令的执行过程解释寻址、流水线与控制信号。</p><p>各章末尾附习题。点题号可查阅附录 B 的答案，再点答案的题号即可回到原题。附录 A 的三个实验可以改变输入，逐步核对手算过程。</p><p class="front-start"><a class="" href="#ch1">开始阅读</a></p><p><a href="#systems-audit">课件、历年题逐份核对</a></p></section><section class="print-contents" id="paper-toc"><h2>目录</h2><dl><div><dt><a class="" href="#ch1">第 1 章　计算机系统与数据表示</a></dt><dd><a class="" href="#u1-1">1.1　存储程序计算机与 CPU 性能</a></dd><dd><a class="" href="#u1-2">1.2　整数与浮点数的机器级表示</a></dd><dd><a class="" href="#u1-3">1.3　奇偶校验、海明码与 CRC</a></dd></div><div><dt><a class="" href="#ch2">第 2 章　整数与浮点数运算</a></dt><dd><a class="" href="#u2-1">2.1　加法器与补码溢出</a></dd><dd><a class="" href="#u2-2">2.2　移位乘法与除法</a></dd><dd><a class="" href="#u2-3">2.3　浮点运算与十进制运算</a></dd></div><div><dt><a class="" href="#ch3">第 3 章　主存储器与高速缓存</a></dt><dd><a class="" href="#u3-1">3.1　半导体存储器与主存扩展</a></dd><dd><a class="" href="#u3-2">3.2　Cache 映射与地址划分</a></dd><dd><a class="" href="#u3-3">3.3　替换算法、写策略与访存时间</a></dd></div><div><dt><a class="" href="#ch4">第 4 章　外部存储器与虚拟存储器</a></dt><dd><a class="" href="#u4-1">4.1　磁盘访问时间与调度</a></dd><dd><a class="" href="#u4-2">4.2　磁盘阵列与固态存储</a></dd><dd><a class="" href="#u4-3">4.3　分页、分段与地址转换</a></dd><dd><a class="" href="#u4-4">4.4　快表与数据 Cache 的访问过程</a></dd></div><div><dt><a class="" href="#ch5">第 5 章　总线与指令系统</a></dt><dd><a class="" href="#u5-1">5.1　总线仲裁、时序与带宽</a></dd><dd><a class="" href="#u5-2">5.2　指令格式、字节序与过程调用</a></dd><dd><a class="" href="#u5-3">5.3　寻址方式与有效地址</a></dd></div><div><dt><a class="" href="#ch6">第 6 章　指令周期与流水线</a></dt><dd><a class="" href="#u6-1">6.1　指令周期与流水线性能</a></dd><dd><a class="" href="#u6-2">6.2　流水线冒险、转发与停顿</a></dd><dd><a class="" href="#u6-3">6.3　分支预测、精确异常与多发射</a></dd></div><div><dt><a class="" href="#ch7">第 7 章　寄存器、微操作与控制器</a></dt><dd><a class="" href="#u7-1">7.1　寄存器与微操作序列</a></dd><dd><a class="" href="#u7-2">7.2　硬布线控制器与微程序控制器</a></dd></div><div><dt><a class="" href="#case">综合练习　追踪一次数组求和</a></dt></div><div><dt>参考课件</dt></div><div><dt><a class="" href="#labs">附录 A　演算实验</a></dt></div><div><dt><a class="" href="#answers">附录 B　习题答案与提示</a></dt></div></dl></section><section class="chapter" id="ch1"><h2 id="title-ch1" tabindex="-1"><span class="chapter-mark">第 1 章</span><span class="chapter-topic">计算机系统与数据表示</span></h2><p><span>执行 <code>sum += a[i]</code>，要先按地址取出一个数组元素，再把它加到累加器里。内存给出的只是一串位。它代表哪条指令、哪个整数，处理器读它要花多少时间？这几个问题分别引出指令集、数据表示和性能。</span></p><section class="section" id="u1-1"><h3><span class="num">1.1</span>　存储程序计算机与 CPU 性能</h3><h4 id="u1-1-1"><span class="num">1.1.1</span>　指令集体系结构与计算机组织</h4><p>设累加器里存着 7，数组元素 a[i] 的值为 −2。用一条取数指令和一条加法指令完成求和，两步之间要用寄存器保存取出的值。表中 R1 为临时寄存器，R5 保存累加值。</p><div class="table-frame"><table><thead><tr><th scope="col">操作</th><th scope="col">R1 的内容</th><th scope="col">R5 的内容</th></tr></thead><tbody><tr><td>执行前</td><td>未用到</td><td>7</td></tr><tr><td>取数　R1 ← a[i]</td><td>−2</td><td>7</td></tr><tr><td>加法　R5 ← R5 + R1</td><td>−2</td><td>5</td></tr></tbody></table></div><p>执行完第二步，程序能读到 R5 中的 5。取数时是否命中 Cache 会影响耗时，但两条指令规定的结果相同。这正是区分指令集约定和硬件实现的一个例子。</p><p class="definition"><strong>定义 1.1.1</strong>（指令集体系结构）　程序员编写机器级程序时可以依赖的约定，称为<b>指令集体系结构</b>（ISA）。这些约定包括机器指令、寄存器、数据类型和寻址方式。</p><p>计算机组织描述这些约定怎样落到硬件上，例如加法器怎样进位、Cache 有多大。同一 ISA 可以采用多种组织。</p><p>存储程序计算机把指令和数据编码后放入可寻址的存储器。PC 给出取指位置，控制器解释指令并发出控制信号，运算器处理数据，顺序执行时 PC 指向下一条，分支可以改写它。I/O 模块负责同外设交换信息。</p><h4 id="u1-1-2"><span class="num">1.1.2</span>　时钟频率、指令数与 CPI</h4><div class="numbered-math"><div>CPU 时间 = 动态指令数 IC × 平均 CPI ÷ 时钟频率 f</div><span>（1.1-1）</span></div><p>CPI 表示每条指令平均消耗的周期数。按实际执行次数加权，不能用程序清单里两类指令的行数求平均。频率用 Hz 时结果是秒，同一任务的加速比为旧时间除以新时间。</p><div class="worked" id="eg-u1-1"><p class="problem"><strong>例 1.1.1</strong>　同一程序可通过降低 CPI 或提高主频来优化。比较下面两个方案的 CPU 时间。</p><p>某程序执行 100 万条指令，其中 80% 每条 1 周期，20% 每条 4 周期。时钟为 2 GHz。方案甲把后一类改为 2 周期，方案乙只把频率升到 2.5 GHz。</p><p><strong>解</strong>　原平均 CPI = 0.8×1 + 0.2×4 = 1.6，原时间为 0.8 ms。</p><p>甲的 CPI 为 1.2，用时 0.60 ms，乙用时 1.6×10⁶ ÷ (2.5×10⁹) = 0.64 ms。甲完成同一任务更早。</p></div><p><strong>说明</strong>　做性能题先圈出比较对象。同一任务若因编译优化改变了 IC，应重新计算总时间。MIPS 只统计每秒执行多少百万条指令。</p>
+<details class="source-note"><summary id="systems-source-00">第 0 讲　课程导论</summary>
+<p>教学大纲（原课件第 6–10 页）可作为八章复习顺序。先从程序看抽象层，再问该动作由哪些部件、数据通路和控制信号完成。例如 <code>LOAD</code> 的语义由 ISA 约定，五级还是六级流水、有无 L1 Cache 是组织设计。把同一指令分别向下追到<a href="#case">数组求和综合题</a>中的地址、总线和控制器，可以检查是否混淆各层。原课件的授课安排与联系方式不属于技术题。</p>
+</details>
+<details class="source-note"><summary id="systems-source-01">第 1 讲　体系结构、性能与部件</summary>
+<p>第 8–17 页把晶体管集成、CPU 芯片结构与系统抽象区分开。摩尔定律描述的是集成度长期增长的经验规律，不能直接推出频率、单线程速度或每一种程序的执行时间都会同比改善。旧 ISA 可以由新微架构实现。一次 I/O 中断是处理器与设备协作的机制，与缓存缓解内存墙、增加片上并行单位解决的问题不同。</p>
+<p>第 19–32 页的性能设计原则可手算：若某段占原时间 20%，提速 5 倍，总加速比是 1/(0.8+0.2/5)≈1.19，即使该段无限快上界也只有 1.25。若频率变成 2 倍且 CPI 恰好也因流水变深而变成 2 倍，在指令数不变的假设下执行时间不变。基准统计见<a href="#u1-1-2">CPU 性能</a>和<a href="#e-2012-2">2012 卷的 MIPS 比较</a>。</p>
+</details>
+</section><section class="section" id="u1-2"><h3><span class="num">1.2</span>　整数与浮点数的机器级表示</h3><h4 id="u1-2-1"><span class="num">1.2.1</span>　整数编码与符号扩展</h4><p>从内存读出一个字节 11111110，按无符号整数读是 254，按八位补码读是 −2。位宽和解释规则共同决定数值。</p><p>n 位无符号数的各位权重从 2⁰ 到 2ⁿ⁻¹，范围为 0 到 2ⁿ−1。补码最高位权重变为 −2ⁿ⁻¹，范围为 −2ⁿ⁻¹ 到 2ⁿ⁻¹−1。负数也可用“真值加 2ⁿ”编码。扩宽补码时复制符号位，扩宽无符号数时补零。</p><p>原码用符号位和绝对值，反码把正数各位取反来表示对应负数，两者都能编码两个零。移码把真值加偏置后存储，读题时先确认偏置。</p><h4 id="u1-2-2"><span class="num">1.2.2</span>　IEEE 754 的符号、阶码与尾数</h4><div class="table-frame"><table><thead><tr><th scope="col">binary32 字段</th><th scope="col">怎样解释</th></tr></thead><tbody><tr><td>符号 s（1 位）</td><td>s=1 时数值为负，包括负零的符号。</td></tr><tr><td>阶码 E（8 位）</td><td>1 至 254 为规格化数，实际指数 e=E−127。</td></tr><tr><td>小数字段 F（23 位）</td><td>规格化有效数为 1.f，E=0 时为 0.f，指数取 −126。这里 f 表示 F 的二进制小数位。</td></tr></tbody></table></div><p>E=0 且 F=0 表示零。E=255 时，F=0 表示无穷，F≠0 表示 NaN。binary64 的三个字段依次为 1、11、52 位，规格化数偏置为 1023。</p><div class="worked" id="eg-u1-2"><p class="problem"><strong>例 1.2.1</strong>　将 −6.5 编码为 IEEE 754 单精度浮点数。</p><p><strong>解</strong>　绝对值 6.5 = 110.1₂ = 1.101₂ × 2²。符号 s=1，E=2+127=129，即 10000001₂。</p><p>去掉隐含的最高位 1，F 写 101 后补 20 个零。按 s、E、F 拼接，十六进制结果为 0xC0D00000。</p></div><p><strong>说明</strong>　最小正非规格化单精度数的值为 2⁻¹²⁶ × 2⁻²³ = 2⁻¹⁴⁹。跨过 E=0 与 E=1 的边界时，指数取值相同，隐含位改变。</p><figure class="figure"><figcaption>−6.5 的 binary32 字段</figcaption><div class="bitstrip f32"><span><b>1</b>s</span><span><b>10000001</b>E</span><span><b>10100000000000000000000</b>F</span></div></figure></section><section class="section" id="u1-3"><h3><span class="num">1.3</span>　奇偶校验、海明码与 CRC</h3><h4 id="u1-3-1"><span class="num">1.3.1</span>　校验组与错误定位</h4><p>收到一串数据时，接收方没有发送端的副本。它只能重新检查发送端约定的关系，看哪些关系被破坏了。</p><p>偶校验使含校验位的整组中 1 的个数为偶数，异或所有位应为 0。翻转任意奇数位会改变校验结果，偶数位翻转会漏检。海明码让每一位参加不同组合的校验，单个位出错时便能定位。</p><div class="numbered-math"><div>k 个数据位，r 个校验位，单错纠正要求 2ʳ ≥ k+r+1</div><span>（1.3-1）</span></div><p>把位置从 1 起编号，1、2、4、8… 位置放校验位。位置 j 的二进制编号中哪一位是 1，就参加相应组。接收时按相同分组算出综合征，从高到低拼接即错误位置（假定至多一错）。</p><div class="worked" id="eg-u1-3"><p class="problem"><strong>例 1.3.1</strong>　按位置 1 至 7 顺序书写，对数据 1011 作海明偶校验编码；再用生成串 1011 为数据 1101 计算 CRC。</p><p><strong>解</strong>　按位置 1→7 书写。数据 1011 顺次放到位置 3、5、6、7。组 1 查 1、3、5、7，组 2 查 2、3、6、7，组 4 查 4、5、6、7，算得 p₁=0、p₂=1、p₄=0，码字为 0110011。</p><p>第 6 位翻转后，组 2、4 检查失败，组 1 通过。(s₄s₂s₁)=110₂=6，翻回第 6 位。</p><p>CRC 把位串当成二进制多项式。生成串 1011 的次数是 3。数据 1101 后补三个零，用模 2 除法求余：1101000 ⊕ 1011000 = 0110000，再异或 0101100 得 0011100，再异或 0010110 得 0001010，再异或 0001011 得 0000001。发送 1101001。</p></div><p><strong>说明</strong>　CRC 校验时直接用收到的码字除以同一个生成串。余数非零说明有错，余数为零表示通过这项检查。</p>
+<details class="source-note"><summary id="systems-source-02">第 2 讲　机器数、舍入与校验</summary>
+<p>同样的 8 位串 <code>10000001</code>，作为无符号数是 129，作为原码是 −1，作为补码是 −127，按偏置 128 的移码解释则是 1；先确定数制和位宽。偏置 2<sup>n−1</sup> 的移码可由补码翻转最高位得到，浮点的指数偏置另按格式规定。单精度最小正次正规为 2<sup>−149</sup>，最大次正规是 (1−2<sup>−23</sup>)·2<sup>−126</sup>，紧接着是最小正正规 2<sup>−126</sup>。全 1 阶字段中，小数域为零表示有符号无穷，其余为 NaN；0÷0 与非零有限数除以零要分别处理。</p>
+<p>第 20–21 页的四舍入方向用一组自测区分。若两个相邻可表示数为 −1.50、−1.25，真值 −1.30，就近取 −1.25，向 +∞ 及向 0 也取 −1.25，向 −∞ 取 −1.50。发现差错但无法确定出错位时不要改数据。普通海明码可以纠正单错；想在纠单错的同时识别双错，须加一位全局奇偶校验构成 SECDED。进阶例见<a href="#u1-2-2">浮点字段</a>与<a href="#u1-3-1">综合征定位</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-1"><h3>习题一</h3><ol class="problem-list" role="list"><li id="exercise-1-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-1-1" title="查看答案">1.</a><div class="item-body"><fieldset class="quiz" data-correct="1" data-quiz="exercise-1-1"><legend>1.5 GHz 的处理器执行 300 万条指令，平均 CPI 为 2，需要多少毫秒？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．0.4 ms</button><button aria-pressed="false" data-choice="1" type="button">B．4 ms</button><button aria-pressed="false" data-choice="2" type="button">C．6 ms</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-1-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-1-2" title="查看答案">2.</a><div class="item-body"><p>程序原来有 40% 的时间用于访存。仅把这部分加快到原来的两倍，整体加速比是多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="1.1 两题的草稿" data-key="u1-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-1-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-1-3" title="查看答案">3.</a><div class="item-body"><p>把四位补码 1011 扩为八位，并分别给出原四位按有符号、无符号解释的值。</p></div></li><li id="exercise-1-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-1-4" title="查看答案">4.</a><div class="item-body"><p>0x3F400000 的 binary32 真值是什么？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="1.2 两题的草稿" data-key="u1-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-1-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-1-5" title="查看答案">5.</a><div class="item-body"><p>8 位数据采用可纠正单错的海明码，最少需要几位校验？综合征 1001 指向哪里？</p></div></li><li id="exercise-1-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-1-6" title="查看答案">6.</a><div class="item-body"><p>数据 1101 使用生成串 1011 编成码字 1101001。若传输中最低位翻转，用同一生成串校验时余数是多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="1.3 两题的草稿" data-key="u1-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans1">查看习题一的答案</a></p></section></section><section class="chapter" id="ch2"><h2 id="title-ch2" tabindex="-1"><span class="chapter-mark">第 2 章</span><span class="chapter-topic">整数与浮点数运算</span></h2><p>把四位加法器的两个输入设为 0111 和 0001，输出是 1000。把它读成无符号数，7 加 1 正好等于 8；把它读成补码，四位里却装不下这个和。本章先从一位进位信号入手，再看同一套加法和移位电路怎样完成乘除法。</p><section class="section" id="u2-1"><h3><span class="num">2.1</span>　加法器与补码溢出</h3><h4 id="u2-1-1"><span class="num">2.1.1</span>　全加器与进位链</h4><p>一个四位加法器只交付四位结果和一位进位。同一组导线上，CPU 怎样同时支持有符号和无符号加法？</p><p>设 cᵢ 是进入第 i 位的进位。取传播信号 pᵢ=aᵢ XOR bᵢ，生成信号 gᵢ=aᵢ AND bᵢ。和位为 pᵢ XOR cᵢ，下一进位为 gᵢ OR (pᵢ AND cᵢ)。串行进位要等低位算完，先行进位展开依赖式，从一组输入并行求进位。分组先行用于折中延迟和门电路规模。</p><div class="numbered-math"><div>c₂ = g₁ OR (p₁ AND g₀) OR (p₁ AND p₀ AND c₀)</div><span>（2.1-1）</span></div><h4 id="u2-1-2"><span class="num">2.1.2</span>　补码加减法</h4><p>按 n 位截断时，A−B 与 A+(按位取反 B)+1 同余。减法控制信号决定是否翻转第二个操作数并把初始进位设为 1。无符号减法按这一实现若末端无进位，表示发生借位。体系结构怎样命名借位标志要看题设。</p><div class="worked" id="eg-u2-1"><p class="problem"><strong>例 2.1.1</strong>　分别按无符号数和补码解释下面两个四位加法，比较末端进位与有符号溢出。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">输入</th><th scope="col">保留结果与进位</th><th scope="col">以补码解释</th></tr></thead><tbody><tr><td>0111 + 0001</td><td>1000，进位 0</td><td>7+1=8 越过正上界，结果位串读成 −8。</td></tr><tr><td>1111 + 0001</td><td>0000，进位 1</td><td>−1+1=0，结果可表示。</td></tr></tbody></table></div></div><p><strong>说明</strong>　有符号加法看同号相加是否得到异号结果，也可用进入符号位与移出符号位的进位异或。减法 A−B 仅在 A、B 异号且结果与 A 异号时发生有符号溢出。</p><p class="cross-nav"><a class="" href="#lab-1">实验 A.1　四位加法器</a></p></section><section class="section" id="u2-2"><h3><span class="num">2.2</span>　移位乘法与除法</h3><h4 id="u2-2-1"><span class="num">2.2.1</span>　乘法与 Booth 判别</h4><p>手写长乘法时，每个乘数位决定是否加入一个部分积。硬件可以反复使用同一加法器，把对齐的工作交给移位寄存器。</p><p>无符号乘法逐位检查乘数，某位为 1 就把对应移位后的被乘数加入总和。例如 5×6 = (5≪1)+(5≪2)=30。n 位乘 n 位，保留完整乘积通常需 2n 位。</p><p>Booth 用相邻位表示连续的 1。设 A 为部分积高半、Q 为乘数、M 为被乘数，附加位 q 初值为 0。检查 (Q₀,q)，01 加 M，10 减 M，00 或 11 保持。每轮把 [A,Q,q] 一起算术右移，重复 n 轮。最高符号位要得到扩展，实现中可加宽 A 和 M 处理最小负数。</p><div class="worked" id="eg-u2-2"><p class="problem"><strong>例 2.2.1</strong>　用四位 Booth 算法计算 (−3) × 2。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">轮次与判别对</th><th scope="col">右移前对 A 的操作</th><th scope="col">右移后 A / Q / q</th></tr></thead><tbody><tr><td>初值</td><td>M=1101</td><td>0000 / 0010 / 0</td></tr><tr><td>1 · 00</td><td>保持</td><td>0000 / 0001 / 0</td></tr><tr><td>2 · 10</td><td>减 M，A=0011</td><td>0001 / 1000 / 1</td></tr><tr><td>3 · 01</td><td>加 M，A=1110</td><td>1111 / 0100 / 0</td></tr><tr><td>4 · 00</td><td>保持</td><td>1111 / 1010 / 0</td></tr></tbody></table></div><p>乘积读 [A,Q]=11111010₂，即 −6。检查符号时要按八位补码解释。</p></div><h4 id="u2-2-2"><span class="num">2.2.2</span>　恢复余数除法</h4><p>对无符号被除数从高位逐位引入。每轮把当前余数左移并带入下一位，试减除数，非负则商该位为 1，负则商 0 并加回除数。不恢复法保留暂时的负余数，并在下一轮据其符号选择加或减，最后按需修正。</p>
+<details class="source-note"><summary id="systems-source-03">第 3 讲　ALU、补码乘除与阵列</summary>
+<p>第 19、31 页的阵列单元可用位权理解。无符号乘法中，部分积 xᵢyⱼ 进入权 2<sup>i+j</sup> 的一列，全加器的和留在同列、进位送高一列；串行移位实现复用加法器，阵列实现用更多硬件并行传播。补码符号位带负权，直接套无符号阵列会错；可使用补码符号修正或<a href="#u2-2-1">Booth 判别</a>。</p>
+<p>补码除法“够减”用同号减、异号加，检查试运算是否跨过零而决定当前商位，最后按被除数和除数的符号确定商。本课 −7÷3 采用向零截断得商 −2、余数 −1，恒等式是 −7=3·(−2)+(−1)。不恢复余数的无符号演算可记 <code>R←2R+b−D</code>（上轮 R 非负），负时改为 <code>2R+b+D</code>；本轮 R≥0 商位 1，否则 0，结束仍负则加 D。对 13÷3，逐位 1101 对应 R=−2、0、−3、−2，得商 0100，最终修正余数 1。对照<a href="#u2-2-2">恢复余数</a>看为什么不需要每次回写。</p>
+</details>
+</section><section class="section" id="u2-3"><h3><span class="num">2.3</span>　浮点运算与十进制运算</h3><h4 id="u2-3-1"><span class="num">2.3.1</span>　对阶与规格化</h4><p>浮点数相加要先让两串有效数对齐到同一数位。指数差得越多，小数一方越多的低位会被移出保留范围。</p><p>加减先对阶，小阶有效数右移，对齐后按符号做有效数加减。出现进位时右移并增阶，相消出现前导零时左移并减阶。保留额外低位，最后舍入并再查是否需要规格化，以及是否上溢或进入非规格化范围。</p><p>乘除先确定符号（两符号位异或），再处理有效数与阶。对于规格化数，乘法的实际指数相加，除法相减。若直接操作偏置阶码，乘积初始阶码 E₁+E₂−偏置，商为 E₁−E₂+偏置，规格化还可能改变阶码。</p><div class="worked" id="eg-u2-3"><p class="problem"><strong>例 2.3.1</strong>　计算 1.000₂ × 2¹ − 1.110₂ × 2⁰，并将结果规格化。</p><p><strong>解</strong>　计算 1.000₂×2¹ − 1.110₂×2⁰。第二项改写为 0.111₂×2¹，相减得 0.001₂×2¹。</p><p>向左移三位并将指数减三，得 1.000₂×2⁻² = 0.25。中途若过早丢位，抵消后会放大误差。</p></div><h4 id="u2-3-2"><span class="num">2.3.2</span>　就近舍入与偶数规则</h4><p>就近舍入遇到正中点时选保留末位为偶数的值。例如保留三位有效数，1.011₂ 恰好在 1.01₂ 与 1.10₂ 之间，取 1.10₂。保护位及后续位帮助区分正中点与略过中点，粘滞位汇总更低各位的逻辑或。</p><h4 id="u2-3-3"><span class="num">2.3.3</span>　8421 BCD 的加法修正</h4><p>8421 BCD 用四位表示一个十进制数字，合法范围 0000 至 1001。逐个十进制位相加，若四位和大于 9 或产生进位，就加 0110 修正，并向高十进制位进 1。减法可在固定十进制位宽内加十的补数。</p>
+<details class="source-note"><summary id="systems-source-04">第 4 讲　浮点、保护位与十进制运算</summary>
+<p>第 15–18 页的 16 位课堂格式中，先编码后实际参与运算的是 652.0 和 −7.4765625；它们的和为 644.5234375。在该指数区间相邻可表示值是 644 和 645，故就近、向 +∞ 得 645，向 0、向 −∞ 得 644。减去 −7.4765625 时精确中间为 659.4765625，就近得 659，向 +∞ 得 660。若对阶先把小数低位全截掉，特别容易把靠近中点的比较判错。按<a href="#u2-3-2">保护位和粘滞位</a>保持到最终舍入。</p>
+<p>原码加减先比两个操作数的符号，再选绝对值加法或减法，异号相加结果随较大绝对值的符号。三位十进制 309−125 可写 309+(1000−125)=1184，舍第 4 位进位得 +184；反向 125+691=816 无进位，对 816 再取十补得 −184。十补是九补再加 1，在合法 BCD 数位上做十进制级联，不能把整串当二进制直接减。扩展例见<a href="#e-2014-mid-3">2014 期中 NBCD</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-2"><h3>习题二</h3><ol class="problem-list" role="list"><li id="exercise-2-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-2-1" title="查看答案">1.</a><div class="item-body"><fieldset class="quiz" data-correct="0" data-quiz="exercise-2-1"><legend>四位加法 1000 + 1111 的结果、末端进位及有符号溢出分别是什么？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．0111，进位 1，有溢出</button><button aria-pressed="false" data-choice="1" type="button">B．0111，进位 1，无溢出</button><button aria-pressed="false" data-choice="2" type="button">C．1111，进位 0，有溢出</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-2-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-2-2" title="查看答案">2.</a><div class="item-body"><p>用四位加法器求 0011−0101，写出加法器输入并判断借位。</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="2.1 两题的草稿" data-key="u2-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-2-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-2-3" title="查看答案">3.</a><div class="item-body"><p>用恢复余数法算 1101₂ ÷ 0011₂，写出每轮确定的商位和余数。</p></div></li><li id="exercise-2-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-2-4" title="查看答案">4.</a><div class="item-body"><p>四位有符号除法按向零截断，−7 ÷ 3 的商和余数是什么？−8 ÷ (−1) 有什么问题？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="2.2 两题的草稿" data-key="u2-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-2-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-2-5" title="查看答案">5.</a><div class="item-body"><p>用 8421 BCD 算 29+18，写出个位修正。</p></div></li><li id="exercise-2-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-2-6" title="查看答案">6.</a><div class="item-body"><p>规格化数 1.10₂×2² 与 1.00₂×2⁻¹ 相乘，结果是多少？若有效数是 1.001₂，保留三位有效数按就近偶数怎样舍入？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="2.3 两题的草稿" data-key="u2-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans2">查看习题二的答案</a></p></section></section><section class="chapter" id="ch3"><h2 id="title-ch3" tabindex="-1"><span class="chapter-mark">第 3 章</span><span class="chapter-topic">主存储器与高速缓存</span></h2><p>读取数组的第一个元素时，处理器可能要等主存；紧接着读第二个元素，却可能很快。主存按地址组织字节，Cache 按块保存近期访问的数据。这两种粒度的差别，解释了顺序读数组时许多看似意外的命中。</p><section class="section" id="u3-1"><h3><span class="num">3.1</span>　半导体存储器与主存扩展</h3><h4 id="u3-1-1"><span class="num">3.1.1</span>　存储介质与层次</h4><p>看到芯片规格 8K×4，可以把它画成 8192 行、每行 4 位的数据表。行数决定能选多少地址，一行的宽度决定一次取出几位。</p><div class="table-frame"><table><thead><tr><th scope="col">介质</th><th scope="col">位元与使用方式</th><th scope="col">典型用途</th></tr></thead><tbody><tr><td>SRAM</td><td>双稳态电路保持位值，通电时无需周期刷新，单位容量成本较高</td><td>Cache</td></tr><tr><td>DRAM</td><td>电容电荷表示位值，需周期刷新，读出后需恢复</td><td>主存</td></tr><tr><td>ROM / Flash</td><td>断电保留信息。掩膜 ROM 在制造时写入，Flash 可电擦写，通常按块擦除</td><td>固件、外存</td></tr></tbody></table></div><p>SDRAM 让访问与时钟同步，DDR 在一个时钟的两个边沿传送数据。DRAM 集中刷新会占用一段连续时间，分散或异步安排刷新可将阻塞分布到不同时间。</p><h4 id="u3-1-2"><span class="num">3.1.2</span>　位扩展与字扩展</h4><p>并排接多片，共用地址线，各片贡献不同的数据位，叫位扩展。把这样的芯片组排成多个地址区，用高位选组，叫字扩展。下面 K 均取 1024，先按字编址。</p><div class="worked" id="eg-u3-1"><p class="problem"><strong>例 3.1.1</strong>　用 8K × 4 位的芯片组成 32K × 16 位的主存，求芯片数并分配字地址线。</p><p><strong>解</strong>　每个目标字要 16 位，每组并联 16/4=4 片。目标有 32K 个字，需 32K/8K=4 组。合计 16 片。</p><p>单片有 2¹³ 个地址，用低 13 位寻址，32K 字需 15 位字地址，高 2 位经译码选组。每组 4 片同时被选中，合出 16 根数据线。</p><p>全体容量 32K×16 bit=64 KiB。若题目改为按字节编址，64 KiB 空间需要 16 位字节地址，最低一位可区分一个 16 位字里的两个字节。</p></div><p><strong>说明</strong>　容量用位还是字节、系统按字还是按字节编址，要分别写明。DRAM 若行列地址分时复用，外部地址引脚数还会不同于逻辑地址位数。</p>
+<details class="source-note"><summary id="systems-source-05">第 5 讲　半导体存储器、定时与扩展</summary>
+<p>第 13–16 页比较传统异步 DRAM、SDRAM 和 DDR。SDRAM 用外部时钟约定命令和数据时机，仍有行激活、列访问等首次延迟；DDR 用两个时钟边沿传数据。自测：100 MHz、64 位、双边沿且持续无空挡时上限为 100×10⁶×2×8 B/s=1.6 GB/s，不能把该值当成随机一次读的延迟。</p>
+<p>第 18–24 页的 ROM 读写层次：掩膜 ROM 在制造时定内容，PROM 一次编程，EPROM 紫外线整片擦除，EEPROM 可电擦改较小单位，Flash 电擦按大块进行。对容量扩展，4 个 16K×8 组成 64K×8 时每次选一片；8 个 16K×4 组成 64K×8 时每两片为一组，并行供高、低 4 位，4 组由高位译码。<a href="#u3-1-2">扩展接线</a>和<a href="#e-2015-2">刷新题</a>需分开数地址线、数据线、片选、行刷新。</p>
+</details>
+</section><section class="section" id="u3-2"><h3><span class="num">3.2</span>　Cache 映射与地址划分</h3><h4 id="u3-2-1"><span class="num">3.2.1</span>　标记、组号与块内偏移</h4><p>顺序读 int 数组时，一次缺失会带回整个数据块。下一个元素若在同一块内，便可能直接命中，要判断命中，还得知道块放在哪一组。</p><p>设数据容量为 C 字节，块长 B 字节，每组 E 路。总行数 C/B，组数 S=C/(B×E)。对按字节编址且参数为 2 的幂的系统，低 log₂B 位是块内偏移，中间 log₂S 位是组号，剩余高位是标记 tag。</p><div class="numbered-math"><div>块号 = ⌊地址/B⌋　　组号 = 块号 mod S　　tag = ⌊块号/S⌋</div><span>（3.2-1）</span></div><p>组号只选出候选集合。命中还要求该组至少一路有效位为 1，且存放的 tag 等于当前 tag。直接映射每组 1 路，全相联只有 1 组，组相联介于两者之间。块以块长为边界对齐。</p><div class="worked" id="eg-u3-2"><p class="problem"><strong>例 3.2.1</strong>　在 16 位字节地址、1 KiB 数据区、16 B 块、两路组相联的 Cache 中，求地址 0x1234 的三个字段。</p><p><strong>解</strong>　设 16 位字节地址，Cache 数据区 1 KiB、块长 16 B、两路。共有 64 行、32 组，三个字段宽依次为 7、5、4 位。</p><p>块号 0x123=291，组号 291 mod 32=3，tag=9，偏移 4。该块覆盖 0x1230 至 0x123F。</p><p>冷启动读 0x1234 缺失并装块，再读 0x1238 命中。读 0x1434 得组 3、tag=10，可放该组另一条空行。此时再读 0x1234 仍命中。</p></div><p><strong>说明</strong>　总容量若包含标签、有效位等开销，不能直接把它代入数据容量 C。按字编址时，先把块长换成每块含多少个可寻址字。</p><figure class="figure"><figcaption>0x1234 的 16 位物理地址</figcaption><div class="bitstrip"><span style="flex:7"><b>0001001</b>tag · 7 位</span><span style="flex:5"><b>00011</b>组号 · 5 位</span><span style="flex:4"><b>0100</b>偏移 · 4 位</span></div></figure></section><section class="section" id="u3-3"><h3><span class="num">3.3</span>　替换算法、写策略与访存时间</h3><h4 id="u3-3-1"><span class="num">3.3.1</span>　组内替换次序</h4><p>即使两个 Cache 的容量、块长完全一样，访问同一串块号也可能得到不同的命中率。需要同时给出映射、初始状态和替换策略。</p><p>LRU 淘汰最长时间没有被访问的一行，命中会更新次序。FIFO 淘汰最早装入的一行，命中保持队列顺序。LFU 看访问频数，随机替换以随机方式选牺牲行。先利用空行，组满才选择替换对象。</p><div class="worked" id="eg-u3-3"><p class="problem"><strong>例 3.3.1</strong>　两路 Cache 从空组开始，A、B、C 均映射到该组。依次读取 A、B、A、C、B，比较 LRU 与 FIFO。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">访问</th><th scope="col">LRU（左旧右新）</th><th scope="col">FIFO（左早右晚）</th></tr></thead><tbody><tr><td>A、B</td><td>两次缺失，A B</td><td>两次缺失，A B</td></tr><tr><td>A</td><td>命中，B A</td><td>命中，A B</td></tr><tr><td>C</td><td>缺失淘汰 B，A C</td><td>缺失淘汰 A，B C</td></tr><tr><td>B</td><td>缺失淘汰 A，C B</td><td>命中，B C</td></tr></tbody></table></div></div><h4 id="u3-3-2"><span class="num">3.3.2</span>　写命中与写缺失</h4><p>写直达在写命中时同时更新 Cache 与下一级，写回先更新本行并设置脏位，替换脏行时再写下一级。写缺失时另有写分配（先装块）与非写分配（直接写下一级）之分。题目应分别说明写命中、写缺失的约定。</p><div class="numbered-math"><div>串行查找的 AMAT = 命中时间 + 缺失率 × 额外缺失代价</div><span>（3.3-1）</span></div><p>例如先查 Cache 花 2 ns，未命中再花 50 ns。命中率 96%，平均为 2+0.04×50=4 ns。若给出的 52 ns 是缺失一次的总时间，应使用 0.96×2+0.04×52。</p><p class="cross-nav"><a class="" href="#lab-2">实验 A.2　同一串块号的命中与替换</a></p>
+<details class="source-note"><summary id="systems-source-06">第 6 讲　Cache 组织、替换与块大小</summary>
+<p>第 39–43 页除了 FIFO/LRU，还有 LFU 和随机替换。LFU 按调用次数而非最近一次时间排序，平手规则须给定。一个三路组以空开始，序列 A、A、A、B、C、B、D，D 缺失前 A、B、C 的频次为 3、2、1；LFU 淘汰 C，LRU 淘汰最久未访问的 A。不同组互不争替换位。</p>
+<p>第 49–52 页比较块大小、多级与指令/数据 Cache。块放大改善空间局部性，但在数据容量固定时减少行数，且每次缺失传输更多数据，可能使离散访问更慢；分离 L1 可同时服务取指和数据端口，统一 L1 可共享容量但要解决同拍争用。条件缺失率模型是 <code>tL1+mL1·(tL2+mL2·tMemory)</code>；若题给 L2 的全局缺失率，主存项直接用它，不再乘一次 L1。对照<a href="#u3-3">写策略与 AMAT</a>和<a href="#e-2024-3">2024 卷的二级例</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-3"><h3>习题三</h3><ol class="problem-list" role="list"><li id="exercise-3-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-3-1" title="查看答案">1.</a><div class="item-body"><fieldset class="quiz" data-correct="2" data-quiz="exercise-3-1"><legend>用 4K×8 芯片拼 16K×32 的按字编址主存，多少片同时工作？总共多少片？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．4 片同时工作，共 4 片</button><button aria-pressed="false" data-choice="1" type="button">B．16 片同时工作，共 16 片</button><button aria-pressed="false" data-choice="2" type="button">C．4 片同时工作，共 16 片</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-3-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-3-2" title="查看答案">2.</a><div class="item-body"><p>某条 64 位数据通路每秒有 200 百万个时钟周期，每个边沿各传一次。理想连续传输率是多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="3.1 两题的草稿" data-key="u3-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-3-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-3-3" title="查看答案">3.</a><div class="item-body"><p>32 位字节地址，32 KiB 数据区、64 B 块、四路。tag、组号、偏移各几位？</p></div></li><li id="exercise-3-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-3-4" title="查看答案">4.</a><div class="item-body"><p>按字节编址，Cache 数据区为 1 KiB，块长 16 B，两路组相联。地址 0x1254 与 0x1234 是否同组？两者相差几个块？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="3.2 两题的草稿" data-key="u3-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-3-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-3-5" title="查看答案">5.</a><div class="item-body"><p>L1 命中用时 1 ns，缺失率 10%；访问 L2 再花 5 ns，L2 局部缺失率 20%，再下去额外花 80 ns。平均多少？</p></div></li><li id="exercise-3-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-3-6" title="查看答案">6.</a><div class="item-body"><p>一个两路组有两个有效块 X、Y，其中 X 已修改。读缺失按 LRU 淘汰 X，使用写回策略，涉及哪些块传输？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="3.3 两题的草稿" data-key="u3-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans3">查看习题三的答案</a></p></section></section><section class="chapter" id="ch4"><h2 id="title-ch4" tabindex="-1"><span class="chapter-mark">第 4 章</span><span class="chapter-topic">外部存储器与虚拟存储器</span></h2><p>程序看到的数组占据一段连续地址，但它所在的各页可以分散在不同的物理页框中。有些页甚至尚未装入主存。一次读操作究竟只需查看快表、还要访问主存，还是会引发磁盘访问，要沿地址转换的过程逐步判断。</p><section class="section" id="u4-1"><h3><span class="num">4.1</span>　磁盘访问时间与调度</h3><h4 id="u4-1-1"><span class="num">4.1.1</span>　寻道、旋转等待与传输</h4><p>读取同样多的字节，随机分布的小文件可能比连续文件慢很多。机械硬盘要移动磁头，还要等目标扇区转到磁头下方。</p><p>磁道是盘面上的同心记录圈，扇区是磁道内的记录单位，各盘面同一半径的磁道组成柱面。寻道把磁头移到目标磁道，旋转等待让目标扇区到位，最后才传输字节。若题目另给排队、控制器开销，也要计入总延迟。</p><div class="numbered-math"><div>平均旋转等待 = 半圈 = 30 000 / RPM 毫秒</div><span>（4.1-1）</span></div><div class="worked" id="eg-u4-1"><p class="problem"><strong>例 4.1.1</strong>　分别计算一次随机读的延迟，以及按 FCFS、SSTF 服务一组请求时的磁头移动距离。</p><p><strong>解</strong>　7200 RPM，每圈 60/7200 s ≈ 8.33 ms，平均等待约 4.17 ms。平均寻道 5 ms，连续传输率 100 MB/s，读取 100 kB 花 1 ms，合计约 10.17 ms。</p><p>磁头在 50，队列按到达顺序为 10、70、55。FCFS 移动 40+60+15=115 道。SSTF 每步选当前最近者，走 50→55→70→10，移动 5+15+60=80 道。</p></div><h4 id="u4-1-2"><span class="num">4.1.2</span>　扫描调度的折返位置</h4><p>SCAN 按固定方向服务，通常到磁盘端点再掉头，LOOK 在该方向最远的待处理请求处掉头。C-SCAN 和 C-LOOK 只在一个方向服务，回程仍有物理移动。计算题应写初始方向、端点和是否计回程，算到最后一个请求完成即可。</p><p><strong>说明</strong>　SSTF 可能让远处的请求长期等候。连续访问多个扇区时，已定位且数据连续的部分通常只需计传输时间。</p></section><section class="section" id="u4-2"><h3><span class="num">4.2</span>　磁盘阵列与固态存储</h3><h4 id="u4-2-1"><span class="num">4.2.1</span>　条带、镜像与校验</h4><p>四块 1 TB 磁盘合起来，能存多少业务数据，坏一块后能否读回，取决于数据和冗余分布在哪里。</p><div class="table-frame"><table><thead><tr><th scope="col">方案</th><th scope="col">n 块等容盘，每块 D</th><th scope="col">一个盘故障时怎样读</th></tr></thead><tbody><tr><td>RAID 0</td><td>nD，条带无冗余</td><td>丢失盘上的块没有重建来源</td></tr><tr><td>RAID 1 / RAID 10</td><td>成对镜像时为 nD/2，RAID 10 在镜像对间条带化</td><td>读对应镜像，多盘容错取决于坏盘是否同对</td></tr><tr><td>RAID 4 / 5</td><td>(n−1)D，块级条带配一个校验块</td><td>用同条带其余数据和校验重建，4 专用校验盘，5 分散校验</td></tr><tr><td>RAID 6</td><td>(n−2)D，双重独立校验</td><td>允许任意两盘失效</td></tr></tbody></table></div><p>RAID 2 使用海明码冗余，RAID 3 采用细粒度条带和专用校验盘。RAID 01 先条带后镜像，一个成员盘故障会使其整个条带组失去完整性。RAID 50 则在多个 RAID 5 组上再做条带。</p><div class="worked" id="eg-u4-2"><p class="problem"><strong>例 4.2.1</strong>　条带含两个数据块和一个异或校验块。一个数据块丢失时，如何恢复？若改写另一个数据块，校验又如何更新？</p><p><strong>解</strong>　一条带含 A=1010、B=0110 和 P=A XOR B=1100。若 B 丢失，以 A XOR P 得 0110。四块 1 TB 盘按 RAID 5 组织，原始容量 4 TB，可用 3 TB。</p><p>若只改写 A，校验也要变。小写入可按 P新=P旧 XOR A旧 XOR A新 更新，因此会产生额外读写。</p></div><h4 id="u4-2-2"><span class="num">4.2.2</span>　SSD、光盘与磁带</h4><p>SSD 免去机械寻道与旋转，闪存一般按页读写、按更大的块擦除，更新可能引发搬移及垃圾回收。光盘以光学方式读出，CD-R 可写一次，CD-RW 可重写，磁带的顺序访问适合归档。</p>
+<details class="source-note"><summary id="systems-source-07">第 7 讲　磁盘、光带、SSD 与冗余阵列</summary>
+<p>格式化的扇区首尾、ID、同步和纠错区域属于物理开销，用户容量按有效扇区字节计算。同有效扇区数的各磁道，最内圈周长最小、线位密度最高，见<a href="#e-2013-6">位密度与随机读</a>。课件第 43 页的 CD 以凹坑/平面变化编码，读头按恒线速读取，因此外圈角速度较低；磁带按顺序经过带段才能定位，适合流式归档。</p>
+<p>第 53–60 页的组合容错看故障分布。四盘 RAID 01 若条带组为 {0,1} 与 {2,3}，0 和 3 各使一组失去完整性；同四盘 RAID 10 若镜像对为 {0,1} 与 {2,3}，这两次故障仍各有一份存活。RAID 50 允许每个底层 RAID 5 组各坏一盘，同组坏两盘即失败；RAID 6 有两种独立冗余能抗任意两盘。第 60 页的 RAID 7 是带双缓存的课件案例，缓存加快前端响应，最终仍须持久化；别从缓存数直接推异构设备的容量和容错。第 67 页的 SSD 由 FTL 将逻辑块映射到闪存，擦除粒度大于读写粒度，更新需搬迁与回收，不能只看无寻道的优势。基本结论见<a href="#u4-2">阵列与闪存</a>。</p>
+</details>
+</section><section class="section" id="u4-3"><h3><span class="num">4.3</span>　分页、分段与地址转换</h3><h4 id="u4-3-1"><span class="num">4.3.1</span>　分页保留页内偏移</h4><p>程序读 0x1234 时，这个数属于该进程的虚拟地址空间。内存管理单元（MMU）结合映射和权限，才知道能访问哪一个物理字节。</p><p>把虚拟空间等分为页，物理主存等分为同大小的页框。页表以虚页号 VPN 查物理页框号 PPN，同时给出驻留、权限、修改等信息。映射可把相邻虚页放到不相邻页框，页内各字节的相对位置保持不变。</p><div class="numbered-math"><div>物理地址 PA = PPN × 页大小 + 页内偏移</div><span>（4.3-1）</span></div><div class="worked" id="eg-u4-3"><p class="problem"><strong>例 4.3.1</strong>　将虚拟地址 0x1234 翻译为物理地址，并判断跨页后的地址是否连续。</p><p><strong>解</strong>　页大小 256 B，虚址 0x1234。低 8 位偏移为 0x34，虚页号为 0x12。若页表给出页框 0xA7 且允许读，PA=0xA734。</p><p>同一虚页的 0x12FF 到页尾，翻译成 0xA7FF。相邻字节 0x1300 属于下一虚页，必须另查映射，物址可能不连续。</p></div><h4 id="u4-3-2"><span class="num">4.3.2</span>　连续分区、分段和段页式</h4><p>固定分区可能把大块空闲空间留在已分配分区内部，可变长连续分配容易留下外部碎片。分页避免按连续长块分配但末页可有内部碎片。分段按代码、数据等逻辑对象划分，长度可变，用段号查基址、界限和权限，合法后加段内偏移。段页式再对各段分页。</p><p>Sv32 的常见 4 KiB 页把 32 位虚址分成 10 位一级索引、10 位二级索引和 12 位偏移。satp 给出根页表位置等信息，两级查找沿非叶项到下一级，从叶项取得映射和权限。特权级及页表权限共同限制访问。</p><figure class="figure"><figcaption>查表只替换页号</figcaption><div class="maprow"><span>虚址 <b>12 │ 34</b></span><em>页表项 12 → A7</em><span>物址 <b>A7 │ 34</b></span></div></figure></section><section class="section" id="u4-4"><h3><span class="num">4.4</span>　快表与数据 Cache 的访问过程</h3><h4 id="u4-4-1"><span class="num">4.4.1</span>　地址翻译、权限检查与数据访问</h4><p>TLB 缓存的是地址翻译。数据 Cache 缓存的是内存块。一条 load 可以在 TLB 里没找到翻译，随后却在数据 Cache 找到数据。</p><div class="table-frame"><table><thead><tr><th scope="col">检查位置</th><th scope="col">成功时得到什么</th><th scope="col">失败后怎样继续</th></tr></thead><tbody><tr><td>TLB</td><td>匹配的地址翻译和权限信息</td><td>查页表，驻留且权限允许时可填 TLB</td></tr><tr><td>页表 / 权限检查</td><td>可访问的物理页框</td><td>合法页未驻留可触发缺页处理，非法地址或权限违规由系统处理异常</td></tr><tr><td>物理寻址的数据 Cache</td><td>目标数据块中的字节</td><td>从下级存储取块并填充，再返回数据</td></tr></tbody></table></div><p>合法页未驻留时，操作系统选择空闲页框或牺牲页，必要时将脏页写回，再调入所需页或按需要建立零页，更新页表与相关翻译，重试指令。一次 TLB 未命中本身不能推出有磁盘 I/O。</p><div class="worked" id="eg-u4-4"><p class="problem"><strong>例 4.4.1</strong>　页已驻留，而 TLB 中没有它的翻译。追踪一次数据读取，并计算串行查询模型下的平均时间。</p><p><strong>解</strong>　仍设 0x1234→0xA734，页大小 256 B。TLB 没有 0x12 的翻译，查页表发现页已驻留。此时只需填翻译，数据块是否命中还要检查 Cache。</p><p>简化计时：串行查 TLB 1 ns，单级页表查一次 50 ns，最后访问数据一律 50 ns，忽略数据 Cache 且无缺页。若 TLB 命中率 90%，平均用时为 1+0.1×50+50=56 ns。</p></div><p><strong>说明</strong>　算访存次数先说明页表级数、页表项是否命中缓存、是否计最后的数据访问。指令取指若未计入题设，不要再额外加一次。</p>
+<details class="source-note"><summary id="systems-source-08">第 8 讲　虚拟存储、保护与 Sv32 两级页表</summary>
+<p>第 43–48 页区分特权级、PMP 物理范围和页表权限。RISC-V M 用于最高特权控制，S 通常承载内核，U 承载用户程序。PMP 是物理地址范围的限制，页表负责虚页映射及 R/W/X、U 等权限；地址映射命中后还须权限通过。Sv32 用 32 位虚址、4 KiB 页，把 VA 分成 VPN[1]、VPN[0]、页内偏移，即 10+10+12 位。32 位页表项共有 22 位 PPN，普通 4 KiB 页可组成 34 位物址。</p>
+<p>自测令 <code>VA=0x12345678</code>，根表 PPN=0x111，一级表项给下一表 PPN=0x222，合法叶给 PPN=0x345。根/叶表索引分别为 0x048、0x345，偏移=0x678；依次读 0x111120、0x222D14，访问 PA=0x345678。若页项 V 为 0、权限组合无效或访问被禁止则产生页故障，原因不必都是尚未调入磁盘页。上层若已是合法对齐的叶，可提前结束页表遍历，而无需再查下层。对照<a href="#u4-4">TLB、页表和数据 Cache 的三层判断</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-4"><h3>习题四</h3><ol class="problem-list" role="list"><li id="exercise-4-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-4-1" title="查看答案">1.</a><div class="item-body"><p>初始 50，向编号增大的方向，范围 0～199，请求 10、70、55。SCAN 与 LOOK 到全部服务完成各移动多少道？</p></div></li><li id="exercise-4-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-4-2" title="查看答案">2.</a><div class="item-body"><p>5400 RPM 的盘平均等待几毫秒？每磁道等长且有 120 个扇区，读连续一个扇区需多久（忽略间隙）？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="4.1 两题的草稿" data-key="u4-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-4-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-4-3" title="查看答案">3.</a><div class="item-body"><p>6 块 2 TB 磁盘建 RAID 5 与 RAID 6，可用容量和保证容忍的坏盘数分别多少？</p></div></li><li id="exercise-4-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-4-4" title="查看答案">4.</a><div class="item-body"><p>RAID 10 镜像对是 (A,B)、(C,D)。同时坏 A、C 与同时坏 A、B，结果有何区别？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="4.2 两题的草稿" data-key="u4-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-4-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-4-5" title="查看答案">5.</a><div class="item-body"><fieldset class="quiz" data-correct="1" data-quiz="exercise-4-5"><legend>32 位虚址、4 KiB 页、每页表项 4 B，线性单级页表有多大？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．1 MiB</button><button aria-pressed="false" data-choice="1" type="button">B．4 MiB</button><button aria-pressed="false" data-choice="2" type="button">C．16 MiB</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-4-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-4-6" title="查看答案">6.</a><div class="item-body"><p>某段基址 0x4000，长度 0x300 字节。在权限允许时，段内偏移 0x2FF 和 0x300 分别怎样处理？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="4.3 两题的草稿" data-key="u4-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-4-7"><a aria-label="查看答案，第 7 题" class="item-number" href="#answer-4-7" title="查看答案">7.</a><div class="item-body"><p>TLB 命中，但程序试写一个只读页，能否直接更新数据？</p></div></li><li id="exercise-4-8"><a aria-label="查看答案，第 8 题" class="item-number" href="#answer-4-8" title="查看答案">8.</a><div class="item-body"><p>无缺页，两级页表，每次主存访问 60 ns，TLB 串行查找 2 ns，命中率 95%。页表和数据都直接访主存，平均多久？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="4.4 两题的草稿" data-key="u4-4"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans4">查看习题四的答案</a></p></section></section><section class="chapter" id="ch5"><h2 id="title-ch5" tabindex="-1"><span class="chapter-mark">第 5 章</span><span class="chapter-topic">总线与指令系统</span></h2><p>一条读数指令要回答两个问题：到哪里找操作数，找到地址后怎样把数据取回来。指令中的地址字段由寻址方式解释，算出的地址再经总线传送。指令中有多少位用于编码地址，与总线一拍能传多少字节，是两个不同的设计问题。</p><section class="section" id="u5-1"><h3><span class="num">5.1</span>　总线仲裁、时序与带宽</h3><h4 id="u5-1-1"><span class="num">5.1.1</span>　一次总线事务</h4><p>CPU、存储器和 I/O 模块共享一条总线时，首先要决定谁使用它，其次要约定何时地址有效、何时数据有效。</p><p>地址线指出目标，数据线承载数据，控制线传递读写、请求、允许和应答等信号。地址和数据复用一组引脚可以减线，但要分时传送。分离事务让请求者在等待响应时释放总线，返回的数据需与先前请求匹配。</p><p>集中仲裁中，链式查询的允许信号逐个传递，靠近仲裁器的优先，计数器查询按编号轮询，起点影响公平性，独立请求给各主设备单独请求与允许线。分布式方案可由设备共同优先级判定，或按冲突检测规则竞争。</p><h4 id="u5-1-2"><span class="num">5.1.2</span>　同步与异步传输</h4><p>同步总线以时钟边沿约定动作，慢设备可能插入等待周期。异步总线以请求和应答握手来协调速度差异，典型过程为发出地址与读请求、从设备给出有效数据并应答、主设备收数并撤销请求、从设备撤销应答。半同步方式在时钟约束下加入等待机制。</p><div class="worked" id="eg-u5-1"><p class="problem"><strong>例 5.1.1</strong>　一条 64 位总线以 100 MHz 工作。求峰值带宽，再计入地址和等待周期，求读取一个块的实际速率。</p><p><strong>解</strong>　64 位数据总线，100 MHz，每周期最多传一次数据，峰值 8 B×100×10⁶/s=800 MB/s。</p><p>读一个 32 B 块，需 1 个地址周期、2 个等待周期、4 个数据周期，耗时 7×10 ns=70 ns，有效传输率约 457 MB/s。</p><p>若每个 8 B 字都重复地址和等待，则 4 字共 16 周期，有效传输率为 200 MB/s。块传输摊薄了固定开销。</p></div><p><strong>说明</strong>　总线宽度题先区分地址线和数据线。算有效带宽分子只数有用载荷，分母应包含题设要求的握手、等待、仲裁和传输全过程。</p>
+<details class="source-note"><summary id="systems-source-09">第 9 讲　总线仲裁、复用与分离事务</summary>
+<p>第 19–26 页中的独立请求便于仲裁器同时看到各请求，代价是更多线；自举式由各设备观察请求关系自行选最高优先级，固定优先级可能使低优先级饥饿。冲突检测中两设备可能同时见空闲，发现冲突后停止并退避。请求优先与处理完成顺序不是同一概念。</p>
+<p>第 32–41 页半同步的 ready/应答以时钟采样，让慢模块延长事务。分离事务允许先发 A 的地址、A 等数据时再发 B 的地址，回包可先 B 后 A，故必须保留事务标识或有严格响应顺序约定。共享总线利用率可以变好，单笔延迟不保证变短。同步/异步题要画地址、数据就绪、传输、尾拍，再用有用字节除经过时间，精练见<a href="#e-2013-8">首拍、重叠与尾拍</a>和<a href="#u5-1-2">带宽模型</a>。</p>
+</details>
+</section><section class="section" id="u5-2"><h3><span class="num">5.2</span>　指令格式、字节序与过程调用</h3><h4 id="u5-2-1"><span class="num">5.2.1</span>　操作码、操作数与地址字段</h4><p>CPU 看到的是机器字。指令格式要让它分清哪些位指定操作、哪些位指定数据来源，以及下一条指令在哪里。</p><p>操作码说明动作，如数据传送、算术、逻辑或控制转移。操作数字段可装寄存器编号、立即数或地址。三地址格式能分别指定两个源和目的，二地址格式常复用目的为一个源，一地址可隐含累加器，零地址栈机以栈顶元素为隐含操作数。</p><p>定长指令易于确定下一条边界，变长格式可节约常用指令的空间。扩展操作码将部分前缀留给另一类格式，减少显式地址字段后腾出更多操作码位。</p><div class="worked" id="eg-u5-2"><p class="problem"><strong>例 5.2.1</strong>　16 位定长指令采用扩展操作码。已分配的长地址格式会怎样限制短地址格式的数量？</p><p><strong>解</strong>　假设 16 位定长指令，每个地址字段 4 位。三地址格式剩 4 位操作码。若已用 15 个三地址操作码，则剩 1 个四位前缀。</p><p>将剩余前缀和后续 4 位合用，可得 16 个二地址操作码。若其中用掉 12 个，留下 4 个八位前缀，再各扩 4 位，可得 64 个一地址操作码。</p></div><h4 id="u5-2-2"><span class="num">5.2.2</span>　字节序与栈</h4><p>32 位数据 0x12345678 从地址 A 开始存放。按地址递增，大端序字节为 12、34、56、78，小端序为 78、56、34、12。一个字节内部的位权不随字节序改变。</p><p>调用需要保存返回地址并转到子程序，返回从保存位置恢复 PC。返回地址可放链接寄存器或栈，嵌套调用要按调用约定保护仍需使用的返回地址与寄存器。栈顶指针更新方向及先后顺序取决于机器约定。</p></section><section class="section" id="u5-3"><h3><span class="num">5.3</span>　寻址方式与有效地址</h3><h4 id="u5-3-1"><span class="num">5.3.1</span>　有效地址 EA 与操作数</h4><p>题目只写地址字段 A=100，还不能确定操作数。直接寻址会去内存地址 100 读值，立即寻址直接使用数值 100。</p><div class="table-frame"><table><thead><tr><th scope="col">寻址方式</th><th scope="col">从指令到操作数</th><th scope="col">额外读主存次数¹</th></tr></thead><tbody><tr><td>立即 / 寄存器</td><td>操作数=A / 操作数=R 的内容</td><td>0 / 0</td></tr><tr><td>直接</td><td>EA=A，取 M[EA]</td><td>1</td></tr><tr><td>存储器间接（一级）</td><td>EA=M[A]，再取 M[EA]</td><td>2</td></tr><tr><td>寄存器间接</td><td>EA=R 的内容，取 M[EA]</td><td>1</td></tr><tr><td>基址 / 变址 / 相对</td><td>寄存器内容与地址字段相加，按题意扩展或缩放，再取 M[EA]</td><td>读数据时为 1</td></tr></tbody></table></div><p>¹ 按一次读取能得到指定操作数、忽略 Cache 和地址翻译、不计取指来数。分支若只产生目标地址，不需要再读该地址的数据。</p><div class="worked" id="eg-u5-3"><p class="problem"><strong>例 5.3.1</strong>　对同一组寄存器和内存内容，分别计算立即、直接、间接和基址寻址的结果。</p><p><strong>解</strong>　给定 A=20，R=100，M[20]=40，M[40]=7，M[120]=9。立即方式结果 20，直接方式结果 40，一级间接方式结果 7。</p><p>基址 R 加位移 20 得 EA=120，读取 M[120]=9。变址常用于数组，可固定数组基址、改变变址寄存器，元素宽度是否由硬件负责缩放取决于格式。</p><p>若分支规定以“下一条指令地址”0x104 为基准，位移字段是有符号 −2，以 4 B 为单位，则目标是 0x104+(−2)×4=0xFC。</p></div><p><strong>说明</strong>　给每个中间量标明“地址”或“内容”。题目给的 PC 是当前还是下一条、位移按字还是按字节，都会影响相对寻址的答案。</p>
+<details class="source-note"><summary id="systems-source-10">第 10 讲　跳步、字节性与指令格式</summary>
+<p>第 14–17 页要区分条件分支、跳步、调用/返回。跳步的隐含转移目标越过下一条指令，在变长 ISA 中还要知道被跳过指令的长度；过程调用必须保存返回位置，嵌套调用必须避免覆盖上层尚未用过的返回地址。ASCII 使用 7 位编码，EBCDIC 是 8 位编码；Unicode 码点与 UTF-8/UTF-16 的具体编码单元是不同概念。字节序只决定一个多字节数据在各地址的排列。</p>
+<p>第 42–47 页题可从编码预算逆算。寄存器有 32 个，统一字段需 5 位；同样 16 位指令若给两个显式寄存器已用 10 位，增加寻址方式、立即数位数均会挤编码空间。若同等空间改按 4 B 字编址，所需地址位可比字节编址少 2 位，但不能分别寻址同一字中的各字节。兼容、表达范围、可扩展与解码复杂度须分别权衡。见<a href="#u5-2-1">扩展操作码</a>和<a href="#u5-3-1">操作数与有效地址</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-5"><h3>习题五</h3><ol class="problem-list" role="list"><li id="exercise-5-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-5-1" title="查看答案">1.</a><div class="item-body"><p>32 位总线，时钟 50 MHz，每个读事务含 1 个地址拍、3 个等待拍、连续 4 个数据拍，每数据拍 1 个字。有效带宽是多少？</p></div></li><li id="exercise-5-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-5-2" title="查看答案">2.</a><div class="item-body"><p>链式仲裁中，靠前设备长时间频繁请求时，靠后设备有什么问题？轮转起点的计数器查询怎样改善？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="5.1 两题的草稿" data-key="u5-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-5-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-5-3" title="查看答案">3.</a><div class="item-body"><p>16 个寄存器至少需几位编号？在 32 位指令中放三个独立寄存器字段和 6 位操作码，还剩多少位？</p></div></li><li id="exercise-5-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-5-4" title="查看答案">4.</a><div class="item-body"><p>按小端序，从地址 0x100 起的四字节依次是 78、56、34、12（十六进制）。从 0x102 读取 16 位无符号数是多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="5.2 两题的草稿" data-key="u5-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-5-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-5-5" title="查看答案">5.</a><div class="item-body"><fieldset class="quiz" data-correct="1" data-quiz="exercise-5-5"><legend>R=0x200，M[0x200]=0x304，M[0x304]=0x55。经 R 寄存器间接寻址读出的一个字是多少？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．0x200</button><button aria-pressed="false" data-choice="1" type="button">B．0x304</button><button aria-pressed="false" data-choice="2" type="button">C．0x55</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-5-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-5-6" title="查看答案">6.</a><div class="item-body"><p>数组起始字节地址 0x1000，每元素 4 B。下标 6 位于哪？若变址寄存器存字节偏移，应写多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="5.3 两题的草稿" data-key="u5-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans5">查看习题五的答案</a></p></section></section><section class="chapter" id="ch6"><h2 id="title-ch6" tabindex="-1"><span class="chapter-mark">第 6 章</span><span class="chapter-topic">指令周期与流水线</span></h2><p>前一条指令正在做加法时，取指部件可以开始读取下一条。若下一条恰好要用这次加法的结果，两条指令能否继续重叠，就取决于结果在哪一拍产生、又在哪一拍被使用。画出这两个时刻，便能解释转发和停顿。</p><section class="section" id="u6-1"><h3><span class="num">6.1</span>　指令周期与流水线性能</h3><h4 id="u6-1-1"><span class="num">6.1.1</span>　取指、间址、执行与中断</h4><p>一条指令由若干步骤完成。前一条进入执行部件后，取指部件可以为后一条工作。要算整段程序的时间，就要分别数填满流水线和之后的完成间隔。</p><p>取指时经 MAR 给出 PC 地址，内存返回的指令经 MBR/MDR 进入 IR，并更新 PC。若采用存储器间接寻址，还要先读出有效地址。执行阶段按操作码运算或访存，在允许且有请求时可进入中断周期，保存断点与必要状态，转入处理程序。</p><p>课件六段模型依次为取指 FI、译码 DI、算操作数地址 CO、取操作数 FO、执行 EI、写结果 WO。分析冒险时常用五段 IF、ID、EX、MEM、WB。两种划分下必须按各自题设判断结果何时可用。</p><div class="numbered-math"><div>单发射理想流水：时钟周期 τ = 最慢段延迟 + 段寄存器开销</div><span>（6.1-1）</span></div><div class="numbered-math"><div>n 条指令、k 段：总时间 (k+n−1)τ；另有 b 个未重叠的损失拍则再加 bτ</div><span>（6.1-2）</span></div><div class="worked" id="eg-u6-1"><p class="problem"><strong>例 6.1.1</strong>　对照六段流水线的时空表，计算连续执行 9 条指令需要的时间。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">六段流水</th><th scope="col">第 1 拍</th><th scope="col">第 2 拍</th><th scope="col">第 3 拍</th><th scope="col">依此推进</th><th scope="col">完成拍</th></tr></thead><tbody><tr><td>I₁</td><td>FI</td><td>DI</td><td>CO</td><td>FO → EI → WO</td><td>6</td></tr><tr><td>I₂</td><td></td><td>FI</td><td>DI</td><td>CO → FO → EI → WO</td><td>7</td></tr><tr><td>I₃</td><td></td><td></td><td>FI</td><td>DI → CO → FO → EI → WO</td><td>8</td></tr></tbody></table></div><p>9 条指令、6 个等长段、每段 1 ns 且忽略寄存器开销。串行要 54 ns，理想流水要 (6+9−1)×1=14 ns，加速比约 3.86，首条指令仍在第 6 拍末完成。</p></div><p><strong>说明</strong>　吞吐率关注单位时间完成多少条，延迟关注一条从开始到结束多久。流水分段过细会增加寄存器开销，分段不均衡则由最慢段限制频率。</p>
+<details class="source-note"><summary id="systems-source-11">第 11 讲　指令子周期、六段与流水线模型</summary>
+<p>第 3–18 页的取指、间址、执行、中断是机器的一条指令可能经过的子周期，不是四条独立指令，也不是所有指令固定四步。间址只在需要再次读有效地址时发生，中断在约定的合法边界进入。第 21–24 页的两段可抽象为取指与执行；六段模型常分取指、译码、计算操作数地址、取操作数、执行、写结果，与五级 RISC 的边界不同。不能用五级 EX/MEM 假设替代题给六级或特殊级序。</p>
+<p>自测 6 级最长段 4 ns、寄存器开销 1 ns，若无停顿，10 条总耗时 (6+10−1)×5=75 ns；第一条延迟 30 ns，装满后的平均出结果间隔 5 ns。如果取指和执行访存公用单端口，同拍请求说明存在结构冒险；吞吐下降按每次资源冲突损失拍数另计。详见<a href="#u6-1">流水线模型</a>及<a href="#u6-2-1">冒险判别</a>。</p>
+</details>
+</section><section class="section" id="u6-2"><h3><span class="num">6.2</span>　流水线冒险、转发与停顿</h3><h4 id="u6-2-1"><span class="num">6.2.1</span>　三类冒险的判别</h4><p>画五级流水线时，先把生产者产生结果的时刻和消费者需要结果的时刻标出来。有转发路径，仍可能因数据晚到一拍而停顿。</p><p>结构冒险是同时争用同一硬件，例如单端口存储器既要取指又要读数据。可停顿或分设指令、数据访问端口。数据冒险来自读写依赖，顺序五级模型主要看先写后读（RAW）。控制冒险来自下一条 PC 尚未确定。</p><p>转发把已得到的结果从流水寄存器送到后续 ALU 输入。匹配时要检查生产者确实要写寄存器、目的非恒零寄存器、编号等于消费者实际读的源，多个在途结果匹配时，应取最近的较新写入。</p><div class="worked" id="eg-u6-2"><p class="problem"><strong>例 6.2.1</strong>　在支持转发的五级流水线中，LW 后紧跟使用其结果的 ADD。指出必须停顿的那一拍。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">指令 / 周期</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><td>LW R1,0(R2)</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr><tr><td>ADD R3,R1,R4</td><td></td><td>IF</td><td>ID</td><td>ID 等待</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div><p>假设数据到第 4 拍末才从 MEM 返回，ADD 在 EX 开始就需 R1。若直接在第 4 拍执行 ADD，数据赶不上。令消费者在 ID 多等一拍，第 5 拍可从 MEM/WB 转发到 EX。若生产者是 ALU 加法，结果在 EX 末已产生，相邻消费者通常可在下一拍 EX 收到转发。</p></div><h4 id="u6-2-2"><span class="num">6.2.2</span>　停顿时的控制信号</h4><p>检测到 load-use 后，暂停 PC 与 IF/ID 推进，并让 ID/EX 的写寄存器、写存储器等控制信号无效。较早的指令继续前进，空泡占据 EX。编译器也可把独立工作移到间隔内，但要保持依赖和程序可见行为。</p></section><section class="section" id="u6-3"><h3><span class="num">6.3</span>　分支预测、精确异常与多发射</h3><h4 id="u6-3-1"><span class="num">6.3.1</span>　双位饱和计数器</h4><p>遇到循环末尾的分支，处理器希望在条件算出前继续取指。预测方向决定读哪条路径，预测错了还要撤销错误路径的影响。</p><p>用 00、01、10、11 表示从强不跳到强跳。最高位给预测，实际跳转 T 就加一，实际不跳 N 就减一，遇到两端饱和。先按旧状态预测，再按实际结果更新。分支目标缓冲（BTB）可另外缓存分支地址与目标，供取指选用。</p><div class="worked" id="eg-u6-3"><p class="problem"><strong>例 6.3.1</strong>　双位预测器初态为 10，分支实际结果依次为 T、T、N、N。逐次写出预测和更新后的状态。</p><p><strong>解</strong>　各步的结果如下表。</p><div class="table-frame"><table><thead><tr><th scope="col">次序</th><th scope="col">预测前状态</th><th scope="col">预测 / 实际</th><th scope="col">更新后</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>T / T，正确</td><td>11</td></tr><tr><td>2</td><td>11</td><td>T / T，正确</td><td>11</td></tr><tr><td>3</td><td>11</td><td>T / N，错误</td><td>10</td></tr><tr><td>4</td><td>10</td><td>T / N，错误</td><td>01</td></tr></tbody></table></div><p>以弱跳 10 出发遇一次 N 就会越过预测边界。只有从强状态走向相反方向才需连走两步。错预测应冲刷错误路径上的较年轻指令，损失拍数由分支判定级和取指策略决定。</p></div><h4 id="u6-3-2"><span class="num">6.3.2</span>　指令级并行与提交</h4><p>超流水细分阶段，超标量在一个周期向多个功能部件发射多条指令。静态多发射由编译器打包或调度，循环展开可暴露跨迭代的独立工作。动态多发射由硬件依据运行时就绪情况选择指令。互相依赖的运算仍要等待。</p><p>精确异常要求较早指令完成、故障指令及其后续没有留下不应出现的可见副作用。处理器记录故障位置和原因，冲刷相应指令后进入处理程序。乱序执行可通过按序提交维护这一边界。</p><p class="cross-nav"><a class="" href="#lab-3">实验 A.3　双位饱和计数器</a></p>
+<details class="source-note"><summary id="systems-source-11b">第 11 讲续　旁路仲裁、异常与静态/动态多发射</summary>
+<p>第 8–13 页不能只检查寄存器编号相等。生产者须真的写寄存器，排除零寄存器；同时有 EX/MEM 和 MEM/WB 两个候选时，取更年轻的有效结果；对 LOAD，EX/MEM 存着地址时不能把它当读取数据。自测 <code>ADD R1,…; SUB R1,…; AND R2,R1,R3</code> 的 AND 应使用 SUB 的结果。若下条在 EX 需要数据而 LOAD 到 MEM 结束才返回，普通五级即使转发也停一拍。</p>
+<p>第 38–47 页循环展开能暴露多次迭代的独立操作，负担包括尾部清理和寄存器压力。原步长每迭代 4 B，展开四次时偏移可为 0、4、8、12，循环基址步长改 16 B；若先更新基址则要相应调整各偏移。静态双发射仍受每拍功能槽位和依赖约束，一条 load 与一条依赖该 load 的 add 不能凭槽位空闲就同拍发射。乱序可以让独立短运算先完成，但按序提交保护精确异常。参见<a href="#u6-3-2">动态调度与提交</a>和<a href="#e-2025-6">特殊级序排程</a>。</p>
+</details>
+</section><section class="exercises" id="exercises-6"><h3>习题六</h3><ol class="problem-list" role="list"><li id="exercise-6-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-6-1" title="查看答案">1.</a><div class="item-body"><p>五个段延迟为 2、3、4、2、3 ns，段寄存器开销 1 ns。无停顿执行 10 条指令多久？</p></div></li><li id="exercise-6-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-6-2" title="查看答案">2.</a><div class="item-body"><p>一条定长 4 B 指令在 0x100，顺序取指后发生可接受的外部中断，随后要从何处恢复？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="6.1 两题的草稿" data-key="u6-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-6-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-6-3" title="查看答案">3.</a><div class="item-body"><p>顺序指令先后两次写 R1，第三条在 EX 读它。EX/MEM 和 MEM/WB 都命中该源时取哪一个？</p></div></li><li id="exercise-6-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-6-4" title="查看答案">4.</a><div class="item-body"><p>顺序单发射五级流水线支持转发，LW 在 MEM 末得到数据，ADD 在 EX 开始需要它。在 LW 和依赖它的 ADD 之间放入一条独立指令，三条指令共需几拍？忽略其他冒险。</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="6.2 两题的草稿" data-key="u6-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-6-5"><a aria-label="查看答案，第 5 题" class="item-number" href="#answer-6-5" title="查看答案">5.</a><div class="item-body"><fieldset class="quiz" data-correct="2" data-quiz="exercise-6-5"><legend>20% 的动态指令是条件分支，预测正确率 90%，每次错误额外损失 3 拍。基础 CPI=1，平均 CPI 是多少？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．1.60</button><button aria-pressed="false" data-choice="1" type="button">B．1.02</button><button aria-pressed="false" data-choice="2" type="button">C．1.06</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-6-6"><a aria-label="查看答案，第 6 题" class="item-number" href="#answer-6-6" title="查看答案">6.</a><div class="item-body"><p>初态 01，实际序列 T、N、N。写出预测结果与末态。</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="6.3 两题的草稿" data-key="u6-3"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans6">查看习题六的答案</a></p></section></section><section class="chapter" id="ch7"><h2 id="title-ch7" tabindex="-1"><span class="chapter-mark">第 7 章</span><span class="chapter-topic">寄存器、微操作与控制器</span></h2><p>取指时，PC、MAR 和 IR 都会用到，但它们保存的东西不同。先列出一条指令所需的寄存器传送，再为每一拍安排控制信号，就可以从数据通路理解硬布线控制和微程序控制。</p><section class="section" id="u7-1"><h3><span class="num">7.1</span>　寄存器与微操作序列</h3><h4 id="u7-1-1"><span class="num">7.1.1</span>　寄存器的内容与用途</h4><p>“取出下一条指令”对程序员是一个动作。落实到硬件上，要先选择谁驱动总线，再选择哪个寄存器接收，以及在哪一拍读内存。</p><div class="table-frame"><table><thead><tr><th scope="col">寄存器</th><th scope="col">保存内容</th><th scope="col">典型用途</th></tr></thead><tbody><tr><td>PC / IR</td><td>取指地址 / 当前指令</td><td>更新控制流 / 译码</td></tr><tr><td>MAR / MBR（MDR）</td><td>本次访存地址 / 读写数据</td><td>与地址通路 / 数据通路连接</td></tr><tr><td>PSW</td><td>条件标志和控制状态等</td><td>条件分支、中断与状态恢复</td></tr></tbody></table></div><p>通用寄存器、地址寄存器和条件码等支持程序操作。8086 的 AX 可分为 AH、AL，各 8 位，CS 配合 IP 确定取指位置。程序员可见的寄存器组织和内部一样需要区分“寄存器存的值”与“它指向的位置”。</p><div class="worked" id="eg-u7-1"><p class="problem"><strong>例 7.1.1</strong>　将一次取指分解为按拍执行的微操作，再追踪访存加法指令的执行阶段。</p><p><strong>解</strong>　设按字节编址，指令定长 4 B，内存可在一个读周期返回。t₁：MAR ← PC。此拍使 PC 输出，并允许 MAR 锁存。</p><p>t₂：MBR ← M[MAR]。若有独立的 PC 增量通路，同时可做 PC ← PC+4。t₃：IR ← MBR，随后根据操作码进入执行序列。</p><p>对 ADD R1,[A]，还要读操作数。可先 MAR ← A，再 MBR ← M[MAR]，最后经 ALU 令 R1 ← R1+MBR。若只有单内部总线，ALU 两输入通常需要暂存和额外拍。</p></div><h4 id="u7-1-2"><span class="num">7.1.2</span>　微操作的依赖与并行</h4><p>先画依赖，再查部件占用。一拍中多个目标寄存器可以接收同一总线值，两种不同源值不能同时驱动同一条单总线。前一操作产生的地址要先稳定，读命令与读数完成的时刻按题设决定。</p></section><section class="section" id="u7-2"><h3><span class="num">7.2</span>　硬布线控制器与微程序控制器</h3><h4 id="u7-2-1"><span class="num">7.2.1</span>　控制信号的产生与定序</h4><p>一条 ADD 包含读寄存器、选择 ALU 加法、写回等动作。控制器要确定这一拍发哪些信号，以及下一拍进入哪一步。</p><div class="table-frame"><table><thead><tr><th scope="col">问题</th><th scope="col">硬布线控制</th><th scope="col">微程序控制</th></tr></thead><tbody><tr><td>本拍发什么信号？</td><td>根据操作码译码、时序状态、标志与外部输入，由逻辑电路产生</td><td>从控制存储器取微指令，控制字段直接或经译码给出信号</td></tr><tr><td>下一拍去哪？</td><td>状态机按条件转移</td><td>微地址定序逻辑选择顺序地址、分支目标或操作码对应入口</td></tr><tr><td>主要取舍</td><td>关键路径可很快，复杂指令会使逻辑难设计和修改</td><td>控制序列易组织与维护，每步取微指令有开销</td></tr></tbody></table></div><p>机器指令由程序员或编译器使用，存放在程序的指令流中。一条机器指令可以对应多条微指令，每条微指令可并行指定多个相容的微操作。控制地址寄存器（CAR）指向控制存储器，微指令寄存器保存当前控制字。</p><div class="worked" id="eg-u7-2"><p class="problem"><strong>例 7.2.1</strong>　一条微指令依据零标志 Z 选择下一个微地址。分别说明转移和顺序执行时 CAR 如何变化。</p><p><strong>解</strong>　假设微地址 0x20 的控制字要求“若 Z=1 转 0x38，否则顺序”。取出该字并执行本拍的控制字段后，定序逻辑查看零标志 Z。</p><p>若 Z=1，下一 CAR 取 0x38，否则取 0x21。随后从该微地址读取下一控制字。CAR 的变化描述控制器内部流程，程序 PC 可保持原值。</p><p>假设控制存储器有 256 个微字，每字 40 位，容量为 256×40 bit=1280 B。若用一个字段显式指定任一微地址，至少需 8 位。</p></div><p><strong>说明</strong>　写硬布线控制条件时，可从“某操作码、某时序状态、某条件成立才使能写入”出发。写微程序时，先列允许并行的微操作，再定微地址和转移条件。</p>
+<details class="source-note"><summary id="systems-source-12">第 12 讲　8086 寄存器、ICC 和微地址定序</summary>
+<p>第 12–18 页示例会考寄存器分类。8086 的 CS/IP 管指令位置、DS 常用于普通数据、SS 配栈，物理地址等于 16×段值加偏移（在 20 位模型中保留低 20 位）。自测 0x1234:0x0056 与 0x1230:0x0096 都得到 0x12396；段:偏移不是唯一表示。OF 看有符号溢出、CF 看无符号进/借位；IF、DF、TF 是控制标志。IA-32 的 EAX 扩为 32 位，x86-64 增加 RAX 和 R8–R15。</p>
+<p>第 26–30 页的教学 ICC 用 00 取指、01 间址、10 执行、11 中断，指令解释器日常看到的是 PC，不是 ICC。第 46 页微定序的双地址可在每字显式指定两个候选，单地址可把另一候选默认为 CAR+1；例如 256 个微字，显式下一地址 8 位，双地址目标字段需 16 位，省下的位和分支灵活性互为代价。可变格式用格式位区分控制字和转移字。<a href="#u7-1-2">微操作分组</a>、<a href="#u7-2-1">控制序列</a>可追到每拍。</p>
+</details>
+</section><section class="exercises" id="exercises-7"><h3>习题七</h3><ol class="problem-list" role="list"><li id="exercise-7-1"><a aria-label="查看答案，第 1 题" class="item-number" href="#answer-7-1" title="查看答案">1.</a><div class="item-body"><p>寄存器在拍末锁存，存储器按 MAR 提供的地址读取。若在同一拍执行 MAR ← PC 和 MBR ← M[MAR]，能保证读到新 PC 所指的内容吗？</p></div></li><li id="exercise-7-2"><a aria-label="查看答案，第 2 题" class="item-number" href="#answer-7-2" title="查看答案">2.</a><div class="item-body"><p>已知 8086 实模式取指地址为 CS×16+IP，CS=0x1234、IP=0x0020，物理地址是多少？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="7.1 两题的草稿" data-key="u7-1"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li><li id="exercise-7-3"><a aria-label="查看答案，第 3 题" class="item-number" href="#answer-7-3" title="查看答案">3.</a><div class="item-body"><fieldset class="quiz" data-correct="0" data-quiz="exercise-7-3"><legend>512 个微字，每个 48 位，需要多少字节？单个完整微地址字段至少多少位？</legend><div class="choices"><button aria-pressed="false" data-choice="0" type="button">A．3 KiB，9 位</button><button aria-pressed="false" data-choice="1" type="button">B．24 KiB，9 位</button><button aria-pressed="false" data-choice="2" type="button">C．3 KiB，8 位</button></div><p aria-live="polite" class="feedback"></p></fieldset></div></li><li id="exercise-7-4"><a aria-label="查看答案，第 4 题" class="item-number" href="#answer-7-4" title="查看答案">4.</a><div class="item-body"><p>“所有指令取指都需 MAR←PC”怎样分别体现在两种控制器中？</p><details class="draft"><summary>本节两题的草稿</summary><textarea aria-label="7.2 两题的草稿" data-key="u7-2"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details></div></li></ol><p class="cross-nav"><a class="" href="#ans7">查看习题七的答案</a></p></section></section><section aria-labelledby="title-ch8" class="chapter" id="ch8">
+<h2 id="title-ch8">第 8 章　输入输出与 DMA</h2>
+<section id="u8-1">
+<h3>8.1　外设接口、寄存器与编址</h3>
+<p>I/O 模块在总线和外设之间做地址译码、命令解释、状态报告、数据缓冲、定时与检错。设备寄存器的宽度、生成数据的速度和电平未必与 CPU 匹配；例如串口收到一个字节后先放进数据寄存器，再把就绪状态交给 CPU。处理器只处理就绪数据，设备侧的串并格式由接口负责。</p>
+<p>典型接口分控制、状态、数据寄存器。写控制寄存器启动操作；读状态比对 busy、ready 或 error；读数据寄存器取值。有的寄存器读取即清除状态，有的状态要写特定位清除，程序必须按设备约定访问。</p>
+<p>统一编址将设备寄存器安排在内存地址空间中，可使用 LOAD/STORE；独立编址用独立 I/O 空间及相应指令或总线信号。统一编址的设备地址通常有特殊缓存与排序属性，不能当普通 RAM 测试。区分独立编址和独立总线，两者说的是不同层次。</p>
+<p>并行接口一次传多位，距离和频率受各信号到达偏差约束。串行链路按位传输或多路串行聚合，较易管理高频长连线。第 13 讲的 USB 四类传输可用目标区分：控制用于配置，批量强调可靠但不承诺时延，周期中断保证轮询机会，同步传输强调固定时序并允许丢失。这里 USB 中断传输是总线调度方式，与 CPU 是否由中断通知是两处机制。</p>
+</section>
+<section id="u8-2">
+<h3>8.2　查询、中断与优先级</h3>
+<p>编程查询由 CPU 循环读就绪位，设备未准备好时处理器仍花指令等待。中断驱动让 CPU 先继续原任务，设备就绪时发出请求，进入服务程序后才由 CPU 经数据寄存器搬运。比较两者要数 CPU 执行的指令与传送次数，查询具备短延迟和可控性，中断可节省空等，但请求频率高时保存和恢复现场的成本会上升。</p>
+<p>按课件简化流程：外设请求→CPU 在指令边界检测并确认→保护返回 PC、PSW 等硬件现场→取中断向量切到服务入口→软件保存还会修改的通用寄存器→处理并确认设备→恢复现场→中断返回。多重中断在低优先级服务程序已保存影响现场之后允许高优先级请求进入，在临界段或恢复现场时再屏蔽；单重服务期间不允许其他可屏蔽请求打断。</p>
+<p>多设备同请求要确定“谁先响应”和“如何得入口”。软件轮询按程序次序检查；菊花链硬件在确认路径中优先靠前设备；独立请求可由并行优先级电路选定并提供向量。优先级解决竞争，向量把中断源关联到服务程序，屏蔽允许暂缓一类请求。</p>
+<details><summary>2024 和 2025 回忆题中的 CPU 占用率</summary><p>频率 500 MHz、CPI=5，指令速度 100 MIPS。每次传一个 32 位字，服务 18 条指令、其余开销等价 2 条，则每次共用 20 条、0.2 微秒。采用十进制 MB，4 MB/s 产生 10⁶ 次/s，占用 0.2 秒即 20%；0.5 MB/s 产生 125000 次/s，占用 0.025 秒即 2.5%。题干若给 MiB，先换成 2²⁰ 字节，不要直接沿用十进制结果。</p></details>
+</section>
+<section id="u8-3">
+<h3>8.3　DMA、总线访问与 I/O 通道</h3>
+<p>CPU 给 DMA 控制器方向、设备、地址和计数，再回到其他任务。DMA 请求主存或总线，实际搬运从设备到内存或反向完成，更新地址与计数，块结束再发中断。控制器中地址寄存器、计数寄存器、数据和状态负责的是一次块传输的不同信息。</p>
+<table><thead><tr><th>方式</th><th>总线占用</th><th>对 CPU 的影响</th></tr></thead><tbody>
+<tr><td>成组传送</td><td>DMA 一次取得总线后连传一批</td><td>批内 CPU 不能访问该总线，省仲裁次数</td></tr>
+<tr><td>周期窃取</td><td>DMA 逐次取得个别主存周期</td><td>CPU 在需要该周期时等待，传输可交织</td></tr>
+<tr><td>交替分时</td><td>按约定将可用周期分给双方</td><td>已有空闲周期可用于 DMA，实际性能取决于带宽分配</td></tr>
+</tbody></table>
+<p>单总线分离式 DMA 让数据可能分别经过 I/O 模块与 DMA、DMA 与内存；DMA 与 I/O 集成能减少共有总线的数据往返；I/O 总线将多个外设的交换隔到另一侧。判断题先画数据通路，再数共享系统总线事务次数。CPU 使用写回 Cache 时，交给 DMA 读之前须确保主存可见；DMA 写内存后 CPU 也不能继续使用对应旧数据。硬件缓存一致性或软件同步由具体系统提供。</p>
+<p>I/O 通道有面向设备的指令，可以执行一段通道程序，管理多步 I/O 后才通知 CPU。I/O 处理器还常有本地存储并能自主控制设备。比较四种方式时沿“CPU 是否等待、谁搬运数据、谁组织整个操作序列”三条线走。</p>
+<details><summary>自测　按字中断改为 DMA 按块完成</summary><p>若以十进制 4 MB/s 连续输入，每字 4 B 才通知一次，则有 10⁶ 次/s。改为每 1000 字一块，仅在块结束通知，则有 1000 次/s。若块完成中断与块设置共 100 条指令且 CPU 为 100 MIPS，通知及设置占用 1000×100/10⁸=0.1%。DMA 使用的内存带宽与使 CPU 等待的总线周期要另算。</p></details>
+<details class="source-note"><summary id="systems-source-13">第 13 讲　设备识别与 DMA 实际数据通路</summary>
+<p>第 19–26 页区分四类接口请求：控制命令、状态检查、设备读、设备写。命令的“读设备”从设备向主机传，不等于设备正读取磁盘介质。多条中断线先选线；共享线上可让软件逐设备查状态，也可由菊花链令最靠前的请求者取应答，或者交给独立控制器编号。响应优先与 ISR 可否被嵌套抢占要按两套题设比较。</p>
+<p>第 36–40 页的单总线分离 DMA 可能每份数据同时占用设备↔DMA 和 DMA↔主存两段共享总线；集成 I/O 控制器或独立 I/O 总线后，可减少其中占用系统总线的阶段。硬盘例是设置参数、寻道、查扇区、数据连续传输、结束校验的串接，DMA 主要承担数据段，CPU 仍需设置与完成处理。复习计量题时分开中断服务时间、DMA 引发的总线等待、数据连续流量。参见<a href="#u8-3">DMA 配置</a>和<a href="#e-2013-4">周期窃取</a>。</p>
+</details>
+</section>
+</section><section aria-labelledby="title-system-worked" class="chapter" id="system-worked">
+<h2 id="title-system-worked">贯通计算题</h2>
+<h3>性能题先选时间尺度</h3>
+<p>总耗时=动态指令数×平均 CPI÷频率。不同情形下时钟、平均 CPI 和指令数都可能变。Amdahl 定律用改造前的时间占比，访问概率只有每次耗时一致时才直接等于时间占比。例：原耗时 80 ms，其中 40 ms 访问存储系统；后者快四倍后总计 50 ms，整体加速 1.6 倍。修改前后的两类 CPI 可以用同一条式子计算，不能相减 MHz 和 MIPS。</p>
+<h3>地址题一条线画完</h3>
+<p>假设 32 位虚址、28 位物址、页大小 4 KiB，缓存以物理地址做索引，数据容量 32 KiB、四路、每块 64 B。虚址拆成 20 位 VPN 和 12 位页偏移，物址拆成 16 位 PPN 和同一偏移。缓存共 512 行、128 组，低 6 位块内偏移，再上 7 位组号，其余 15 位标签。组号中最高一位已超出页偏移，所以若尝试用虚址的全部组位在 TLB 返回前索引，要考虑别名或选更小的组数。</p>
+<p>若每页表项 4 B，单级线性页表占 2²⁰×4 B=4 MiB，实际多级页表只分配使用到的低层页表。题目缓存“总容量”若连标签、有效位、脏位、替换位都算，需再按每个行或每组累计，不能把数据容量直接当硬件位数。</p>
+<h3>缓存题先记录块，再记录替换状态</h3>
+<p>用一个两组两路 Cache、空缓存、LRU 顺序读块号 0, 2, 1, 4, 2, 0 做例：块 0、2 进第 0 组，块 1 进第 1 组；块 4 替换第 0 组最早的 0；块 2 命中并变最新；块 0 再替换最早的 4。总计 5 次缺失。写命中与缺失的动作分别看直写/回写、分配/不分配，只有回写的脏块被替换才额外写主存。</p>
+<h3>流水线题画读、产出与可用时点</h3>
+<p>令五级顺序为 IF、ID、EX、MEM、WB。LOAD 的值在 MEM 末尾产生，紧随其后的算术指令通常在 EX 开头就要值，即使有基本转发仍需停一拍。若中间有一条独立指令且题目允许重排，可把它挪到间隙。每个重排都检查 RAW、WAR、WAW、可能别名的内存读写及异常顺序。初始填充的 k−1 拍、每条指令的发射间隔、额外停顿与分支清空分别计数。</p>
+<h3>综合题检查表</h3>
+<ul>
+<li>数据表示、加法、Booth、除法与浮点题先确定有符号解释和位宽，算完进位后再判补码溢出，浮点保留保护位、舍入位和粘滞位。</li>
+<li>DRAM、Cache、页表、磁盘分开计量，DRAM 刷新按行和分组，平均访存先判命中率是全局还是局部，磁盘访问分寻道、等待角度与数据传送。</li>
+<li>指令格式先写字段宽度，跳转地址用题设 PC 更新时点，访存寻址要分清有效地址和该地址中的操作数。</li>
+<li>微操作题每拍核对部件冲突、源驱动与目的写入，分支和外中断怎么改变下一微地址要在控制器定序处回答。</li>
+</ul>
+</section><section class="backmatter" id="case"><h2>综合练习　追踪一次数组求和</h2><p>同一条 C 语句 <code>sum += a[2]</code>，从“取第几个元素”到“第几拍可以相加”，中间每一步都能手算。</p><h3>机器与现场</h3><div class="table-frame"><table><thead><tr><th scope="col">条件</th><th scope="col">已知信息</th></tr></thead><tbody><tr><td>语言与布局</td><td>a 是 32 位补码整数数组，首元素虚址 0x1230，小端序。a[2] 在内存中按地址递增的字节为 FE FF FF FF。</td></tr><tr><td>翻译与缓存</td><td>虚拟、物理地址均为 16 位，页大小 256 B。虚页 0x12 已驻留且可读，映射到页框 0xA7。物理寻址的数据 Cache 为 1 KiB、16 B 块、两路。</td></tr><tr><td>处理器</td><td>顺序单发射五级流水，支持转发，load 数据在 MEM 末可用，ADD 在 EX 开始需要它。R2 初始为数组首址，R5 初值为 7。</td></tr><tr><td>指令顺序</td><td>① LW R1,8(R2)　② ADD R5,R5,R1　③ ADDI R2,R2,4</td></tr></tbody></table></div><p><strong>说明</strong>　A～C 只考虑数据访问，D 单独分析流水，假设指令与数据访问均不加等待拍。</p><h3>推演问题</h3><ol class="problem-list" role="list"><li id="case-A"><a aria-label="查看解析，第 A 题" class="item-number" href="#caseans-A" title="查看解析">A.</a><div class="item-body"><p>第一条 LW 的有效虚址是多少？若按小端序，给定四字节代表的有符号整数是多少？</p></div></li><li id="case-B"><a aria-label="查看解析，第 B 题" class="item-number" href="#caseans-B" title="查看解析">B.</a><div class="item-body"><p>查页表并写出物址，再求物理 Cache 的块号、组号、标记和偏移。读 a[3] 时哪些位置会变？</p></div></li><li id="case-C"><a aria-label="查看解析，第 C 题" class="item-number" href="#caseans-C" title="查看解析">C.</a><div class="item-body"><p>假设访问开始时 TLB 与数据 Cache 均为空。顺序读 a[2]、a[3]，分别会在哪里命中？会不会缺页？</p></div></li><li id="case-D"><a aria-label="查看解析，第 D 题" class="item-number" href="#caseans-D" title="查看解析">D.</a><div class="item-body"><p>追踪题设中的三条指令。ADD 读到哪个值，最终 R5 是多少？仅计寄存器依赖时完成三条要几拍？若把第三条移到 ADD 前呢？</p></div></li></ol><details class="draft"><summary>写下我的推导</summary><textarea aria-label="本节作答草稿" data-key="case"></textarea><p class="draft-status" hidden="hidden" role="status"></p></details><p class="cross-nav"><a class="" href="#caseans">综合练习解析</a></p></section><section class="backmatter" id="labs"><h2>附录 A　演算实验</h2><section class="lab-section lab" id="lab-1"><h3><span class="num">A.1</span>　四位加法器</h3><p>从最低位逐位观察输入和输出进位，再比较无符号进位与补码溢出。</p><form class="controls" id="binary"><label>A<input maxlength="4" name="a" value="0111"/></label><label>B<input maxlength="4" name="b" value="0001"/></label><button>计算</button></form><div aria-live="polite" class="result"></div><p class="cross-nav"><a class="" href="#u2-1">返回 2.1　加法器与补码溢出</a></p></section><section class="lab-section lab" id="lab-2"><h3><span class="num">A.2</span>　同一串块号的命中与替换</h3><p>固定 4 行、冷启动、只读。输入主存块号，先按组数取模，再在指定组内查找与替换。</p><form class="controls" id="cache"><label>块号序列<input name="seq" value="0,2,0,4,2"/></label><label>相联度<select name="ways"><option value="1">直接映射</option><option selected="" value="2">两路</option><option value="4">全相联</option></select></label><label>替换<select name="policy"><option>LRU</option><option>FIFO</option></select></label><button>计算</button></form><div aria-live="polite" class="result"></div><p class="cross-nav"><a class="" href="#u3-3">返回 3.3　替换算法、写策略与访存时间</a></p></section><section class="lab-section lab" id="lab-3"><h3><span class="num">A.3</span>　双位饱和计数器</h3><p>T 表示实际跳转，N 表示实际不跳转。改变初态，观察同一循环在哪几步预测错误。</p><form class="controls" id="predict"><label>实际结果<input name="seq" value="TTNN"/></label><label>初态<select name="initial"><option>00</option><option>01</option><option selected="">10</option><option>11</option></select></label><button>计算</button></form><div aria-live="polite" class="result"></div><p class="cross-nav"><a class="" href="#u6-3">返回 6.3　分支预测、精确异常与多发射</a></p></section></section><section class="backmatter" id="answers"><h2>附录 B　习题答案与提示</h2><section class="answer-section" id="ans1"><h3>习题一</h3><ol class="problem-list" role="list"><li id="answer-1-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-1-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u1-1"></span><p><strong>B．</strong>　共 600 万个周期。除以 1.5×10⁹ 周期/秒，得到 0.004 s，即 4 ms。</p></div></li><li id="answer-1-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-1-2" title="返回题目">2.</a><div class="item-body"><p>把原时间设为 1，改进后为 0.60 + 0.40/2 = 0.80，整体加速比 1/0.80 = 1.25。</p></div></li><li id="answer-1-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-1-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u1-2"></span><p>扩展为 11111011。按补码是 −8+2+1=−5；按四位无符号数为 11。</p></div></li><li id="answer-1-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-1-4" title="返回题目">4.</a><div class="item-body"><p>拆成 0、01111110、100…0。实际指数 126−127=−1，有效数 1.1₂=1.5，所以是 0.75。</p></div></li><li id="answer-1-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-1-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u1-3"></span><p>r=3 时 8&lt;12；r=4 时 16≥13，需 4 位。按上述位序并假定至多一错，1001₂ 指向第 9 位。</p></div></li><li id="answer-1-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-1-6" title="返回题目">6.</a><div class="item-body"><p>正确码字能整除。翻转最低位相当于额外异或常数 1，故接收串 1101000 的三位余数为 001。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-1">返回习题一</a></p></section><section class="answer-section" id="ans2"><h3>习题二</h3><ol class="problem-list" role="list"><li id="answer-2-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-2-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u2-1"></span><p><strong>A．</strong>　得到 1 0111，保留 0111，进位 1。两负数 −8 和 −1 的和 −9 不可表示，发生有符号溢出。</p></div></li><li id="answer-2-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-2-2" title="返回题目">2.</a><div class="item-body"><p>0011 + 1010 + 1 = 1110，末端进位 0，故无符号 3−5 需要借位。四位补码结果为 −2。</p></div></li><li id="answer-2-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-2-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u2-2"></span><p>依次带入 1、1、0、1。试减前的值为 1、3、0、1，商位为 0、1、0、0，每轮余数为 1、0、0、1。故商 4 余 1，满足 13=4×3+1。</p></div></li><li id="answer-2-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-2-4" title="返回题目">4.</a><div class="item-body"><p>−7 = (−2)×3 + (−1)，故商 −2、余数 −1。第二个商为 +8，超出四位补码上界 +7，商溢出。</p></div></li><li id="answer-2-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-2-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u2-3"></span><p>1001+1000=1 0001，出现进位，低四位加 0110 得 0111。十位 2+1+1=4，结果 0100 0111，即 47。</p></div></li><li id="answer-2-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-2-6" title="返回题目">6.</a><div class="item-body"><p>乘积为 1.10₂×2¹=3。独立的舍入题中 1.001₂ 正好在 1.00₂ 与 1.01₂ 之间，保留末位为 0 的 1.00₂。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-2">返回习题二</a></p></section><section class="answer-section" id="ans3"><h3>习题三</h3><ol class="problem-list" role="list"><li id="answer-3-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-3-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u3-1"></span><p><strong>C．</strong>　每组 32/8=4 片同时工作，16K/4K=4 组，共 16 片。低 12 位片内寻址，高 2 位选组。</p></div></li><li id="answer-3-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-3-2" title="返回题目">2.</a><div class="item-body"><p>每次 8 B，每秒 400 百万次，合计 3200 MB/s，即 3.2 GB/s（十进制）。已经用两个边沿计数。</p></div></li><li id="answer-3-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-3-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u3-2"></span><p>512 行、128 组，偏移 6 位，组号 7 位，tag 为 32−7−6=19 位。</p></div></li><li id="answer-3-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-3-4" title="返回题目">4.</a><div class="item-body"><p>块号为 0x125、0x123，相差 2，组号分别为 5、3。具有相同块内偏移并不能推出同组。</p></div></li><li id="answer-3-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-3-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u3-3"></span><p>进入 L2 的请求平均花 5+0.2×80=21 ns。AMAT=1+0.1×21=3.1 ns，其中全部请求的 2% 访问到更下一级。</p></div></li><li id="answer-3-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-3-6" title="返回题目">6.</a><div class="item-body"><p>先保证 X 的新内容写至下一级，再以新块填充它的位置（次序可由写缓冲安排）。新装入的只读块初始为干净。若被淘汰块干净，可省去回写。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-3">返回习题三</a></p></section><section class="answer-section" id="ans4"><h3>习题四</h3><ol class="problem-list" role="list"><li id="answer-4-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-4-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u4-1"></span><p>SCAN 依次经 55、70、199、10，总距离 (199−50)+(199−10)=338。LOOK 到 70 就返回，总距离 20+60=80。</p></div></li><li id="answer-4-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-4-2" title="返回题目">2.</a><div class="item-body"><p>每圈约 11.11 ms，平均等待约 5.56 ms。一个扇区传输时间为 11.11/120≈0.0926 ms。</p></div></li><li id="answer-4-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-4-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u4-2"></span><p>RAID 5 为 5×2=10 TB，保证容忍 1 盘；RAID 6 为 4×2=8 TB，保证容忍 2 盘。假定容量一致且无热备盘。</p></div></li><li id="answer-4-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-4-4" title="返回题目">4.</a><div class="item-body"><p>坏 A、C 后仍可分别从 B、D 读取完整数据。若坏 A、B，该镜像对上的条带块失去两个副本，阵列无法给出完整数据。</p></div></li><li id="answer-4-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-4-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u4-3"></span><p><strong>B．</strong>　偏移 12 位，虚页号 20 位，共 2²⁰ 项，页表为 2²⁰×4 B=4 MiB。多级页表允许只为用到的部分建立下级表。</p></div></li><li id="answer-4-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-4-6" title="返回题目">6.</a><div class="item-body"><p>合法偏移为 0 至 0x2FF。前者映射到 0x42FF；后者等于段长，越界，不能继续按该段访问。</p></div></li><li id="answer-4-7"><a aria-label="返回题目，第 7 题" class="item-number" href="#exercise-4-7" title="返回题目">7.</a><div class="item-body"><span class="anchor" id="sol-u4-4"></span><p>不能。命中的翻译仍受写权限限制。硬件报告相应异常，操作系统按映射语义处理；普通只读映射不会因 TLB 命中获得写权限。</p></div></li><li id="answer-4-8"><a aria-label="返回题目，第 8 题" class="item-number" href="#exercise-4-8" title="返回题目">8.</a><div class="item-body"><p>命中为 2+60=62 ns，未命中需两次读页表再一次读数据，共 182 ns。平均为 0.95×62+0.05×182=68 ns。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-4">返回习题四</a></p></section><section class="answer-section" id="ans5"><h3>习题五</h3><ol class="problem-list" role="list"><li id="answer-5-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-5-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u5-1"></span><p>有效数据 16 B；每拍 20 ns，共 8 拍 160 ns。速率 100 MB/s，峰值 200 MB/s，利用率 50%。</p></div></li><li id="answer-5-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-5-2" title="返回题目">2.</a><div class="item-body"><p>靠后设备可能长期拿不到允许。若每次从上次服务者的下一编号开始查询，各设备都有机会排在前面，持续竞争时更公平。</p></div></li><li id="answer-5-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-5-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u5-2"></span><p>每个编号需 4 位。剩余 32−3×4−6=14 位，可以按格式分配给其他字段。</p></div></li><li id="answer-5-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-5-4" title="返回题目">4.</a><div class="item-body"><p>低地址字节 0x34 为最低有效字节，下一字节 0x12 为高字节，读出 0x1234。</p></div></li><li id="answer-5-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-5-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u5-3"></span><p><strong>B．</strong>　EA=R 的内容=0x200。只解引用一次，读出 0x304；继续解引用才是 0x55。</p></div></li><li id="answer-5-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-5-6" title="返回题目">6.</a><div class="item-body"><p>元素地址 0x1000+6×4=0x1018。按字节偏移时变址寄存器写 24，即 0x18。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-5">返回习题五</a></p></section><section class="answer-section" id="ans6"><h3>习题六</h3><ol class="problem-list" role="list"><li id="answer-6-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-6-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u6-1"></span><p>周期 4+1=5 ns，总拍数 5+10−1=14，耗时 70 ns。稳定后理想每 5 ns 完成一条。</p></div></li><li id="answer-6-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-6-2" title="返回题目">2.</a><div class="item-body"><p>若该指令已正常完成且无转移，保存并最终恢复的下一条指令地址为 0x104。断点选择要结合中断/异常类型及是否需要重试。</p></div></li><li id="answer-6-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-6-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u6-2"></span><p>若两者均有可用的有效写结果，应取 EX/MEM 中的较新结果。MEM/WB 中是较早指令的旧值。</p></div></li><li id="answer-6-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-6-4" title="返回题目">4.</a><div class="item-body"><p>三条指令理想完成需 5+3−1=7 拍。独立指令占用原先的间隔，ADD 的 EX 在第 5 拍，可收到数据；无其他冒险时合计 7 拍。</p></div></li><li id="answer-6-5"><a aria-label="返回题目，第 5 题" class="item-number" href="#exercise-6-5" title="返回题目">5.</a><div class="item-body"><span class="anchor" id="sol-u6-3"></span><p><strong>C．</strong>　每条指令平均多耗 0.20×0.10×3=0.06 拍，因此 CPI=1.06。假设损失不重叠。</p></div></li><li id="answer-6-6"><a aria-label="返回题目，第 6 题" class="item-number" href="#exercise-6-6" title="返回题目">6.</a><div class="item-body"><p>先由 01 预测 N，实际 T，转 10；再预测 T，实际 N，回 01；最后预测 N 正确，转 00。预测序列 N、T、N，末态 00。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-6">返回习题六</a></p></section><section class="answer-section" id="ans7"><h3>习题七</h3><ol class="problem-list" role="list"><li id="answer-7-1"><a aria-label="返回题目，第 1 题" class="item-number" href="#exercise-7-1" title="返回题目">1.</a><div class="item-body"><span class="anchor" id="sol-u7-1"></span><p>按题设，MAR 在拍末才锁存新值，当前拍读到的地址可能仍是旧 MAR，应把依赖新地址的读操作安排在后续拍。</p></div></li><li id="answer-7-2"><a aria-label="返回题目，第 2 题" class="item-number" href="#exercise-7-2" title="返回题目">2.</a><div class="item-body"><p>段值左移 4 位为 0x12340，再加偏移 0x0020，得 0x12360。IP 表示段内指令偏移，IR 保存已取回的指令。</p></div></li><li id="answer-7-3"><a aria-label="返回题目，第 3 题" class="item-number" href="#exercise-7-3" title="返回题目">3.</a><div class="item-body"><span class="anchor" id="sol-u7-2"></span><p><strong>A．</strong>　512×48/8=3072 B=3 KiB，地址字段至少 log₂512=9 位。</p></div></li><li id="answer-7-4"><a aria-label="返回题目，第 4 题" class="item-number" href="#exercise-7-4" title="返回题目">4.</a><div class="item-body"><p>硬布线可在取指状态统一产生 PC 输出和 MAR 写入信号。微程序可让各指令共用一段取指微程序，再根据 IR 操作码分派到各自执行入口。</p></div></li></ol><p class="cross-nav"><a class="" href="#exercises-7">返回习题七</a></p></section><section class="answer-section" id="caseans"><h3>综合练习解析</h3><ol class="problem-list" role="list"><li id="caseans-A"><a aria-label="返回题目，第 A 题" class="item-number" href="#case-A" title="返回题目">A.</a><div class="item-body"><p>元素宽 4 B，下标 2 的偏移是 2×4=8。虚址为 0x1230+8=0x1238。小端拼成 0xFFFFFFFE，按 32 位补码解释为 −2。</p></div></li><li id="caseans-B"><a aria-label="返回题目，第 B 题" class="item-number" href="#case-B" title="返回题目">B.</a><div class="item-body"><p>页大小 256 B，VPN=0x12、偏移=0x38，换页框得 PA=0xA738。块号 0xA73，组号 0xA73 mod 32=19，tag=0x53，偏移 8。a[3] 对应 0xA73C，偏移变为 12，其余字段相同。</p></div></li><li id="caseans-C"><a aria-label="返回题目，第 C 题" class="item-number" href="#case-C" title="返回题目">C.</a><div class="item-body"><p>第一次 TLB 未命中，页表给出已驻留的映射，填 TLB；数据 Cache 未命中，装入 0xA730～0xA73F 的块。第二次访问同一页、同一块，两者都命中。两次都无需调页。</p></div></li><li id="caseans-D"><a aria-label="返回题目，第 D 题" class="item-number" href="#case-D" title="返回题目">D.</a><div class="item-body"><p>ADD 使用 LW 读出的 −2，R5 由 7 变 5。原顺序有一次 load-use 停顿，需 5+3−1+1=8 拍。独立的 ADDI 放在 LW 和 ADD 之间时，LW 已按旧 R2 算完地址，ADD 可及时转发，总计 7 拍。</p></div></li></ol><h3>在草稿纸上复核</h3><div class="table-frame"><table><thead><tr><th scope="col">如果答案看起来不对</th><th scope="col">回到哪一步</th></tr></thead><tbody><tr><td>物理地址的低字节变了</td><td>页框替换虚页号，保留页内偏移。</td></tr><tr><td>算出了 64 个组</td><td>区分行数和组数，64 行分成每组两行。</td></tr><tr><td>给第二次访问也加了调页开销</td><td>查页表先看驻留位，再查数据所在的块。</td></tr><tr><td>算成 3×5 拍</td><td>画出每条指令开始和结束的拍数，重叠占用的拍只计一次。</td></tr></tbody></table></div><p class="cross-nav"><a class="" href="#case">返回综合练习</a></p>
+<details class="source-note"><summary id="systems-source-review">《计算系统基础Ⅱ》期末复习讲义（32 页）</summary>
+<p>原讲义第 4–29 页的主要概念和例题分别归入<a href="#ch1">机器数</a>、<a href="#ch2">算术</a>、<a href="#ch3">主存与 Cache</a>、<a href="#ch4">磁盘到地址</a>、<a href="#ch5">总线与 ISA</a>、<a href="#ch6">流水线</a>、<a href="#ch7">控制器</a>，原解析的练习可在<a href="#answers">答案区</a>核对。</p>
+<p>第 30–31 页贯通题可用来逆查位宽：虚基址 0x1230，4 B 的第 2 个元素偏移 8，虚址 0x1238；先翻译保留对应页内低位，再看物理 Cache 的 tag/index/offset。读到小端字节按高低权拼成 0xFFFFFFFE、解释成 32 位补码为 −2；流水题最后判断 load 产生值时刻和加法消费时刻。流程细节见<a href="#case">题目</a>、<a href="#caseans">参考推导</a>和<a href="#quick">公式速查</a>。</p>
+</details>
+</section></section><details class="source-index"><summary id="systems-audit">资料索引</summary><div><h3 id="systems-audit-slides">课件与复习讲义</h3><ul class="source-index-links"><li><a href="#systems-source-00">第 0 讲</a></li><li><a href="#systems-source-01">第 1 讲</a></li><li><a href="#systems-source-02">第 2 讲</a></li><li><a href="#systems-source-03">第 3 讲</a></li><li><a href="#systems-source-04">第 4 讲</a></li><li><a href="#systems-source-05">第 5 讲</a></li><li><a href="#systems-source-06">第 6 讲</a></li><li><a href="#systems-source-07">第 7 讲</a></li><li><a href="#systems-source-08">第 8 讲</a></li><li><a href="#systems-source-09">第 9 讲</a></li><li><a href="#systems-source-10">第 10 讲</a></li><li><a href="#systems-source-11">第 11 讲</a></li><li><a href="#systems-source-11b">第 11 讲续</a></li><li><a href="#systems-source-12">第 12 讲</a></li><li><a href="#systems-source-13">第 13 讲</a></li><li><a href="#systems-source-review">期末复习讲义</a></li></ul><h3 id="systems-audit-papers">历年题</h3><ul class="source-index-links"><li><a href="#systems-source-ex2025">2025 期末</a></li><li><a href="#systems-source-ex2024">2024 期末</a></li><li><a href="#systems-source-ex2021">2021 期末</a></li><li><a href="#systems-source-ex2020">2020 期末</a></li><li><a href="#systems-source-ex2013">2013 期末</a></li><li><a href="#systems-source-ex2012">2012 期末</a></li><li><a href="#systems-source-ex2015">2015 期中</a></li><li><a href="#systems-source-ex2014">2014 期中</a></li></ul></div></details></div><section aria-labelledby="finals-title" class="review-view" data-view="finals" id="finals">
+<h2 id="finals-title">期末题目</h2>
+<div class="exam-list">
+<details class="exam-year" id="paper-2025">
+<summary id="title-paper-2025">2025 年期末回忆</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2025-1" class="exam-problem" id="e-2025-1">
+<h3 id="title-e-2025-1">一　IEEE 754 单精度</h3>
+<div class="question"><p>求单精度能精确表示的最大、最小正整数。写出 0.75 的单精度编码。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p><b>按正整数作答。</b>阶码 E 最大可取 254，实际指数为 127，23 位小数字段全取 1。最大有限值为 (2−2<sup>−23</sup>)×2<sup>127</sup> = 2<sup>128</sup>−2<sup>104</sup>，本身是整数。最小正整数是 <b>1</b>。若题目问最小正规格化浮点数，取 E=1、F=0 得 2<sup>−126</sup>。若问连续整数精确表示的上界，则为 2<sup>24</sup>，因为 2<sup>24</sup>+1 无法精确表示。</p>
+<p>0.75 = 0.11₂ = 1.1₂×2<sup>−1</sup>。s=0，E=126，F 最高位为 1，其余为 0。字段是 <code>0 01111110 10000000000000000000000</code>，十六进制为 <b>0x3F400000</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-float">补码、IEEE 754 与浮点运算</a></p>
+</article>
+<article aria-labelledby="title-e-2025-2" class="exam-problem" id="e-2025-2">
+<h3 id="title-e-2025-2">二　CRC 编码与检错</h3>
+<div class="question"><p>生成多项式为 x<sup>3</sup>+x<sup>2</sup>+1，信息位是 <code>10110</code>。求校验位。若收到 <code>10110101</code>，说明怎样检验以及检验结果。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>生成串为 <code>1101</code>。模 2 除法用异或代替减法，给信息补三个 0，依次做 <code>10110000 ⊕ 11010000 = 01100000</code>、<code>⊕ 01101000 = 00001000</code>、<code>⊕ 00001101 = 00000101</code>。三位余数为 <b>101</b>，发送 <code>10110101</code>。</p>
+<p>接收时直接用收到的整串除以 <code>1101</code>，余数 <code>000</code>，通过 CRC 检查。检验结论写“未检出差错”。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-codes">奇偶校验、海明码与 CRC</a></p>
+</article>
+<article aria-labelledby="title-e-2025-3" class="exam-problem" id="e-2025-3">
+<h3 id="title-e-2025-3">三　RAID 3 的容量与读时间</h3>
+<div class="question"><p>6 块同规格磁盘组成 RAID 3。每盘 a 个磁头、b 个柱面，每道 500 个扇区，每扇区按 1 KB 计。求有效容量。平均寻道 6 ms、旋转等待 4 ms，估算连续读 100 KB 的时间。</p>
+<p>回忆稿保留了符号 a、b 和两段等待时间，未说明 4 ms 是否为平均值。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每盘有 a×b 条磁道。RAID 3 用 5 块盘提供数据、1 块盘放校验，有效容量为 <b>2500ab KB</b>。</p>
+<p>设单盘转速为 r 圈/s，单盘每圈通道数据量为 500 KB。按题意采用同步、并行的连续读取模型，并假定就绪后无需额外跨道停顿，传输项为 100/(5×500r) s = 40/r ms，总时间为 <b>10+40/r ms</b>。若给的是单盘传输率 R（KB/s），写成 10 ms + 100/(5R) s。若 4 ms 明确是平均旋转等待，用半圈模型反推一圈 8 ms，即 r=125，则传输需 0.32 ms，合计 <b>10.32 ms</b>。若 4 ms 是一次给定等待值，数字答案还需要转速或传输率。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2025-4" class="exam-problem" id="e-2025-4">
+<h3 id="title-e-2025-4">四　四路 Cache 与连续访问</h3>
+<div class="question"><p>按 32 位字节地址计算。Cache 数据区为 32 KiB，块长 32 B，四路组相联。划分地址字段。若从空 Cache 开始，连续读取同一段 1 KiB 区间，共读 10 轮，求缺失次数。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>1024 行分成 256 组。偏移 5 位 <code>A[4:0]</code>，组号 8 位 <code>A[12:5]</code>，标记 19 位 <code>A[31:13]</code>。</p>
+<p>按块对齐时，1024 B 恰跨 32 个连续块，各落入不同组。首轮每块首次访问缺失，后九轮保持命中，合计 <b>32 次</b>。若起址在块内且偏移非零，会跨 33 块，合计 <b>33 次</b>。写答案时注明起址条件。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2025-5" class="exam-problem" id="e-2025-5">
+<h3 id="title-e-2025-5">五　间接寻址与变址寻址</h3>
+<div class="question"><p>取指前 PC=12H，变址寄存器内容为 10H。寄存器为 8 位，指令为 16 位，每次取指后 PC 加 2。求存储器间接寻址和变址寻址的有效地址与操作数。</p>
+<p>回忆稿仅保留 M[12H]=14H、M[13H]=15H、M[14H]=16H 等片段，地址字段的编码位置及后续内存表未保留。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>取指后 PC=14H。先按指令格式从所取指令中提取地址字段 A。间接寻址先做 EA=M[A]，再取 M[EA]。变址寻址先做 EA=A+10H，再取 M[EA]。</p>
+<p>例如若题目规定 M[13H] 是地址字段，则 A=15H，间接访问依次查 M[15H] 和其指向的地址。变址方式得 EA=25H，再查 M[25H]。这两项内存内容需要完整原表才能给出数值。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-isa">指令格式、寻址与字节序</a></p>
+</article>
+<article aria-labelledby="title-e-2025-6" class="exam-problem" id="e-2025-6">
+<h3 id="title-e-2025-6">六　流水线排程与指令重排</h3>
+<div class="question"><p>流水级按回忆稿顺序为 IF、ID（译码与读寄存器）、MEM、EX、WB。以下指令原序执行需几拍？能否通过重排减少停顿？</p>
+<pre class="plain-code"><code>LOAD R1, [x]
+SHR  R1
+LOAD R2, [a]
+ADD  R2, R1, R2
+SAVE [a], R2</code></pre>
+<p>回忆稿未给旁路、停顿与寄存器读写时序。以下按两种明确的模型推演。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p><b>可向 EX 和 MEM 旁路。</b>以每条指令占满形式上的五级计时，并忽略结构冒险、访存等待。原序中第一个 LOAD 在第 3 拍末取得 R1，SHR 在第 5 拍 EX 开始使用，及时。ADD 第 7 拍 EX 产生 R2，紧随的 SAVE 本应在第 7 拍 MEM 开始用该值，因此停 1 拍。总拍数 <b>5+5−1+1=10</b>。两条 LOAD 和 SHR 都必须在 ADD 前，SAVE 仍紧跟 ADD，重排前段也填不了这一个间隔。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">原序</th><th scope="col">IF</th><th scope="col">ID</th><th scope="col">MEM</th><th scope="col">EX</th><th scope="col">WB</th></tr></thead><tbody><tr><td>LOAD R1</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>SHR R1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>LOAD R2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>ADD R2</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>SAVE</td><td>5</td><td>6～7</td><td>8</td><td>9</td><td>10</td></tr></tbody></table></div>
+<p><b>无旁路，WB 写入在同拍 ID 可读。</b>原序实际完成 ID 的拍数为 2、5、6、9、12，末条 WB 在第 <b>15</b> 拍。把第二条 LOAD 移到 SHR 前，ID 完成拍变为 2、3、5、8、11，末条 WB 在第 <b>14</b> 拍。两次读取与 SHR 可按题中寄存器依赖重排。若题目另规定级序或 store 的取数时点，用生产级与消费级重新画表。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-pipe">流水线时空图、RAW 与旁路</a></p>
+</article>
+<article aria-labelledby="title-e-2025-7" class="exam-problem" id="e-2025-7">
+<h3 id="title-e-2025-7">七　中断频率与 CPU 占用率</h3>
+<div class="question"><p>CPU 主频 500 MHz，CPI=5。外设以 0.5 MB/s 传送，每 32 位触发一次中断。中断服务含 18 条指令，额外开销等效于 2 条指令。求每秒中断数和 CPU 占用率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>按 1 MB=10⁶ B，每次传 4 B。每秒中断 0.5×10⁶/4 = <b>125 000 次</b>。单次耗 (18+2)×5=100 周期，共占 125 000×100/(500×10⁶)=<b>2.5%</b> 的 CPU 时间。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<article aria-labelledby="title-e-2025-8" class="exam-problem" id="e-2025-8">
+<h3 id="title-e-2025-8">八　计算机的组成与命中组合</h3>
+<div class="question"><p>回忆稿保留两个考点。判断运算器、控制器、存储器和输入输出部件的分工。区分 TLB、页表和数据 Cache 的命中或缺失。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>算术与逻辑操作由运算器完成，控制器取指、译码并产生控制信号。主存保存指令和数据，输入输出部件负责与外界交换数据。</p>
+<p>一次允许的访问可以 TLB 未命中，页表命中，且数据 Cache 命中。TLB 命中时可跳过页表检查过程，数据 Cache 仍可能缺失。若查页表发现合法页未驻留，应先完成缺页处理，重试后再按有效物理地址判断 Cache。写组合题时按题面给定的访问顺序和命中定义判断。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-vm">页表、TLB 与虚实地址</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2025">本卷要点与缺失条件</summary>
+<p>原稿八组见<a href="#e-2025-1">单精度和 0.75</a>、<a href="#e-2025-2">CRC</a>、<a href="#e-2025-3">细条带</a>、<a href="#e-2025-4">四路连续读</a>、<a href="#e-2025-5">间址与变址</a>、<a href="#e-2025-6">五级调度</a>、<a href="#e-2025-7">中断频率与占用</a>、<a href="#e-2025-8">命中组合</a>。</p>
+<p>本卷流水级是 IF→ID→MEM→EX→WB，先画计算/访存各自产出和需求时刻。顺序、允许旁路且 store 在 MEM 首取数据时 ADD 的结果到得太晚，需要一个空拍，总计 10；无旁路、同拍先写后读的假设下，两个独立 LOAD 可提到一起，尾拍由 15 降至 14。另有部分内存图、连续读转速等前提未记全，原址或唯一数值不能只靠回忆补齐。单精度“最小正整数”与“最小正规数”及“连续整数精确区间”也需区别。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2024">
+<summary id="title-paper-2024">2024 年期末回忆</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2024-1" class="exam-problem" id="e-2024-1">
+<h3 id="title-e-2024-1">1　平均 CPI 与 MIPS</h3>
+<div class="question"><p>主频 500 MHz。三类指令占动态指令数的 15%、75%、10%，各用 4、1.6、7 个周期。求平均 CPI 和 MIPS。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>平均 CPI=0.15×4+0.75×1.6+0.10×7=<b>2.5</b>。MIPS=f(MHz)/CPI=500/2.5=<b>200</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2024-2" class="exam-problem" id="e-2024-2">
+<h3 id="title-e-2024-2">2　两种全加器的门延迟</h3>
+<div class="question"><p>与门、或门各延迟 1ty，异或门延迟 2ty。两种全加器都写作 F=X⊕Y⊕C<sub>in</sub>。A 的进位为 XY+XC<sub>in</sub>+YC<sub>in</sub>，B 的进位为 XY+(X⊕Y)C<sub>in</sub>。比较 F 输出速度，求 A 的输出进位延迟。两种单元用于构造 32 位加法器。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p><b>单个全加器。</b>输入同时就绪时，两种 F 都经过两级异或，均为 4ty。A 的三项同时经与门，再过一级三输入或门，C<sub>out</sub> 为 <b>2ty</b>。B 的最慢进位路径依次经过异或、与、或，共 4ty。</p>
+<p><b>若按 32 位逐位串行进位比较。</b>约定多输入与、或仍各算一级，C₀ 在起点就绪，各位先并行算本位信号。A 有 C₃₁=62ty、C₃₂=64ty，最高位 F 在 64ty 就绪。B 的首个进位最坏为 4ty，其后每位增加 2ty，C₃₁=64ty，最高位 F 在 66ty 就绪。进位连接方式改变时应按新通路计时。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-alu">加法器、Booth、除法与 BCD</a></p>
+</article>
+<article aria-labelledby="title-e-2024-3" class="exam-problem" id="e-2024-3">
+<h3 id="title-e-2024-3">3　二级 Cache 的平均访存时间</h3>
+<div class="question"><p>L1 命中率 95%，L2 局部命中率 80%。如果逐级串行查找，各级耗时依次为 T、10T、100T，求平均访问时间。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>L1 缺失才查 L2，占全部访问的 5%。其中又有 20% 下探主存，占全部访问的 1%。所以 AMAT = T + 0.05×10T + 0.05×0.20×100T = <b>2.5T</b>。如果题目把后两项给成从开始到命中的总时间，则分别按 95%、4%、1% 加权。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2024-4" class="exam-problem" id="e-2024-4">
+<h3 id="title-e-2024-4">4　RAID 5 容量与恢复</h3>
+<div class="question"><p>一组 RAID 5 有相当于 8 块盘的数据容量。求总盘数，说明坏一盘时如何恢复。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每条带的 8 份数据配 1 份奇偶校验，等容量假设下共 <b>9 块盘</b>，校验块分散摆放。丢数据块时用该条带的校验块异或其余 7 个数据块。丢校验块时，用该条带 8 个数据块异或重算。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2024-5" class="exam-problem" id="e-2024-5">
+<h3 id="title-e-2024-5">5　直接和间接寻址范围</h3>
+<div class="question"><p>CPU 按字节编址，16 位指令格式为 6 位操作码、2 位寄存器、8 位数值字段。求直接和存储器间接的寻址范围。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>按无符号地址字段，直接寻址 EA=A，范围是 <b>0x00～0xFF</b>，共 256 个字节地址。</p>
+<p>间接寻址的指针所在位置仍可在 0x00～0xFF 中选择，最终 EA 取主存中保存的地址。若读得的指针是 w 位，目标范围为 0～2<sup>w</sup>−1。若按回忆题常用的 16 位地址字模型，目标为 <b>0x0000～0xFFFF</b>。指令字长与指针宽度应分别由题设确定。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-isa">指令格式、寻址与字节序</a></p>
+</article>
+<article aria-labelledby="title-e-2024-6" class="exam-problem" id="e-2024-6">
+<h3 id="title-e-2024-6">6　页表大小与物理 Cache 的字段</h3>
+<div class="question"><p>按字节编址，VA 为 V<sub>41</sub>～V<sub>0</sub>，PA 为 P<sub>29</sub>～P<sub>0</sub>。页大小 4 KiB，页表项 4 B。Cache 数据区 128 KiB、64 B 块、四路组相联。求虚页号、页内偏移的位范围和线性单级页表大小，再划分物理 Cache 地址。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>4 KiB=2<sup>12</sup> B，虚页号 <b>V<sub>41</sub>～V<sub>12</sub></b>，偏移 V<sub>11</sub>～V<sub>0</sub>。线性页表有 2<sup>30</sup> 项，共 2<sup>32</sup> B，即 <b>4 GiB</b>。</p>
+<p>Cache 共有 128 KiB/64 B=2048 行，四路有 512 组。块内偏移 P<sub>5</sub>～P<sub>0</sub>，组索引 P<sub>14</sub>～P<sub>6</sub>，标记 <b>P<sub>29</sub>～P<sub>15</sub></b>。题目称“行号”时，地址中该字段选的是组，组内靠标记比较选中一路。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-vm">页表、TLB 与虚实地址</a></p>
+</article>
+<article aria-labelledby="title-e-2024-7" class="exam-problem" id="e-2024-7">
+<h3 id="title-e-2024-7">7　外设传输速率与中断开销</h3>
+<div class="question"><p>CPU 主频 500 MHz，CPI=5。某外设以 4 MB/s 传送，每 32 位触发一次中断，中断服务含 18 条指令，额外开销等效于 2 条指令。求 CPU 占用率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每次传 4 B，每秒触发 10⁶ 次。每次需 (18+2)×5=100 周期。CPU 占用率 10⁶×100/(500×10⁶)=<b>20%</b>。按 MB/s 的字节单位计算。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<article aria-labelledby="title-e-2024-8" class="exam-problem" id="e-2024-8">
+<h3 id="title-e-2024-8">8　冯·诺依曼结构、RAM 与流水线冒险</h3>
+<div class="question"><p>回忆稿保留了架构图填空、指令与数据的存放、RAM/ROM 和数据旁路四类选择题。图及完整选项未保留。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>冯·诺依曼存储程序模型的主存统一保存指令和数据。五个部件分别是控制器、运算器、存储器、输入装置和输出装置。分离的一级 Cache 可与统一主存同时出现。</p>
+<p>典型 SRAM、DRAM 都是易失的读写存储器，SRAM 通电无需周期刷新，DRAM 要刷新。ROM 类非易失，Flash 按块擦除。五级流水线里，相邻 ALU 结果在 EX 末产生，下一条通常能转发。典型的 load-use 仍须暂停一拍，具体以题目的数据可用时间为准。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2024">本卷要点与缺失条件</summary>
+<p>原稿八组按<a href="#e-2024-1">平均 CPI</a>、<a href="#e-2024-2">门延迟</a>、<a href="#e-2024-3">双级 Cache</a>、<a href="#e-2024-4">RAID 5 重建</a>、<a href="#e-2024-5">直接与间接位宽</a>、<a href="#e-2024-6">页表及物理字段</a>、<a href="#e-2024-7">中断占用</a>、<a href="#e-2024-8">选择题</a>核对。按串行查找、L2 命中率 80% 是局部命中率，合计 T+0.05(10T+0.2×100T)=2.5T。若主存 100T 已包含前面的查找，则应使用相应的互斥总时长而非再次相加。</p>
+<p>4 MB/s、每单元 32 bit、每次等价 20 条指令、CPI=5、500 MHz 时，中断频率 10⁶/s，处理每次 100 周期，占 20%。若题面标 MiB/s，应按 2 的幂重新换算。回忆引用的某次作业及两条未记下的选择未随材料提供，保留已知题意和区分旁路不能解决哪些冲突的判法。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2021">
+<summary id="title-paper-2021">2021 年期末回忆</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2021-1" class="exam-problem" id="e-2021-1">
+<h3 id="title-e-2021-1">1　时钟频率与流水线</h3>
+<div class="question"><p>分别说明提高时钟频率和采用流水线对性能的作用与局限。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>CPU 时间等于 IC×CPI/f。IC、CPI 相同时，提高频率会缩短 CPU 时间，频率受关键路径、功耗与散热限制。流水线让若干指令的不同阶段重叠，提高吞吐率。最慢段及段间寄存器限制周期，填充和排空、三类冒险都会降低实际加速。单条指令的延迟仍按其经过各级的总耗时计算。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2021-2" class="exam-problem" id="e-2021-2">
+<h3 id="title-e-2021-2">2　串行进位与先行进位</h3>
+<div class="question"><p>与、或门延迟各 1ty，异或门延迟 6ty。比较 32 位串行进位、全先行进位和部分先行进位的延迟。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>按课件门模型，取传播 P=X∨Y、生成 G=XY，多输入与或各算一级，输入同时就绪。串行 C<sub>32</sub> 需 64ty，最高和位需 max(6, 2×31)+6=<b>68ty</b>。全 CLA 的最高位进位在 1+2=3ty 就绪，X⊕Y 要 6ty，第二级异或须等待较慢的输入，故最高和位延迟 max(3,6)+6=<b>12ty</b>。</p>
+<p>回忆稿未保留部分先行的分组大小。以四个 8 位组依次串联为例，首组出进位 3ty，中间两组各 2ty，末组从收到进位到输出最高和位 2+6ty，合计 <b>15ty</b>。分组或门扇入不同会改变结果。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-alu">加法器、Booth、除法与 BCD</a></p>
+</article>
+<article aria-labelledby="title-e-2021-3" class="exam-problem" id="e-2021-3">
+<h3 id="title-e-2021-3">3　DRAM 芯片与刷新频率</h3>
+<div class="question"><p>用 8K×4 位 DRAM 芯片组成 1M×8 位存储器。单片有 128 行、64 列，同片每次只刷新一行，不同芯片可并行。按每一行两次刷新间隔最多 1 ms，求最低发起刷新频率。</p>
+<p>回忆稿写的是“不得小于 1 ms”，而求最低频率所需的约束是“不得超过 1 ms”，本题按后一含义计算。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>位扩展为 8/4=2 片并行，字扩展为 1M/8K=128 组，共 256 片。若每次各芯片能并行刷新相同行号，1 ms 内发起 128 次，即 <b>128 kHz</b>。这是发起行刷新操作的频率。同一行仍是每 1 ms 刷新一次。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></p>
+</article>
+<article aria-labelledby="title-e-2021-4" class="exam-problem" id="e-2021-4">
+<h3 id="title-e-2021-4">4　双重循环的分支预测</h3>
+<div class="question"><p>外层从 i=0 到 i=18。内层每次从 j=19 开始，只要 j&gt;2i 就执行并令 j 减 1。两处静态分支各自保存预测状态，初态均为右上。按回忆稿暂取甲用于内层、乙用于外层。设测试条件为真时实际记 T，为假记 N，循环最后一次失败的测试也计入。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">状态</th><th scope="col">甲预测</th><th scope="col">甲遇 T / N 去向</th><th scope="col">乙预测</th><th scope="col">乙遇 T / N 去向</th></tr></thead><tbody><tr><td>左上</td><td>T</td><td>左上 / 左下</td><td>T</td><td>左上 / 右上</td></tr><tr><td>右上</td><td>T</td><td>左上 / 左下</td><td>T</td><td>左上 / 左下</td></tr><tr><td>左下</td><td>T</td><td>右上 / 右下</td><td>N</td><td>右上 / 右下</td></tr><tr><td>右下</td><td>N</td><td>右上 / 右下</td><td>N</td><td>左下 / 右下</td></tr></tbody></table></div>
+<p>求内、外层的预测正确率及总正确率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>外层序列是 19 个 T 加一个 N，命中 <b>19/20</b>。内层前十轮分别有 19、17、…、1 个 T，各接一个 N，后九轮各只有 N。总测试数为 100+19=119。前十轮末的 N 和第一个全空轮次的 N 预测错误，命中 <b>108/119</b>。合计 <b>127/139≈91.37%</b>，交换两张图的归属在这个 T 的定义下结果相同。</p>
+<p>如果机器指令采用“条件为假时跳出”，T/N 要逐项反过来。按甲内、乙外会得 91/119 与 18/20，合计 109/139。若改用乙内、甲外，分别为 107/119 与 17/20，合计 124/139。回忆稿没有给出汇编，作答时先写清 T 的含义，再用旧状态预测、实际结果更新。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-branch">分支预测、控制冒险与异常</a></p>
+</article>
+<article aria-labelledby="title-e-2021-5" class="exam-problem" id="e-2021-5">
+<h3 id="title-e-2021-5">5　选择题与缺失的计算题</h3>
+<div class="question"><p>选择题回忆涉及乘法指令与体系结构、I/O 处理机、存储层次、总线共享、Cache 寻址、重定位、串行 I/O、海明码、RAID 0 与摩尔定律。Cache 循环、总线握手和 LOOK 调度三题缺少访问序列或关键数据。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>指令集是否提供乘法在程序员可见的体系结构层，是否用专用乘法器属于组织。带本地处理器和存储器、能独立运行 I/O 程序的模块可称为 I/O 处理机。共享总线可以由多个接收端观察，通常只有获准的一个设备在同一时刻驱动。若重定位用基址寄存器，EA=基址+偏移。</p>
+<p>Cache 用块号定位候选组并检查标记，读某个位置还要用块内偏移。海明校验失败的位置组合形成综合征，用它定位单错。RAID 0 可依靠条带并行提高吞吐，无冗余。存储层次中越快的层通常每比特成本越高、容量越小。高速串行可规避并行线间偏斜。摩尔定律描述集成度的经验趋势，应用普及还受多种因素影响。</p>
+<p>同类计算可练 <a href="#e-2012-4">2012 第四题的 Cache 扫描</a>、<a href="#e-2013-8">2013 第八题的握手</a> 和 <a href="#e-2015-6">2015 第六题的磁盘调度</a>。LOOK 的规则见 <a href="#q-disk">磁盘与 RAID 速查</a>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2021">本卷要点与缺失条件</summary>
+<p>本稿可复核<a href="#e-2021-1">频率与流水效应</a>、<a href="#e-2021-2">加法器门延迟</a>、<a href="#e-2021-3">1M×8 DRAM</a>、<a href="#e-2021-4">双重循环</a>、<a href="#e-2021-5">十道选择与残缺计算线索</a>。刷新题按“任一行最长相隔 1 ms”理解，128 行需要 128 kHz 的行刷新请求；回忆稿“不得小于”若照字面，只约束刷新不能太频繁，不能由此求题目预期的最低频率。</p>
+<p>分支题两张原图都有四个状态，但一张图三个状态预测 T，另一张两个，不能都替换为二位饱和计数器。计算先写内层前十轮真分支次数为 19、17、…、1，合计 100，剩余九轮直接失败；19 个退出测试也要计入，故内层 119 次、外层 20 次。以条件真记 T 时，两图对应的总命中 127/139；若指令在条件假时跳出，需按另一极性和图归属重跑。回忆缺了 Cache 两段循环的序列、握手时间和 LOOK 请求磁道，不能恢复对应数值。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2020">
+<summary id="title-paper-2020">2020 年期末回忆</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2020-1" class="exam-problem" id="e-2020-1">
+<h3 id="title-e-2020-1">选择　扩展操作码</h3>
+<div class="question"><p>16 位定长指令，每个地址字段 5 位。已有 40 条零地址指令和 60 条一地址指令。两地址指令最多多少条？</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>两地址格式有 6 位操作码，一共 64 个短前缀。每个留出的 6 位前缀可扩展成 32 个 11 位前缀。60 条一地址占 60 个，40 条零地址至少另占 ⌈40/32⌉=2 个用于再扩展的 11 位前缀。因此至少留下 ⌈(60+2)/32⌉=2 个短前缀，两地址指令最多 <b>62 条</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-isa">指令格式、寻址与字节序</a></p>
+</article>
+<article aria-labelledby="title-e-2020-2" class="exam-problem" id="e-2020-2">
+<h3 id="title-e-2020-2">大题　双数组 Cache 命中率</h3>
+<div class="question"><p>Cache 数据区 1 KiB、64 B 行、四路组相联。只统计下面内层的三个数组读取。回忆稿未保存数组地址和替换规则。练习取 int 为 4 B、a 首地址块对齐、b 紧跟 a、冷启动、LRU。</p>
+<pre class="plain-code"><code>int a[256], b[256];
+for (int i = 0; i &lt;= 250; i++) {
+    s += a[i];
+    s += b[i+5];
+    s -= a[255-i];
+}</code></pre></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每行容纳 16 个元素，组数 1 KiB/(64 B×4)=4。以 a 的首块为 0，每步查的三个块依次为 ⌊i/16⌋、16+⌊(i+5)/16⌋、⌊(255−i)/16⌋，组号对 4 取模。</p>
+<p>逐组按最近性保留 4 个块。首次触及 32 个不同块，块 0～3 和 12～15 在反向扫描回来前已经被替换，各额外缺失 1 次。共 40 次缺失、753 次读取，命中率为 <b>713/753≈94.69%</b>。若题目给出不同的布局或策略，要重新排列块号序列。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2020-3" class="exam-problem" id="e-2020-3">
+<h3 id="title-e-2020-3">其余　旁路、I/O 与计算题线索</h3>
+<div class="question"><p>回忆稿还涉及“旁路能否完全消除数据冒险”、DMA 与 I/O 通道/处理机的区别，以及 MIPS、磁盘、预测、海明码、异步总线和中断优先级。多数没有完整计算条件。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>旁路只能转发已经产生的值，紧邻 load-use 是否停顿要看结果到达时间。DMA 控制器按配置搬运数据，I/O 通道执行通道程序，I/O 处理机可具备本地存储器和独立处理能力。“是否有存储器”的选择要看原题指的是本地程序存储还是暂存数据。</p>
+<p>对应练习可看 <a href="#e-2012-3">2012 第三题的中断优先级</a>、<a href="#e-2012-5">2012 第五题的海明码</a> 和 <a href="#e-2013-8">2013 第八题的异步握手</a>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2020">本卷要点与缺失条件</summary>
+<p><a href="#e-2020-1">扩展操作码</a>从两个地址共用 10 位、只余 6 位短操作码起算。留下一个 6 位前缀可容纳 32 个一地址操作码；60 个一地址操作和 40 个零地址操作需要按前缀树分配，不能把同一个前缀同时当独立完整指令和下一级入口。</p>
+<p><a href="#e-2020-2">双数组 Cache</a>保留了三个读和循环边界，但原始首地址与替换规则缺失。现有演算按 LRU、a 块对齐且 b 紧接，区分 32 次首次缺失与 8 次重访缺失，公式是 713/753；改变布局需重排组。其余 MIPS、磁盘、预测、海明码、异步总线与优先级只有题名，见<a href="#e-2020-3">原稿保留情况与同类练习</a>。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2013">
+<summary id="title-paper-2013">2013 年 A 卷</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2013-1" class="exam-problem" id="e-2013-1">
+<h3 id="title-e-2013-1">1　用移位替换乘法</h3>
+<div class="question"><p>一台 100 MHz 计算机运行程序 A 用 15 s。把其中的乘 2 指令改为左移一位，得到程序 B。每条乘法耗 104 周期，左移耗 4 周期，A 的执行时间为 B 的 1.5 倍。求动态替换次数。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>B 用 10 s，节省 5 s。每次替换节省 100 周期，即 100/(100×10⁶) s=1 μs。共替换 <b>5×10⁶ 次</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2013-2" class="exam-problem" id="e-2013-2">
+<h3 id="title-e-2013-2">2　Cache 缺失与主存周期</h3>
+<div class="question"><p>CPU 频率 100 MHz，平均 CPI=5，每条指令平均发起 1.5 次存储访问。Cache 命中率 99%，每缺失填充 16 B，主存数据总线 32 位。假设一个主存周期传一次、各次耗时相同，忽略其他开销。主存周期不能超过多少？</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每秒指令数 20×10⁶，Cache 缺失数 20×10⁶×1.5×0.01=3×10⁵。一次缺失需 16/4=4 次主存传送，每秒至少 1.2×10⁶ 次。每次最多 1/(1.2×10⁶) s≈<b>833.33 ns</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2013-3" class="exam-problem" id="e-2013-3">
+<h3 id="title-e-2013-3">3　数组跨步访问的命中率</h3>
+<div class="question"><p>Cache 数据区 256 B，每行 64 B，冷启动。每次查 Cache 为 1 ns，缺失另访问主存花 10 ns。以数组首地址块对齐作答，每个 int 为 4 B，循环变量和结果在寄存器中。求直接映射、二路 LRU 时的平均访问时间。</p>
+<pre class="plain-code"><code>for (int k = 0; k &lt; 10000; k++) {
+    for (int i = 0; i &lt; 128; i += 10)
+        c = a[i];
+}</code></pre></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每块装 16 个 int。每轮块号为 0、0、1、1、2、3、3、4、5、5、6、6、7。直接映射中每行轮流放两块。二路组相联中每组轮流访问四块，且仅保留两块。两种方案每轮都只有同一块内紧接着的 5 次访问命中，8 次缺失。AMAT=1+10×8/13≈<b>7.15 ns</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2013-4" class="exam-problem" id="e-2013-4">
+<h3 id="title-e-2013-4">4　中断与周期窃取 DMA 对比</h3>
+<div class="question"><p>CPU 为 1 GHz，平均 CPI=5。A 以 4 Mb/s 传送，每 32 bit 触发一次中断，每次执行 18 条服务指令，额外耗 10 周期。B 以 40 Mb/s 使用周期窃取 DMA，每块 5000 B，预处理和后处理合计 500 周期，CPU 与 DMA 无访存冲突。分别计算 CPU 时间占用。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>A 每秒 4×10⁶/32=125 000 次，单次 18×5+10=100 周期，占比 <b>1.25%</b>。B 每秒 40×10⁶/(5000×8)=1000 块，无访存冲突时按 500 周期/块折算，占比 <b>0.05%</b>。速率为 Mb/s 时直接用位数相除。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<article aria-labelledby="title-e-2013-5" class="exam-problem" id="e-2013-5">
+<h3 id="title-e-2013-5">5　16 位数据的奇校验海明码</h3>
+<div class="question"><p>每 16 位信息用海明奇校验编码。对 3C8FH 和 96ABH 分别求发送码字。数据最低有效位放在最低可用的数据位置，按编号从高到低写发送串。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>2<sup>5</sup>≥16+5+1，五个校验位在 1、2、4、8、16。依次填数据至其他位置，使每一校验组含校验位的异或等于 1。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">原数据</th><th scope="col">C₅C₄C₃C₂C₁</th><th scope="col">21 位发送字（十六进制）</th></tr></thead><tbody><tr><td>3C8F</td><td>01011</td><td>0748F7</td></tr><tr><td>96AB</td><td>11110</td><td>12EADE</td></tr></tbody></table></div></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-codes">奇偶校验、海明码与 CRC</a></p>
+</article>
+<article aria-labelledby="title-e-2013-6" class="exam-problem" id="e-2013-6">
+<h3 id="title-e-2013-6">6　磁盘容量、位密度与随机读</h3>
+<div class="question"><p>8 个双面盘片，每面 256 道，每道 16 扇区，按每扇区 512 B 计。最内磁道直径 10 cm，最外磁道直径 20 cm，转速 3000 RPM，平均寻道 10 ms。求总容量、最大位密度（bit/mm）和随机读一扇区的平均有效速率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>容量=8×2×256×16×512=<b>33 554 432 B（32 MiB）</b>。最短磁道在内侧，最大位密度为 16×512×8/(π×100)≈<b>208.6 bit/mm</b>。</p>
+<p>转一圈 20 ms，平均等待 10 ms，一个扇区传送 1.25 ms。总延迟 21.25 ms，有效速率 4096 bit/0.02125 s≈<b>192.75 kb/s</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2013-7" class="exam-problem" id="e-2013-7">
+<h3 id="title-e-2013-7">7　从 ROM 地址段求 RAM 芯片数</h3>
+<div class="question"><p>主存总容量 8 MiB，由 ROM 和 RAM 组成，按 16 位的字编址。ROM 地址 000000H～0FFFFFH。RAM 用 8K×4 位芯片搭建，求芯片数。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>总字数 8 MiB/2 B=4M。ROM 区间含 1M 个字，RAM 有 3M 个字。每组要 16/4=4 片，每片寻址 8K 字，需要 3M/8K=384 组，共 <b>1536 片</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></p>
+</article>
+<article aria-labelledby="title-e-2013-8" class="exam-problem" id="e-2013-8">
+<h3 id="title-e-2013-8">8　异步总线的首拍、重叠与尾拍</h3>
+<div class="question"><p>32 位宽异步总线传一个 16 字块，每字 32 位，每次握手 30 ns。第 1 次握手后开始准备数据，再等其余 3 次前置握手。首字的数据阶段占 3 次握手，其后各字间隔计 4 次。比较两种准备方式的传输率。</p>
+<ol class="steps"><li>每次准备两个字，第一组 400 ns，后续组每组 100 ns。</li><li>每次准备一个字，第一字 200 ns，后续每字 150 ns。</li></ol></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>两字一组共有 8 组。首组的准备与 3 次握手并行。各组间隔取 max(8×30,100)=240 ns，末组收尾为 240−30=210 ns。总用时 30+max(90,400)+7×240+210=<b>2320 ns</b>。速率 512 bit/2320 ns≈<b>220.69 Mb/s</b>。</p>
+<p>逐字准备时，总用时 30+max(90,200)+15×max(120,150)+90=<b>2570 ns</b>，速率约 <b>199.22 Mb/s</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-bus">总线带宽与握手时序</a></p>
+</article>
+<article aria-labelledby="title-e-2013-9" class="exam-problem" id="e-2013-9">
+<h3 id="title-e-2013-9">9　TLB 标记与快表总容量</h3>
+<div class="question"><p>页大小 32 KiB，虚址 40 位，物址 32 位。页表项含有效、修改各 1 位，使用、存取方式各 2 位，长度向上补到整字节。TLB 有 128 行、四路组相联，快表每行本身无需整字节。求快表含标记的最小容量。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>偏移 15 位，PPN=17 位。页表项共 17+1+1+2+2=23 位，补至 24 位。VPN=25 位，快表 32 组要 5 位索引，tag 为 20 位。每行有 24+20=44 位，合计 44×128/8=<b>704 B</b>。此题按快表直接存经补齐的页表项且复用其中有效位计算。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-vm">页表、TLB 与虚实地址</a></p>
+</article>
+<article aria-labelledby="title-e-2013-10" class="exam-problem" id="e-2013-10">
+<h3 id="title-e-2013-10">10　RAID 2 与 RAID 4 的瓶颈</h3>
+<div class="question"><p>比较 RAID 2 与 RAID 4 的条带、校验和读写方式，说明各自为何不常用。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>RAID 2 用细粒度条带和多个海明校验盘，同一请求多盘协作，所需冗余盘及同步开销较大。RAID 4 用块级条带和一块专用奇偶校验盘，读请求可在不同数据盘独立进行，小写入都会更新同一个校验盘。RAID 5 将这种校验更新压力分摊到不同磁盘。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2013">本卷要点与缺失条件</summary>
+<p>逐题核对<a href="#e-2013-1">移位替换</a>、<a href="#e-2013-2">主存周期上限</a>、<a href="#e-2013-3">跨步访问</a>、<a href="#e-2013-4">中断和 DMA</a>、<a href="#e-2013-5">16 位数据奇校验</a>、<a href="#e-2013-6">磁盘位密度</a>、<a href="#e-2013-7">ROM 区排除</a>、<a href="#e-2013-8">异步首尾拍</a>、<a href="#e-2013-9">TLB 标记和每项补齐</a>、<a href="#e-2013-10">RAID 2 与 4</a>。</p>
+<p>第 2 题的上限是吞吐约束。100 MHz/5=2000 万条/s，乘平均 1.5 次访存和 1% 缺失率等于每秒 30 万次取块；16 B 块由 32 位主存总线送出四拍，即 120 万主存拍/s，周期至少要能快到 ≤833.3 ns。地址复用若题设忽略，就不额外增加拍数。第 10 题要说清 RAID 2 的位级并行与多盘校验成本和 RAID 4 的专用校验盘写热点，是不同瓶颈。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2012">
+<summary id="title-paper-2012">2012 年 A 卷</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2012-1" class="exam-problem" id="e-2012-1">
+<h3 id="title-e-2012-1">1　存储程序与部件功能</h3>
+<div class="question"><p>说明冯·诺依曼原型机的基本思想和结构。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>把二进制指令和数据放进可寻址的存储器，控制器按 PC 取指、译码，正常情况下顺序执行，由控制转移指令改变下一条地址。运算器执行算术、逻辑等操作，主存保存程序和数据，输入输出部件负责与外界交换信息。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2012-2" class="exam-problem" id="e-2012-2">
+<h3 id="title-e-2012-2">2　跨基准程序比较 MIPS</h3>
+<div class="question"><p>A、B、C 三台机器主频分别为 40、45、50 MHz。给出各类指令的周期数与各程序动态执行次数。求每个程序在三台机器上的 MIPS，以算术平均与调和平均分别排序。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">指令类别</th><th scope="col">A 周期</th><th scope="col">B 周期</th><th scope="col">C 周期</th></tr></thead><tbody><tr><td>整数算术</td><td>1</td><td>1</td><td>1</td></tr><tr><td>数据传送</td><td>1</td><td>2</td><td>2</td></tr><tr><td>浮点算术</td><td>2</td><td>1</td><td>2</td></tr><tr><td>控制传送</td><td>1</td><td>2</td><td>1</td></tr></tbody></table></div>
+<div class="table-frame"><table><thead><tr><th scope="col">指令类别</th><th scope="col">程序 1</th><th scope="col">程序 2</th><th scope="col">程序 3</th><th scope="col">程序 4</th></tr></thead><tbody><tr><td>整数算术</td><td>1000</td><td>50000</td><td>4000</td><td>100</td></tr><tr><td>数据传送</td><td>7000</td><td>20000</td><td>3000</td><td>200</td></tr><tr><td>浮点算术</td><td>1000</td><td>10000</td><td>1000</td><td>600</td></tr><tr><td>控制传送</td><td>1000</td><td>20000</td><td>2000</td><td>100</td></tr></tbody></table></div></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每程序先用各类动态指令数乘周期数后求和，再除以总指令数得 CPI。MIPS=主频（MHz）/CPI。设四个程序的结果为 m₁…m₄，算术平均为 Σm/4，调和平均为 4/Σ(1/m)。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">指标（MIPS）</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><td>程序 1</td><td>36.36</td><td>25.00</td><td>27.78</td></tr><tr><td>程序 2</td><td>36.36</td><td>32.14</td><td>38.46</td></tr><tr><td>程序 3</td><td>36.36</td><td>30.00</td><td>35.71</td></tr><tr><td>程序 4</td><td>25.00</td><td>34.62</td><td>27.78</td></tr><tr><td>算术平均</td><td>33.52</td><td>30.44</td><td>32.43</td></tr><tr><td>调和平均</td><td>32.65</td><td>30.00</td><td>31.75</td></tr></tbody></table></div>
+<p>两种平均下本题排序均为 <b>A、C、B</b>。若评价同一组作业的总完成时间，则另按真实指令数与时间求和。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2012-3" class="exam-problem" id="e-2012-3">
+<h3 id="title-e-2012-3">3　中断响应与处理优先级</h3>
+<div class="question"><p>五级中断的响应优先级为 1&gt;2&gt;3&gt;4&gt;5，处理优先级为 5&gt;2&gt;3&gt;1&gt;4。主程序运行时同时来 1、3、5，处理 3 时又同时来 2、4。按这份卷子将响应与实际服务分开的嵌套模型写出过程。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>主程序 → 响应 1 → 响应 3 → 响应 5 → 处理 5 → 处理 3 → 响应 2 → 处理 2 → 继续处理 3 → 处理 1 → 返回主程序 → 响应 4 → 处理 4 → 主程序。</p>
+<p>同时待响应时按响应优先级选择。能否打断当前处理程序，看请求的处理优先级与当前屏蔽字。2 可抢占 3，4 只能等待这些处理完成。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<article aria-labelledby="title-e-2012-4" class="exam-problem" id="e-2012-4">
+<h3 id="title-e-2012-4">4　直接映射、全相联和二路的扫描对比</h3>
+<div class="question"><p>主存 64 KiB，按字节编址。Cache 数据区 4 KiB、行 64 B，初始为空，需替换时用 LRU。依序访问地址 0～5119，共 5 轮。Cache 查询时间为主存单次访问的 1/10，缺失时再访问主存。求三种映射的缺失数和相对直接访问主存的时间。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>总计 25 600 次字节访问，扫描 80 块，Cache 只有 64 行。第一轮三种方案各缺失 80 次。后续只需按顺序追踪块 0～79 的第一次访问。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">映射</th><th scope="col">后续每轮的缺失原因</th><th scope="col">总缺失次数</th><th scope="col">相对时间</th></tr></thead><tbody><tr><td>直接映射</td><td>块 0～15 与 64～79 争同一行，每轮 32 次</td><td>208</td><td>10.8125%</td></tr><tr><td>全相联 LRU</td><td>循环工作集 80 块超过 64 行，块被再次访问前已淘汰，每轮 80 次</td><td>400</td><td>11.5625%</td></tr><tr><td>二路组相联</td><td>前 16 组每组循环访问三块，每轮 48 次</td><td>272</td><td>11.0625%</td></tr></tbody></table></div>
+<p>相对时间 = 10% + 缺失次数/25 600。按本题从快到慢是直接映射、二路、全相联。建立每组的访问序列就能解释这组结果。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2012-5" class="exam-problem" id="e-2012-5">
+<h3 id="title-e-2012-5">5　逐字节的偶校验海明码</h3>
+<div class="question"><p>对 8F3CAB96H 的每个字节分别用海明偶校验编码。数据最低有效位放在最低可用的数据位置，按编号从高到低写发送字。给出完整十六进制串。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>8 位数据需 4 位校验。1、2、4、8 是校验位，其余位置依次放数据。每组的总异或取 0。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">数据字节</th><th scope="col">C₄C₃C₂C₁</th><th scope="col">12 位码字</th></tr></thead><tbody><tr><td>8F</td><td>1011</td><td>8F7</td></tr><tr><td>3C</td><td>0010</td><td>362</td></tr><tr><td>AB</td><td>0111</td><td>A5F</td></tr><tr><td>96</td><td>0110</td><td>93A</td></tr></tbody></table></div>
+<p>依次拼接为 <b>8F7362A5F93A</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-codes">奇偶校验、海明码与 CRC</a></p>
+</article>
+<article aria-labelledby="title-e-2012-6" class="exam-problem" id="e-2012-6">
+<h3 id="title-e-2012-6">6　查询、中断与停止 CPU 的 DMA</h3>
+<div class="question"><p>1 GHz 处理器从持续以 10⁵ B/s 送数的设备读取 1000 B。查询方式每字节查状态至少 9500 周期，读取和存入主存另耗 1000 周期。中断方式每字节响应 200 周期、服务 1800 周期（含搬运）。停止 CPU 的 DMA 有两个 100 B 缓冲区，满一块传一次，初始化和收尾各 1000 周期，按题设每字节搬运占 1000 周期。判断能否跟上设备并算 CPU 时间。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>设备每 10 μs 送 1 B。查询至少 (9500+1000)/10⁹ s=10.5 μs/B，无法持续跟上。中断花 2 μs/B，可以跟上，CPU 共占 <b>2 ms</b>。</p>
+<p>DMA 的另一缓冲区每 1 ms 填满一块。一次 DMA 需要 (1000+100×1000+1000)/10⁹ s=102 μs，赶得上。CPU 在传输阶段被停止，整笔开销计入 10 次，合计 <b>1.02 ms</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-io">I/O 中断、DMA 与优先级</a></p>
+</article>
+<article aria-labelledby="title-e-2012-7" class="exam-problem" id="e-2012-7">
+<h3 id="title-e-2012-7">7　随机读、处理和连续写回</h3>
+<div class="question"><p>读出 20 个随机分布的数据块，处理后一起写回一片连续区域。每块 40 KB，块内连续。定位开销按原卷口径取平均 20 ms，传输率 8000 KB/s。处理每块用 2.5×10⁹ 周期，CPU 为 500 MHz。读与处理可重叠，求总时间。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>随机读每块需 20 ms+40/8000 s=25 ms，处理每块需 5 s。流水重叠时，先读首块 0.025 s，再由较慢的 CPU 连续处理 20 块，共 100.025 s。</p>
+<p>连续写需要一次定位和 20×40/8000 s 的传输，共 0.12 s。总耗时 <b>100.145 s</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2012-8" class="exam-problem" id="e-2012-8">
+<h3 id="title-e-2012-8">8　同步与异步总线的块传输</h3>
+<div class="question"><p>32 位总线传 256 B，每事务传 16 B。同步总线每拍 50 ns，每传一次占一拍。异步总线每次握手 40 ns，第一次握手后可准备数据，第 5～7 次握手传第一字，后续每字重复第 4～7 次握手。整串数据的首字准备 230 ns，之后每字 65 ns，准备可与传输重叠。求两种有效字节率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每事务四字，共 16 个事务。同步下准备时间分别上取整成 250 ns 和 100 ns。首事务用 50+250+3×max(50,100)+50=650 ns，后 15 个各 500 ns。速率 256 B/8150 ns≈<b>31.41 MB/s</b>。</p>
+<p>异步首事务用 40+max(230,3×40)+3×max(65,4×40)+3×40=870 ns，后 15 个首字也只需 65 ns 准备，各 760 ns。速率 256 B/12270 ns≈<b>20.86 MB/s</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-bus">总线带宽与握手时序</a></p>
+</article>
+<article aria-labelledby="title-e-2012-9" class="exam-problem" id="e-2012-9">
+<h3 id="title-e-2012-9">9　从虚址读到 Cache 中的字节</h3>
+<div class="question"><p>16 位虚址、12 位物址，按字节编址，页大小 128 B。TLB 16 项、四路组相联。物理寻址数据 Cache 为直接映射、16 行、每行 4 B。按以下原表中的相关行，追踪读取虚址 067AH 的过程。表中地址、标记和数据以十六进制表示。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">TLB 组</th><th scope="col">四路各项（标记 / 页框 / 有效）</th></tr></thead><tbody><tr><td>0</td><td>05/—/0、09/1D/1、00/08/1、07/10/1</td></tr><tr><td>1</td><td>13/2D/1、02/17/1、04/—/0、0A/—/0</td></tr></tbody></table></div>
+<div class="table-frame"><table><thead><tr><th scope="col">虚页号</th><th scope="col">页框号</th><th scope="col">有效位</th></tr></thead><tbody><tr><td>00B</td><td>—</td><td>0</td></tr><tr><td>00C</td><td>19</td><td>1</td></tr><tr><td>00D</td><td>—</td><td>0</td></tr></tbody></table></div>
+<div class="table-frame"><table><thead><tr><th scope="col">Cache 行</th><th scope="col">标记</th><th scope="col">有效位</th><th scope="col">从字节 0 到 3</th></tr></thead><tbody><tr><td>D</td><td>16</td><td>1</td><td>11 23 F4 A3</td></tr><tr><td>E</td><td>33</td><td>1</td><td>55 45 4A 2D</td></tr><tr><td>F</td><td>—</td><td>0</td><td>— — — —</td></tr></tbody></table></div></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>低 7 位偏移为 7AH，VPN=00CH。TLB 四组，用 VPN 的低 2 位选第 0 组，剩余 tag=03H。该组缺失，页表 00CH 驻留于 19H 页框，PA=(19H≪7)+7AH=<b>CFAH</b>。</p>
+<p>PA 的低 2 位为偏移 2，再往上 4 位为行 E，tag=33H。有效位为 1 且标记相同，Cache 命中，读到 <b>4AH</b>。本次经历 TLB 缺失、页表命中、数据 Cache 命中。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-vm">页表、TLB 与虚实地址</a></p>
+</article>
+<article aria-labelledby="title-e-2012-10" class="exam-problem" id="e-2012-10">
+<h3 id="title-e-2012-10">10　主存地址复用与 Cache 延迟</h3>
+<div class="question"><p>为什么主存芯片常把行、列地址复用到同一组引脚，而 Cache 很少采用相同做法？</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>复用把行地址及列地址分时传输，用较少引脚接收较多逻辑地址位。大容量 DRAM 可节省封装引脚，代价是地址分两次送入。Cache 优先缩短一轮访问的延迟，较小的阵列更适合按需求快速并行取得索引与标记。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2012">本卷要点与缺失条件</summary>
+<p>本卷十题可以分别核对<a href="#e-2012-1">存储程序</a>、<a href="#e-2012-2">三机四套基准</a>、<a href="#e-2012-3">两种中断优先级</a>、<a href="#e-2012-4">三类 Cache 扫描</a>、<a href="#e-2012-5">四字节海明码</a>、<a href="#e-2012-6">流量可行性</a>、<a href="#e-2012-7">随机读与连续写</a>、<a href="#e-2012-8">块传输</a>、<a href="#e-2012-9">虚实地址图</a>、<a href="#e-2012-10">地址复用</a>。</p>
+<p>第 6 题的外设每 10 μs 到一字节，1 GHz 下预算 10000 周期。查询至少 9500 再搬运 1000，共 ≥10500 周期，已超过流量允许的间隔。本卷第 9 题给了局部表格，读图顺序是虚页号→TLB 组/标记→物理页框→数据 Cache 行/标记/字节偏移；不能用较长的虚地址直接和物理 Cache 的 tag 比。</p>
+</details>
+</div></details>
+</div>
+<h3 class="year-extras">期中补练</h3>
+<div class="exam-list">
+<details class="exam-year" id="paper-2015">
+<summary id="title-paper-2015">2015 年期中卷</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2015-1" class="exam-problem" id="e-2015-1">
+<h3 id="title-e-2015-1">1　同指令集、不同频率与编译器</h3>
+<div class="question"><p>M1 为 500 MHz，M2 为 400 MHz。三种编译器对同一程序产生的动态指令数相同，混合比见表。按三种运行时间的算术平均判断哪台更快。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">指令</th><th scope="col">M1 周期</th><th scope="col">M2 周期</th><th scope="col">C1 比例</th><th scope="col">C2 比例</th><th scope="col">C3 比例</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>2</td><td>20%</td><td>50%</td><td>30%</td></tr><tr><td>B</td><td>1</td><td>2</td><td>30%</td><td>20%</td><td>25%</td></tr><tr><td>C</td><td>4</td><td>3</td><td>40%</td><td>10%</td><td>25%</td></tr><tr><td>D</td><td>6</td><td>5</td><td>10%</td><td>20%</td><td>20%</td></tr></tbody></table></div></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>M1 的 CPI 为 3.10、3.30、3.35，平均每条 6.50 ns。M2 的 CPI 为 2.70、2.70、2.85，平均每条 6.875 ns。两者执行相同条数，时间比约 0.9455，所以 <b>M1 更快</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2015-2" class="exam-problem" id="e-2015-2">
+<h3 id="title-e-2015-2">2　DRAM 扩展、地址线与刷新</h3>
+<div class="question"><p>用 64K×2 位 DRAM 芯片组成 256K×8 位的存储器。求芯片数和一次性传完整地址时所需地址线数。按原卷解法假设芯片阵列为 256 行×256 列，同行各位同时刷新，不同行分时，各芯片可并行。若最长刷新间隔 2 ms，求最小行刷新频率。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>位扩展 8/2=4 片一组，字扩展 256K/64K=4 组，共 <b>16 片</b>。完整空间有 2<sup>18</sup> 个单元，系统地址需 <b>18 根</b>，其中 16 位选片内单元、2 位选组。</p>
+<p>若可对各芯片同步发起同行刷新，每 2 ms 要刷新 256 行，频率至少为 <b>128 kHz</b>。知道单片有 64K 个单元还要由题设确定阵列行数，这里使用 256 行的组织。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></p>
+</article>
+<article aria-labelledby="title-e-2015-3" class="exam-problem" id="e-2015-3">
+<h3 id="title-e-2015-3">3　含元数据的 Cache 总容量</h3>
+<div class="question"><p>16 位字节地址，Cache 数据区 4 KiB，每块 64 B，二路组相联，采用 LRU 和写回。每行长度无需补到整字节。按常规有效位、脏位、最省的二路 LRU 位计算总容量。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>共 64 行、32 组，偏移 6 位，组号 5 位，标记 5 位。每行存 512 位数据、5 位标记、1 位有效、1 位脏，共 519 位。两路的相对新旧只需每组 1 位。总容量为 <b>64×519+32=33 248 bit（4156 B）</b>。</p>
+<p>原卷附解给 33 216 bit，其计数漏了逐行有效位，并把替换状态算为逐行。这两类状态应分别按行、按组计算。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2015-4" class="exam-problem" id="e-2015-4">
+<h3 id="title-e-2015-4">4　把 Cache 缺失计入 CPI</h3>
+<div class="question"><p>方案甲为 1 GHz，块长 1 字，指令和数据缺失率 3%、5%。方案乙为 800 MHz，块长 4 字，二者缺失率 1%、2%。有 30% 的指令读一次数据，10% 读两次。全命中 CPI 为 3，每次主存访问额外等待“块含字数+4”周期。比较同一程序在两方案下的用时。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每条指令取指一次，平均读数据 0.30+2×0.10=0.50 次。甲 CPI=3+(0.03+0.50×0.05)×5=3.275，周期 1 ns。乙 CPI=3+(0.01+0.50×0.02)×8=3.16，周期 1.25 ns。</p>
+<p>对 N 条指令，甲用 <b>3.275N ns</b>，乙用 <b>3.95N ns</b>。本题甲更快。全命中 CPI 已含 Cache 命中的访问成本。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2015-5" class="exam-problem" id="e-2015-5">
+<h3 id="title-e-2015-5">5　页表项补齐与 TLB 容量</h3>
+<div class="question"><p>虚址 40 位、物址 36 位、页大小 32 KiB。页表项含 PPN 及有效、修改、使用、存取方式四个各 1 位的标志，按整字节存放。TLB 512 项，直接映射，每项本身无需补齐。求 TLB 总容量。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>偏移 15 位，PPN 21 位。页表项原 25 位，补到 32 位。VPN 为 25 位，TLB 索引用 9 位，标记 16 位。按原卷存完整页表项且使用其有效位，容量为 512×(32+16)=<b>24 576 bit（3072 B）</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-vm">页表、TLB 与虚实地址</a></p>
+</article>
+<article aria-labelledby="title-e-2015-6" class="exam-problem" id="e-2015-6">
+<h3 id="title-e-2015-6">6　SSTF 下跨磁道写入</h3>
+<div class="question"><p>磁道编号 0～999，每跨一道寻道耗 0.01 ms。转速 6000 RPM，每道 1000 扇区，按每扇区 512 B。磁头从 200 道开始，按 SSTF 处理同时到达的写入任务。每任务从指定磁道的 0 号扇区开始，跨道时向编号增加的方向走。按每用到一个磁道计半圈等待，求总耗时。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">任务</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><td>起始磁道</td><td>300</td><td>170</td><td>220</td><td>90</td><td>470</td></tr><tr><td>写入量</td><td>3 MiB</td><td>40 KiB</td><td>1 MiB</td><td>500 KiB</td><td>600 KiB</td></tr></tbody></table></div></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每圈 10 ms，旋转等待 5 ms，传一个扇区 0.01 ms。先换成扇区数。跨道写完后从实际停下的磁道重新计算下一次 SSTF 的距离。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">执行顺序</th><th scope="col">扇区数</th><th scope="col">结束磁道</th><th scope="col">寻道移动</th><th scope="col">耗时</th></tr></thead><tbody><tr><td>3</td><td>2048</td><td>222</td><td>22</td><td>35.70 ms</td></tr><tr><td>2</td><td>80</td><td>170</td><td>52</td><td>6.32 ms</td></tr><tr><td>4</td><td>1000</td><td>90</td><td>80</td><td>15.80 ms</td></tr><tr><td>1</td><td>6144</td><td>306</td><td>216</td><td>98.60 ms</td></tr><tr><td>5</td><td>1200</td><td>471</td><td>165</td><td>23.65 ms</td></tr></tbody></table></div>
+<p>每项耗时=移动道数×0.01 ms+占用磁道数×5 ms+扇区数×0.01 ms，总计 <b>180.07 ms</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2015-7" class="exam-problem" id="e-2015-7">
+<h3 id="title-e-2015-7">7　两个字节的偶校验海明码</h3>
+<div class="question"><p>把数据 3B47H 按字节分别做海明偶校验编码。数据最低有效位放在最低可用的数据位置，按位置编号从高到低书写码字。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每字节配 4 位校验，位置为 1、2、4、8。3B 的 C₄C₃C₂C₁ 为 0010，12 位码字 356H。47 的校验位为 1011，码字 4B7H。最终为 <b>3564B7H</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-codes">奇偶校验、海明码与 CRC</a></p>
+</article>
+<article aria-labelledby="title-e-2015-8" class="exam-problem" id="e-2015-8">
+<h3 id="title-e-2015-8">8　64 位同步与异步块传输</h3>
+<div class="question"><p>两种总线均为 64 位，字长 32 位，地址长 64 位。同步方案 100 MHz，每块 8 字，事务间空闲 2 拍。异步方案每次握手 20 ns，每块 16 字，按第 1 次握手后开始准备、第 5～7 次传第一拍、后续每拍 4 次握手的协议。每个事务首 4 字准备 148 ns，之后每 4 字准备 26 ns。准备与传送可重叠，求各自稳态有效带宽。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>同步每 4 字需传 2 拍，准备耗 15 拍和 3 拍。每事务用 (1+15+max(2,3)+2+2)×10 ns=<b>230 ns</b>，速率为 256 bit/230 ns≈<b>1.11 Gb/s</b>。</p>
+<p>异步每 4 字含 2 个数据拍，组间要 8 次握手。总用时 20+max(148,3×20)+3×max(26,8×20)+7×20=<b>788 ns</b>，速率 512 bit/788 ns≈<b>0.65 Gb/s</b>。本题同步方案更快。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-bus">总线带宽与握手时序</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2015">本卷要点与缺失条件</summary>
+<p>逐题核对<a href="#e-2015-1">编译器/主频</a>、<a href="#e-2015-2">DRAM 扩展和刷新</a>、<a href="#e-2015-3">Cache 总容量</a>、<a href="#e-2015-4">缺失 CPI</a>、<a href="#e-2015-5">TLB 总容量</a>、<a href="#e-2015-6">SSTF 跨磁道</a>、<a href="#e-2015-7">二字节偶校验</a>、<a href="#e-2015-8">两种块总线</a>。</p>
+<p>第 3 题按 4 KiB/64 B=64 行、二路得 32 组，16 位地址扣除 6 位块内、5 位组号剩 5 位 tag。每行先写 512 bit 数据，再加 tag、有效、脏位，组内二路 LRU 信息每组只需 1 bit；统一相加可对照题目“不要求每行为整字节”。第 4 题每指令数据访存期望为 0.30×1+0.10×2=0.50，指令缺失与数据缺失应各乘对应访问次数后计入 CPI，再除各自时钟频率比较总时长。</p>
+</details>
+</div></details>
+<details class="exam-year" id="paper-2014-mid">
+<summary id="title-paper-2014-mid">2014 年期中卷</summary>
+<div class="exam-paper">
+<article aria-labelledby="title-e-2014-mid-1" class="exam-problem" id="e-2014-mid-1">
+<h3 id="title-e-2014-mid-1">1　用加速比反推替换比例</h3>
+<div class="question"><p>1 GHz 处理器上运行基准程序。四类指令的动态条数分别为 500 000、300 000、150 000、50 000，各用 32、20、50、10 周期。把所有乘 2 指令从 104 周期的乘法换成 4 周期的左移，原执行时间为新时间的 1.5 倍。被替换的指令占总数多少？</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>原程序共 30×10⁶ 周期，耗 30 ms，优化后 20 ms。每次替换省 100 周期，合计替换 10⁷/100=10⁵ 次。总指令数 10⁶，比例 <b>10%</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-perf">CPU 性能与单位</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-2" class="exam-problem" id="e-2014-mid-2">
+<h3 id="title-e-2014-mid-2">2　浮点乘法与非规格化结果</h3>
+<div class="question"><p>x=0.75/2<sup>63</sup>，y=−65.25/2<sup>69</sup>。给出 x、y 的 IEEE 754 单精度编码，计算乘积的单精度表示和真值。采用就近舍入。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>x=+1.10₂×2<sup>−64</sup>，s=0、E=63、编码 <b>0x1FC00000</b>。y=−1.00000101₂×2<sup>−63</sup>，s=1、E=64、编码 <b>0xA0028000</b>。</p>
+<p>指数相加为 −127，进入非规格化范围。把乘积改写成 −0.1100001111₂×2<sup>−126</sup>，E=0，F 为 0.1100001111 的小数位，其余补 0，数值恰可表示。编码 <b>0x8061E000</b>，真值约 <b>−8.9884×10<sup>−39</sup></b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-float">补码、IEEE 754 与浮点运算</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-3" class="exam-problem" id="e-2014-mid-3">
+<h3 id="title-e-2014-mid-3">3　有符号的 8421 BCD 运算</h3>
+<div class="question"><p>用 NBCD 计算 (−121)+249+368。正负号用 4 位，正为 1100，负为 1101，每一十进制位用 8421 码。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>先求 249−121。三位十进制下 121 的十补数为 879，249+879=1128，舍去最高进位得 128。再做 128+368。个位 1000+1000 得 1 0000，按 BCD 修正低四位加 0110 并向十位进 1。十位 2+6+1=9，百位 1+3=4。结果 <b>496</b>，编码 <code>1100 0100 1001 0110</code>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-alu">加法器、Booth、除法与 BCD</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-4" class="exam-problem" id="e-2014-mid-4">
+<h3 id="title-e-2014-mid-4">4　64 位加法器的关键路径</h3>
+<div class="question"><p>与门、或门各延迟 1ty，异或门延迟 3ty。按课件的多输入与、或为一级模型，比较 64 位串行进位、全先行进位和 8 位一组的部分先行进位加法器。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>串行进位每位两级门，最高和位需 2×63+3=<b>129ty</b>，末端进位需 128ty。全先行先算 P=X∨Y、G=XY，再以两级展开逻辑求进位，最后求和，共 1+2+3=<b>6ty</b>。八个 CLA 组串联时，首组出进位需 3ty，中间六组各 2ty，最高组收到进位后求最高和位需 2+3ty，总计 <b>20ty</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-alu">加法器、Booth、除法与 BCD</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-5" class="exam-problem" id="e-2014-mid-5">
+<h3 id="title-e-2014-mid-5">5　按字节编址的 ROM/RAM 扩展</h3>
+<div class="question"><p>主存共 16 MiB，按字节编址。ROM 地址 000000H～1FFFFFH，RAM 由 512K×2 位芯片组成。求芯片数。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>ROM 含 2 MiB，RAM 有 14 MiB。字节宽 8 位，每组 8/2=4 片。每组含 512K 个字节地址，需 14 MiB/512 KiB=28 组，共 <b>112 片</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-dram">主存芯片、编址与 DRAM 刷新</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-6" class="exam-problem" id="e-2014-mid-6">
+<h3 id="title-e-2014-mid-6">6　两个数组的组相联 Cache</h3>
+<div class="question"><p>Cache 数据区 512 B，块长 32 B，4 路组相联，冷启动，LRU。int 为 4 B。a[0] 块对齐，长度 80，b 紧接 a，长度 64。如下循环只统计数组读，查询 Cache 用 1 ns，缺失额外访存 100 ns。求 AMAT。</p>
+<pre class="plain-code"><code>for (int k = 0; k &lt; 100; k++) {
+    for (int i = 0; i &lt; 35; i += 5) {
+        c = a[i];
+        d = b[i];
+    }
+}</code></pre></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>每块装 8 个 int，Cache 有 16 行、4 组，b 的起点距 a 10 块。每轮块序为 0、10、0、10、1、11、1、11、2、12、3、13、3、13。每组只涉及两块，首轮 8 次缺失，后续全命中。AMAT=1+100×8/1400≈<b>1.57 ns</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-cache">Cache 地址、替换、总容量与 AMAT</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-7" class="exam-problem" id="e-2014-mid-7">
+<h3 id="title-e-2014-mid-7">7　连续读、处理与随机写</h3>
+<div class="question"><p>读取连续存放的 10 个 32 KiB 数据块，处理后写回随机位置。3000 RPM，平均寻道 10 ms，每道 16 扇区，按每扇区 512 B 计。跨到每道按题设计半圈旋转等待，相邻磁道的寻道忽略。每块完整读完才处理，用 10⁵ 条指令，CPI=50、主频 50 MHz。读写由同一磁盘完成，可与 CPU 处理重叠。求总时间。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>一圈 20 ms，每块跨 4 道，每块旋转与传输耗 4×(10+20) ms=120 ms。顺序读首块多一次寻道（130 ms），其余各 120 ms。随机写每块耗 130 ms。每块处理用 0.1 s，可以藏在后续读写中。</p>
+<p>读完全部后，CPU 正处理最后一块，磁盘可先写已处理好的块。总时间=0.130+9×0.120+10×0.130=<b>2.51 s</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-disk">磁盘延迟、调度与 RAID</a></p>
+</article>
+<article aria-labelledby="title-e-2014-mid-8" class="exam-problem" id="e-2014-mid-8">
+<h3 id="title-e-2014-mid-8">8　三个字节的奇校验海明码</h3>
+<div class="question"><p>对 968FABH 逐字节做海明奇校验编码。数据最低有效位先放入最小的数据位置，码字按位置编号从高到低书写。</p></div>
+<details class="exam-solution">
+<summary>参考答案</summary><div class="unfold"><p>校验位在 1、2、4、8，每组异或为 1。三个字节 96、8F、AB 的 C₄C₃C₂C₁ 分别为 1001、0100、1000，码字分别是 9B1、87C、AD4。完整发送为 <b>9B187CAD4H</b>。</p></div>
+</details>
+<p class="topic-links web-only">开卷速查　<a href="#q-codes">奇偶校验、海明码与 CRC</a></p>
+</article>
+<details class="source-note"><summary id="systems-source-ex2014">本卷要点与缺失条件</summary>
+<p>八题分别核对<a href="#e-2014-mid-1">加速比反推</a>、<a href="#e-2014-mid-2">次正规乘积</a>、<a href="#e-2014-mid-3">NBCD</a>、<a href="#e-2014-mid-4">部分先行进位</a>、<a href="#e-2014-mid-5">字节编址扩展</a>、<a href="#e-2014-mid-6">双数组 Cache</a>、<a href="#e-2014-mid-7">连续读与随机写</a>、<a href="#e-2014-mid-8">三字节奇校验</a>。</p>
+<p>第 2 题最容易把小于最小正规数的乘积直接置零。先以未舍入值确定负号与量级，再将绝对值除以单精度次正规间隔 2<sup>−149</sup>，对得到的比例做就近取整；比例未超过 0.5 才会舍入到零。第 4 题全先行的门级优势依赖题目的多输入门假设；改为只允许二输入扇入，超宽逻辑树要重新计时。</p>
+</details>
+</div></details>
+</div></section><section aria-labelledby="quick-title" class="review-view" data-view="quick" id="quick">
+<h2 id="quick-title">开卷速查</h2>
+<div class="web-only" id="quick-search-panel">
+<div class="lookup-actions"><label for="topic-search">搜知识点</label><input autocomplete="off" id="topic-search" placeholder="如 Cache、页表、中断" type="search"/><button id="quick-print" type="button">打印速查</button></div>
+<nav aria-label="速查知识点"><ul class="quick-index"><li><a aria-label="CPU 性能与单位" href="#q-perf">CPU 性能</a></li><li><a aria-label="补码、IEEE 754 与浮点运算" href="#q-float">补码与浮点</a></li><li><a aria-label="奇偶校验、海明码与 CRC" href="#q-codes">校验码</a></li><li><a aria-label="加法器、Booth、除法与 BCD" href="#q-alu">运算器</a></li><li><a aria-label="主存芯片、编址与 DRAM 刷新" href="#q-dram">主存</a></li><li><a aria-label="Cache 地址、替换、总容量与 AMAT" href="#q-cache">Cache</a></li><li><a aria-label="页表、TLB 与虚实地址" href="#q-vm">虚存与 TLB</a></li><li><a aria-label="磁盘延迟、调度与 RAID" href="#q-disk">磁盘与 RAID</a></li><li><a aria-label="总线带宽与握手时序" href="#q-bus">总线</a></li><li><a aria-label="指令格式、寻址与字节序" href="#q-isa">寻址</a></li><li><a aria-label="流水线时空图、RAW 与旁路" href="#q-pipe">流水线</a></li><li><a aria-label="分支预测、控制冒险与异常" href="#q-branch">分支预测</a></li><li><a aria-label="I/O 中断、DMA 与优先级" href="#q-io">中断与 DMA</a></li><li><a aria-label="取指微操作与控制器" href="#q-control">控制器</a></li></ul></nav>
+<p aria-live="polite" class="quick-message" hidden="" id="quick-empty">没有匹配的知识点。</p>
+</div>
+<article aria-labelledby="title-q-perf" class="quick-topic" data-search="CPI MIPS IPC Amdahl 加速比 主频 时钟周期 频率 存储程序" id="q-perf">
+<h3 id="title-q-perf">CPU 性能与单位</h3>
+<p><b>CPU 时间。</b>动态指令数 IC×平均 CPI÷频率 f。CPI 加权使用实际执行比例。MIPS=f（MHz）/CPI。同一任务比较执行时间，加速比=旧时间/新时间。原耗时占比 p 的部分提速 s 倍时，总加速比=1/((1−p)+p/s)。</p>
+<p><b>用周期数反推条数。</b>优化节省的总时间×f=总节省周期数，再除以每条节省的周期。若换过机器或主频，先分别求总时间。</p>
+<p><b>单位。</b>1 B=8 bit，1 KiB=1024 B，1 MB=10⁶ B。GHz 的倒数是 ns，MHz 的倒数是 μs。位率与字节率换算先写单位。</p>
+<p class="topic-links web-only">讲义　<a href="#u1-1">1.1</a>、<a href="#u6-1">6.1</a>　往年题　<a href="#e-2024-1">2024 年第 1 题</a>、<a href="#e-2012-2">2012 年第 2 题</a>、<a href="#e-2015-4">2015 年第 4 题</a></p>
+</article>
+<article aria-labelledby="title-q-float" class="quick-topic" data-search="float binary32 单精度 非规格化 指数 尾数 舍入 最大正整数 符号扩展 BCD" id="q-float">
+<h3 id="title-q-float">补码、IEEE 754 与浮点运算</h3>
+<p><b>补码。</b>n 位范围为 −2<sup>n−1</sup>～2<sup>n−1</sup>−1。最高位权重为 −2<sup>n−1</sup>，扩宽时复制符号位。加法同号输入得到异号结果时溢出，减法看 A、B 异号且结果与 A 异号。无符号加法的越界看末端进位。</p>
+<p><b>binary32。</b>符号 s 1 位，阶码 E 8 位，小数字段 F 23 位。f 是 F 按二进制小数解释的值。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">E 与 F</th><th scope="col">值或含义</th></tr></thead><tbody><tr><td>1≤E≤254</td><td>(−1)<sup>s</sup>×(1+f)×2<sup>E−127</sup></td></tr><tr><td>E=0，F≠0</td><td>(−1)<sup>s</sup>×f×2<sup>−126</sup></td></tr><tr><td>E=0，F=0</td><td>带符号的零</td></tr><tr><td>E=255</td><td>F=0 为无穷，F≠0 为 NaN</td></tr></tbody></table></div>
+<p><b>三个常问边界。</b>最小正规格化正数 2<sup>−126</sup>，最小正非规格化数 2<sup>−149</sup>，最大有限值 (2−2<sup>−23</sup>)×2<sup>127</sup>。可精确表示的最小正整数是 1，从 0 起连续可精确表示到 2<sup>24</sup>。</p>
+<p><b>运算。</b>加减先将小阶有效数右移对阶，再算有效数、规格化、舍入。乘除先将符号异或，实际指数相加或相减，再规格化。规格化乘积落入非规格化范围时，用 2<sup>−126</sup> 作为比例重写 F。就近舍入正中点时取保留末位为 0 的值。</p>
+<p class="topic-links web-only">讲义　<a href="#u1-2">1.2</a>、<a href="#u2-3">2.3</a>　往年题　<a href="#e-2025-1">2025 年第一题</a>、<a href="#e-2014-mid-2">2014 年第 2 题</a></p>
+</article>
+<article aria-labelledby="title-q-codes" class="quick-topic" data-search="Hamming 综合征 校验位 故障字 循环冗余 模2除法 异或 生成多项式" id="q-codes">
+<h3 id="title-q-codes">奇偶校验、海明码与 CRC</h3>
+<p><b>奇偶校验。</b>含校验位的组内异或为 0（偶）或 1（奇）。单组能检出奇数位翻转。</p>
+<p><b>海明。</b>数据 k 位，校验 r 位，取满足 2<sup>r</sup>≥k+r+1 的最小 r。位置 1、2、4、8… 放校验位，其余按题定方向填数据。位置编号的哪一位为 1，就参加相应校验组。接收后把校验失败位组合成综合征。至多单错时，非零综合征就是坏位的位置。十六进制输出前先固定码字位序。</p>
+<p><b>CRC。</b>生成串长度 r+1，信息后补 r 个 0，异或长除所得 r 位余数拼回信息。接收端直接用生成串除接收字。余数非零报告差错，余数为零写“未检出差错”。</p>
+<p class="topic-links web-only">讲义　<a href="#u1-3">1.3</a>　往年题　<a href="#e-2025-2">2025 年第二题</a>、<a href="#e-2013-5">2013 年第 5 题</a>、<a href="#e-2012-5">2012 年第 5 题</a></p>
+</article>
+<article aria-labelledby="title-q-alu" class="quick-topic" data-search="CLA 全加器 串行进位 门延迟 先行进位 全先行 部分先行 补码 乘法 除法 8421" id="q-alu">
+<h3 id="title-q-alu">加法器、Booth、除法与 BCD</h3>
+<p><b>进位公式。</b>G<sub>i</sub>=X<sub>i</sub>Y<sub>i</sub>，P<sub>i</sub> 依题用 OR 或 XOR，C<sub>i+1</sub>=G<sub>i</sub>+P<sub>i</sub>C<sub>i</sub>。和位 S<sub>i</sub>=X<sub>i</sub>⊕Y<sub>i</sub>⊕C<sub>i</sub>。按信号最迟到达的路径计时。同一网络的末端进位与最高和位分开算。</p>
+<p><b>门延迟。</b>按课件多输入与/或各 1ty、用 OR 传播的理想模型，n 位串行末端进位 2n ty，最高和位 max(t<sub>XOR</sub>,2(n−1)ty)+t<sub>XOR</sub>。全 CLA 用 1ty 产生 P/G，再用 2ty 生成进位。和位延迟为 max(3ty,t<sub>XOR</sub>)+t<sub>XOR</sub>。g 个 CLA 组串接时，首组出进位 3ty，中间组各 2ty，末组收到进位后再计组内逻辑和求和。</p>
+<p><b>Booth。</b>从附加位 q=0 开始，看 (Q₀,q)。01 加被乘数，10 减，00/11 保持。每轮 [A,Q,q] 算术右移，做 n 轮。恢复余数除法每轮试减，负则商位 0 并加回，非负则商位 1。</p>
+<p><b>8421 BCD。</b>每位十进制数字用四位。相加得到非法码或产生四位向外进位时，低四位加 0110 并向高十进制位进 1。固定数字位数的减法可用十补数并丢弃最高进位。</p>
+<p class="topic-links web-only">讲义　<a href="#u2-1">2.1</a>、<a href="#u2-2">2.2</a>、<a href="#u2-3">2.3</a>　往年题　<a href="#e-2024-2">2024 年第 2 题</a>、<a href="#e-2021-2">2021 年第 2 题</a>、<a href="#e-2014-mid-3">2014 年第 3 题</a>、<a href="#e-2014-mid-4">2014 年第 4 题</a></p>
+</article>
+<article aria-labelledby="title-q-dram" class="quick-topic" data-search="位扩展 字扩展 ROM SRAM FLASH SDRAM DDR 刷新频率 片选 字节编址 位宽" id="q-dram">
+<h3 id="title-q-dram">主存芯片、编址与 DRAM 刷新</h3>
+<p><b>先定可寻址单元。</b>ROM 或 RAM 的地址区间长度=尾地址−首地址+1。按字编址时先将字节容量除以每字的字节数。目标字宽/片宽是同组并联片数，目标字数/片内字数是组数，乘起来为总片数（不能整除则按需向上取整）。</p>
+<p><b>地址线。</b>系统逻辑地址位数按单元数取 log₂ 后上取整。低位进片内，高位译码选组。DRAM 行列地址复用是在外部引脚上分时发送各段。</p>
+<p><b>刷新。</b>能跨片同时刷新相同行号时，行刷新频率下限=每片行数÷允许的最长刷新间隔。SDRAM 与时钟同步，DDR 每周期可传两次。SRAM 通电无需周期刷新，DRAM 需要。Flash 通常按页写、按块擦除。</p>
+<p class="topic-links web-only">讲义　<a href="#u3-1">3.1</a>　往年题　<a href="#e-2021-3">2021 年第 3 题</a>、<a href="#e-2015-2">2015 年第 2 题</a>、<a href="#e-2014-mid-5">2014 年第 5 题</a>、<a href="#e-2013-7">2013 年第 7 题</a></p>
+</article>
+<article aria-labelledby="title-q-cache" class="quick-topic" data-search="SRAM 命中率 未命中 映射 全相联 直接映射 组相联 tag index Offset 缺失率 写回 脏位 cache miss cache hit LRU FIFO" id="q-cache">
+<h3 id="title-q-cache">Cache 地址、替换、总容量与 AMAT</h3>
+<p><b>地址三段。</b>数据量 C、块长 B、E 路，行数 L=C/B，组数 S=L/E，地址长 m。按字节编址，低 log₂B 位是偏移，其上 log₂S 位是组号，其余是 tag。b=⌊A/B⌋，组=b mod S，tag=⌊b/S⌋。看有效位与 tag 是否都匹配。</p>
+<p><b>循环统计。</b>先用起址+下标×元素长得字节地址，再变成块号。按组记录每路内容，命中更新 LRU 次序，FIFO 命中保持原队列。冷启动先用空路。块对齐长度 N 的连续访问涉及 ⌈N/B⌉ 块，若起址在块内偏移 d 处则为 ⌈(d+N)/B⌉。</p>
+<p><b>总容量。</b>每行数据、tag、有效位，写回另有脏位。二路精确 LRU 每组只需 1 位。逐行项×行数+逐组项×组数。写缺失还要确认写分配策略。</p>
+<p><b>AMAT。</b>逐级串行查找为 t₁+m₁(t₂+m₂t<sub>mem</sub>)，其中 m₂ 是到达 L2 的局部缺失率。若题面给各路径总时间，按路径概率加权。计算实际 CPI 时按每条的取指和读写次数分别乘缺失率与代价，最后加到全命中 CPI 上。</p>
+<p class="topic-links web-only">讲义　<a href="#u3-2">3.2</a>、<a href="#u3-3">3.3</a>　往年题　<a href="#e-2025-4">2025 年第四题</a>、<a href="#e-2024-3">2024 年第 3 题</a>、<a href="#e-2020-2">2020 年大题</a>、<a href="#e-2012-4">2012 年第 4 题</a>、<a href="#e-2015-3">2015 年第 3 题</a></p>
+</article>
+<article aria-labelledby="title-q-vm" class="quick-topic" data-search="虚拟存储器 虚拟地址 物理地址 快表 缺页 VPN PPN 页框 地址翻译 段表 分页 Sv32" id="q-vm">
+<h3 id="title-q-vm">页表、TLB 与虚实地址</h3>
+<p><b>分页。</b>页长 2<sup>p</sup> B 时最低 p 位为偏移。VA 高位是 VPN，换成 PPN 得 PA，低位保持。平坦页表大小=2<sup>VA 位数−p</sup>×每项字节数。表项由 PPN 和题定状态位组成，按题意向上补齐。</p>
+<p><b>快表。</b>TLB 用 VPN 拆组号与标记，页内偏移不参与。若用物理寻址 Cache，随后以 PA 重新拆 tag、组号和块内偏移。TLB 未命中先查页表，驻留且权限允许时可回填。合法页未驻留先处理缺页，再重试指令。Cache 缺失只取物理数据块。</p>
+<p><b>次数与时延。</b>无缺页的简化串行模型下，若 TLB 未命中且有 k 级页表，要多查 k 次页表项，最后的数据读还要另算。段式先查段基址、长度与权限，偏移在段内才做“基址+偏移”。</p>
+<p class="topic-links web-only">讲义　<a href="#u4-3">4.3</a>、<a href="#u4-4">4.4</a>　往年题　<a href="#e-2024-6">2024 年第 6 题</a>、<a href="#e-2012-9">2012 年第 9 题</a>、<a href="#e-2013-9">2013 年第 9 题</a>、<a href="#e-2015-5">2015 年第 5 题</a>、<a href="#e-2025-8">2025 年第八题</a></p>
+</article>
+<article aria-labelledby="title-q-disk" class="quick-topic" data-search="外存 HDD 旋转延迟 寻道 柱面 扇区 RPM FCFS SSTF SCAN LOOK C-SCAN C-LOOK RAID0 RAID1 RAID3 RAID5 RAID6 SSD" id="q-disk">
+<h3 id="title-q-disk">磁盘延迟、调度与 RAID</h3>
+<p><b>容量与时间。</b>容量=盘面数×每面磁道数×每道扇区数×每扇区字节数。一圈 60/RPM 秒，平均旋转等待半圈。一次读写时间=寻道+旋转等待+传输（再加题定开销）。连续区若跨道，按题意计相邻道的寻道和旋转等待。并行读条带时，理想连续带宽可按并行的数据盘数乘单盘带宽。</p>
+<p><b>调度。</b>FCFS 按到达顺序。SSTF 每次从实际停下的位置选最近。SCAN 向端点后折返，LOOK 在该方向上的最后一个请求即折返。C-SCAN/C-LOOK 只在一个方向服务，跳回是否计入按题意说明。</p>
+<div class="table-frame"><table><thead><tr><th scope="col">组织（n 块等容 D）</th><th scope="col">可用容量与恢复</th></tr></thead><tbody><tr><td>RAID 0</td><td>nD，条带化，无冗余</td></tr><tr><td>成对 RAID 1 / 10</td><td>nD/2，从镜像恢复。多盘失效取决于会否坏在同一镜像对。</td></tr><tr><td>RAID 3 / 4 / 5</td><td>(n−1)D，异或其他数据和校验恢复丢失块。3 细粒度并行、4 独立访问而校验集中、5 校验分散。</td></tr><tr><td>RAID 6</td><td>(n−2)D，双校验，可容忍任意两盘失效。</td></tr></tbody></table></div>
+<p class="topic-links web-only">讲义　<a href="#u4-1">4.1</a>、<a href="#u4-2">4.2</a>　往年题　<a href="#e-2025-3">2025 年第三题</a>、<a href="#e-2024-4">2024 年第 4 题</a>、<a href="#e-2015-6">2015 年第 6 题</a>、<a href="#e-2012-7">2012 年第 7 题</a></p>
+</article>
+<article aria-labelledby="title-q-bus" class="quick-topic" data-search="同步 异步 握手 周期 空闲 仲裁 传输率 吞吐 块传输 峰值 实际带宽" id="q-bus">
+<h3 id="title-q-bus">总线带宽与握手时序</h3>
+<p><b>先换算每拍有用字节。</b>数据线宽 W bit，一次可运 W/8 B。峰值带宽=每次载荷×每秒传送次数，有效带宽=实际载荷/事务总时间。总时间按题意计地址传输、准备、握手和空闲。</p>
+<p><b>画首段、中段、末段。</b>地址及首批准备算一次，完全重叠的准备与传输用 max，尾批发完后才结束。同步总线先把耗时向上取整为周期数。异步按协议数握手，起始与后续可能步数不同。</p>
+<p><b>仲裁。</b>链式查询优先级由位置决定。独立请求响应快、线多，计数器轮询可改变查询起点。共享总线同一时刻最多由一个主设备驱动，可有多个观察者。</p>
+<p class="topic-links web-only">讲义　<a href="#u5-1">5.1</a>　往年题　<a href="#e-2013-8">2013 年第 8 题</a>、<a href="#e-2012-8">2012 年第 8 题</a>、<a href="#e-2015-8">2015 年第 8 题</a></p>
+</article>
+<article aria-labelledby="title-q-isa" class="quick-topic" data-search="操作码 扩展操作码 EA PC 间接寻址 相对寻址 变址 栈 端序 立即数 大端 小端" id="q-isa">
+<h3 id="title-q-isa">指令格式、寻址与字节序</h3>
+<div class="table-frame"><table><thead><tr><th scope="col">方式</th><th scope="col">操作数或有效地址</th></tr></thead><tbody><tr><td>立即 / 寄存器</td><td>操作数=A / R 的内容</td></tr><tr><td>直接</td><td>EA=A，操作数=M[EA]</td></tr><tr><td>存储器间接</td><td>EA=M[A]，再取 M[EA]</td></tr><tr><td>寄存器间接</td><td>EA=R 的内容，再取 M[EA]</td></tr><tr><td>基址 / 变址</td><td>EA=基址或变址寄存器内容+A，先看是否缩放与扩展</td></tr><tr><td>相对</td><td>EA=题定 PC 基准+有符号位移×指明的步长</td></tr></tbody></table></div>
+<p><b>扩展操作码。</b>先分给地址最多的格式，留出的前缀用少一个地址腾出的若干位继续扩展。反推最大条数时从最长操作码往回数保留前缀，每一级用除法向上取整。</p>
+<p><b>小端。</b>最低地址存最低有效字节。带位移的分支和跨字节操作要检查字节编址、位移单位和 PC 指的是当前还是下一条。间接寻址的目标范围由内存指针宽度决定。</p>
+<p class="topic-links web-only">讲义　<a href="#u5-2">5.2</a>、<a href="#u5-3">5.3</a>　往年题　<a href="#e-2025-5">2025 年第五题</a>、<a href="#e-2024-5">2024 年第 5 题</a>、<a href="#e-2020-1">2020 年选择</a></p>
+</article>
+<article aria-labelledby="title-q-pipe" class="quick-topic" data-search="流水 IF ID EX MEM WB Load-use 结构冒险 数据冒险 控制冒险 数据转发 调度 停顿 气泡 超标量 超流水" id="q-pipe">
+<h3 id="title-q-pipe">流水线时空图、RAW 与旁路</h3>
+<p><b>总拍数。</b>单发射 k 级、n 条指令无停顿时 k+n−1。额外气泡按实际增加拍数计。周期取最慢段延迟+级间开销。用旧时间除以新时间求加速比。</p>
+<p><b>先画产生级和使用级。</b>RAW 看后条在哪拍需要值，前条在哪里就绪。典型 IF–ID–EX–MEM–WB 下 ALU 结果在 EX 末可转发，load 要到 MEM 末，相邻的 EX 消费者通常停一拍。store 的地址与数据可能在不同级使用。遇到 MEM 在 EX 前的题，按给定顺序重画。</p>
+<p><b>停顿与重排。</b>暂停较年轻指令，较老指令继续前进，插入空泡。独立指令可填空隙，保留真正依赖、同地址读写顺序和可见副作用。结构冒险查同拍资源争用，控制冒险查下一 PC。</p>
+<p class="topic-links web-only">讲义　<a href="#u6-1">6.1</a>、<a href="#u6-2">6.2</a>　往年题　<a href="#e-2025-6">2025 年第六题</a>、<a href="#e-2021-1">2021 年第 1 题</a></p>
+</article>
+<article aria-labelledby="title-q-branch" class="quick-topic" data-search="T N taken not taken BTB BHT 两位 双位 饱和 循环 命中率 精确异常 冲刷 flush" id="q-branch">
+<h3 id="title-q-branch">分支预测、控制冒险与异常</h3>
+<p><b>四态双位计数器。</b>00/01 预测 N，10/11 预测 T。先按旧状态预测，随后 T 加一、N 减一，饱和在 00/11。题给非标准状态图时，直接按图的箭头。每条静态分支各有状态时分开累计。</p>
+<p><b>循环。</b>先约定 T 对应继续还是退出，再计入末次条件失败。嵌套循环中，即使内层一次都未执行，通常也有一次内层条件判断。总正确率是总命中/总预测次数。</p>
+<p><b>代价与恢复。</b>附加 CPI=动态分支比例×误预测率×每次额外损失拍。预测错清除错误路径的年轻指令。精确异常保留故障指令之前已应完成的状态，故障及之后的状态按体系结构要求处理。</p>
+<p class="topic-links web-only">讲义　<a href="#u6-3">6.3</a>　往年题　<a href="#e-2021-4">2021 年第 4 题</a>、<a href="#e-2024-8">2024 年第 8 题</a></p>
+</article>
+<article aria-labelledby="title-q-io" class="quick-topic" data-search="外设 CPU占用率 CPU 占用率 中断次数 中断服务 中断响应 响应优先级 处理优先级 屏蔽 查询 周期窃取 DMA 控制器 通道" id="q-io">
+<h3 id="title-q-io">I/O 中断、DMA 与优先级</h3>
+<p><b>每秒次数。</b>速率÷每次传输量，分子、分母要同用 bit 或 B。CPU 占用率=每秒次数×每次 CPU 周期÷主频。中断开销若给的是指令数，先乘 CPI。若给的是周期，直接相加。</p>
+<p><b>能否连续服务。</b>每次 CPU 用时与设备产生相同数据量所用时间比较。查询要计等待与搬运，中断要计响应与服务，DMA 要计 CPU 初始化/收尾和题定阻塞。周期窃取若题设无 CPU 访存冲突，只计 CPU 实际处理开销。</p>
+<p><b>两个优先级。</b>多个请求同时等待时按响应优先级选择。处理程序能否被新中断打断，看处理优先级和屏蔽。写过程时分别记“响应”“开始或继续处理”“返回”。</p>
+<p class="topic-links web-only">讲义　<a href="#u6-1">6.1</a>、<a href="#u7-1">7.1</a>　往年题　<a href="#e-2025-7">2025 年第七题</a>、<a href="#e-2024-7">2024 年第 7 题</a>、<a href="#e-2013-4">2013 年第 4 题</a>、<a href="#e-2012-3">2012 年第 3 题</a>、<a href="#e-2012-6">2012 年第 6 题</a></p>
+<p><a href="#ch8">输入输出专题与完整计算</a></p></article>
+<article aria-labelledby="title-q-control" class="quick-topic" data-search="PC IR PSW MAR MDR MBR CAR 微程序 微指令 硬布线 控制存储器 时序 寄存器" id="q-control">
+<h3 id="title-q-control">取指微操作与控制器</h3>
+<p><b>取指。</b>先 MAR←PC，再 MBR/MDR←M[MAR]，随后 IR←MBR/MDR。PC 更新量按指令长度与编址单位。源值、目的寄存器、读写控制线要明确。依赖刚锁存地址的操作通常排后，单总线一拍只允许一个驱动源。</p>
+<p><b>控制。</b>硬布线按译码、时序状态与标志直接产生信号。微程序按 CAR 从控制存储器取微指令，控制字段驱动数据通路，定序逻辑选顺序、分支或操作码入口。控制存储容量=微字数×位宽，完整微地址宽需 ⌈log₂(微字数)⌉ 位。</p>
+<p class="topic-links web-only">讲义　<a href="#u7-1">7.1</a>、<a href="#u7-2">7.2</a>　往年题　<a href="#e-2025-8">2025 年第八题</a></p>
+</article>
+</section></main><script id="explanations" type="application/json">{"exercise-1-1": "共 600 万个周期。除以 1.5×10⁹ 周期/秒，得到 0.004 s，即 4 ms。", "exercise-2-1": "得到 1 0111，保留 0111，进位 1。两负数 −8 和 −1 的和 −9 不可表示，发生有符号溢出。", "exercise-3-1": "每组 32/8=4 片同时工作，16K/4K=4 组，共 16 片。低 12 位片内寻址，高 2 位选组。", "exercise-4-5": "偏移 12 位，虚页号 20 位，共 2²⁰ 项，页表为 2²⁰×4 B=4 MiB。多级页表允许只为用到的部分建立下级表。", "exercise-5-5": "EA=R 的内容=0x200。只解引用一次，读出 0x304；继续解引用才是 0x55。", "exercise-6-5": "每条指令平均多耗 0.20×0.10×3=0.06 拍，因此 CPI=1.06。假设损失不重叠。", "exercise-7-3": "512×48/8=3072 B=3 KiB，地址字段至少 log₂512=9 位。"}</script><script src="index-1.js"></script></body></html>

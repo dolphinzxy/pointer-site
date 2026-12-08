@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>密码学 · 期末复习</title>
+<link href="../review.css" rel="stylesheet"/>
+<link href="../reading.css" rel="stylesheet"/><style>
+
+.crypto-mode-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:0 0 .9rem}
+
+.crypto-mode-nav a{display:inline-flex;align-items:center;min-height:2.6rem;text-underline-offset:.26em}
+
+.crypto-mode-nav a[aria-current]{text-decoration-thickness:2px;font-weight:700}
+
+.crypto-paper .crypto-question-list{list-style:none;padding-inline-start:.7rem}
+
+.crypto-question-list>li{margin:0}
+
+.crypto-exam-question p,.crypto-homework p{overflow-wrap:anywhere}
+
+.crypto-mode-nav a:hover{text-decoration:underline}
+
+.crypto-paper-source{margin-block:1rem .3rem}
+
+.crypto-drills{margin-block:1.9rem 0}
+
+@media(max-width:38rem){.crypto-paper .crypto-question-list{padding-inline-start:.3rem}}
+
+@media print{.crypto-mode-nav{display:none}}
+
+</style><link href="/courses/site-integration.css" rel="stylesheet"/></head>
+<body class="fr-course review-reader">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+<div class="mast-inner"><h1>密码学</h1><div class="mast-actions"><a class="course-archive-link" href="/courses/cryptography/exams/">往年试卷</a><nav aria-label="阅读方式"><a data-review-route="" href="#learn">讲义</a><a data-review-route="" href="#questions">题目</a></nav><details class="review-contents"><summary>目录</summary><nav aria-label="目录" class="review-directory"><ul class="review-return"><li><a class="review-home" href="/">全部课程</a></li></ul><ul data-review-list="learn"><li><a href="#review">第 1 章　从古典密码到现代安全定义</a></li><li><a href="#computational">第 2 章　计算安全、可忽略量与归约</a></li><li><a href="#generators">第 3 章　伪随机生成器、流密码与序列</a></li><li><a href="#symmetric">第 4 章　伪随机函数、分组密码与工作模式</a></li><li><a href="#authentication">第 5 章　消息认证和哈希</a></li><li><a href="#math">第 6 章　数论、单向函数与困难性</a></li><li><a href="#public-key">第 7 章　密钥交换与公钥加密</a></li><li><a href="#signatures">第 8 章　数字签名</a></li></ul><ul data-review-list="crypto-years"><li><a href="#crypto-audit-papers">历年试卷</a><ul><li><a href="#crypto-audit-2025-mid">2025 年期中</a></li><li><a href="#crypto-audit-2024-mid">2024 年期中</a></li><li><a href="#crypto-audit-2023-final">2023 年期末</a></li><li><a href="#crypto-audit-2023-mid">2023 年期中</a></li><li><a href="#crypto-audit-2019">2019 年期末</a></li></ul></li><li><a href="#crypto-audit-homework">平时作业</a><ul><li><a href="#crypto-audit-hw1">HW1 · 英文三元词频</a></li><li><a href="#crypto-audit-hw2">HW2 · 四个攻击者模型</a></li><li><a href="#crypto-audit-hw3">HW3 · 第三版第 36–37 页 2.1–2.10</a></li><li><a href="#crypto-audit-hw4">HW4 · 可忽略量与 EAV 定义等价</a></li><li><a href="#crypto-audit-hw5">HW5 · IV 与六个五次本原多项式</a></li><li><a href="#crypto-audit-hw6">HW6 · Grain 周期与 CPA 涵盖的多次被动加密</a></li><li><a href="#crypto-audit-hw7">HW7 · PRP 下 CBC、OFB、CTR 的 CPA 论证</a></li><li><a href="#crypto-audit-hw8">HW8 · 3DES 的密钥位数和安全位数</a></li><li><a href="#crypto-audit-hw9">HW9 · 长度编码与第三版 4.5、4.6、4.7</a></li><li><a href="#crypto-audit-hw10">HW10 · 哈希加密钥的两种不充分构造</a></li><li><a href="#crypto-audit-2021">公钥部分作业</a></li></ul></li></ul><ul data-review-list="crypto-topics"><li><a href="#crypto-topic-1">从古典密码到现代安全定义</a><ul><li><a href="#crypto-topic-view-audit-hw1">HW1 · 英文三元词频</a></li><li><a href="#crypto-topic-view-audit-hw3">HW3 · 第三版第 36–37 页 2.1–2.10</a></li></ul></li><li><a href="#crypto-topic-2">计算安全、可忽略量与归约</a><ul><li><a href="#crypto-topic-view-audit-hw2">HW2 · 四个攻击者模型</a></li><li><a href="#crypto-topic-view-audit-hw4">HW4 · 可忽略量与 EAV 定义等价</a></li></ul></li><li><a href="#crypto-topic-3">伪随机生成器、流密码与序列</a><ul><li><a href="#crypto-topic-view-audit-hw5">HW5 · IV 与六个五次本原多项式</a></li><li><a href="#crypto-topic-view-audit-hw6">HW6 · Grain 周期与 CPA 涵盖的多次被动加密</a></li></ul></li><li><a href="#crypto-topic-4">伪随机函数、分组密码与工作模式</a><ul><li><a href="#crypto-topic-view-audit-hw7">HW7 · PRP 下 CBC、OFB、CTR 的 CPA 论证</a></li><li><a href="#crypto-topic-view-audit-hw8">HW8 · 3DES 的密钥位数和安全位数</a></li></ul></li><li><a href="#crypto-topic-5">消息认证和哈希</a><ul><li><a href="#crypto-topic-view-audit-hw9">HW9 · 长度编码与第三版 4.5、4.6、4.7</a></li><li><a href="#crypto-topic-view-audit-hw10">HW10 · 哈希加密钥的两种不充分构造</a></li></ul></li><li><a href="#crypto-topic-6">数论、单向函数与困难性</a></li><li><a href="#crypto-topic-7">密钥交换与公钥加密</a></li><li><a href="#crypto-topic-8">数字签名</a></li></ul></nav></details></div></div>
+</header>
+<main id="main" tabindex="-1"><section aria-label="讲义" data-review-panel="learn" id="learn"><section id="review">
+<span id="study-toc"></span><h2>第 1 章　从古典密码到现代安全定义</h2>
+<h3 id="classical">1.1　置换、替换与语言统计</h3>
+<p>ROT13 是固定移位 13，应用两次恢复原串。若移位未知也只有 26 种候选；单表替换名义上有 26! 个密钥，但频率和词形仍约束候选空间。现代课件把这些教训归为先定义目标、明确困难性假设、再给对抗模型内的证明。</p>
+<p>移位密码把字母编号后计算 c ≡ m + k (mod 26)，解密减 k。仿射替换 c ≡ am + b (mod 26) 还要求 gcd(a,26)=1；否则两个字母可能对应同一密文。例：a=5、b=8、m=4 得 c=2，5 的逆元是 21，回算 21(2−8) ≡ 4。</p>
+<p>单表替换保留各字母出现次数及重复位置。列换位保留字母本身，改变相邻结构。Vigenère 密钥以长度 d 循环，可以把相隔 d 的位置按列拆成 d 个移位密码；重复串间距的公因子与重合指数分别给周期候选，再用各列频率验证。短文本里的高频字母会波动，三元组可辅助比较候选。</p>
+<p>HW1 的统计要先约定大小写、标点和词边界：只统计词内三元组时，theatre 贡献 the、hea、eat、atr、tre；跨词统计则先把字母拼接，再滑动长为 3 的窗口。出现次数最高的串取决于语料和规则。</p>
+<h3 id="crypto-lesson-1-2">1.2　安全依赖哪条假设</h3>
+<p>Kerckhoffs 原则要求公开算法后，保密性仍由密钥及安全假设保障。唯密文观察密文；已知明文另外掌握若干明密文对；选择明文可查询加密；选择密文还可查询解密。现代挑战实验通常禁止把挑战密文原样送给解密接口。强模型下安全可以推出较弱模型下安全。</p>
+<p>讨论题里的极端情况对应两个层次：攻击者计算无界时考察统计分布；攻击者受资源约束时考察可行区分。安全声明要同时交代资源、查询能力、密钥与随机性的取法。信息熵刻画平均不确定性，H(C∣M)=H(C) 表示密文分布与明文无关；冗余和语言分布使许多古典方案在只有密文时就会泄漏信息。</p>
+<h3 id="crypto-lesson-1-3">1.3　完美保密的三种写法</h3>
+<p>复习概率时写成 Pr[M=m,C=c] = Pr[M=m] Pr[C=c∣M=m]。若先验两条消息概率分别 3/4 与 1/4，而同一 c 在两条消息下出现概率分别为 1/3 和 1，则密文总概率为 1/2，两条消息的后验各为 1/2，已经偏离先验。用这套计算就能直接检查 Shannon 条件，而无需假设等概率明文。</p>
+<p>对每个有正概率的密文 c，有 Pr[M=m∣C=c]=Pr[M=m]。等价地，任意两个消息 m₀、m₁ 诱导相同的加密输出分布。挑战游戏里任选两条消息，随机加密其中之一，所有攻击者的胜率都是 1/2。证明第一种定义推出第二种时，可取只支持这两个消息的先验，反方向用全概率公式和 Bayes 公式。</p>
+<p>一次一密以均匀等长的新密钥 K 做 C=M⊕K。对任意 m,c，唯一候选密钥为 m⊕c，概率都是 2<sup>−n</sup>。正确性意味着固定 c 后每把密钥至多解出一个消息。完美保密要求每个有可能出现的 c 对所有消息都有对应密钥，因此 |K|≥|M|。传统均匀且等势的有限空间题，可直接检查每对 m,c 是否恰有一个把 m 加密为 c 的密钥。</p>
+<details><summary>2023 期中第 1 题 · 扩大移位密钥空间</summary><p>均匀取 0 至 30 时，余数 0 至 4 各出现两次，其他余数各一次。以 c=0 为例，m=0 时概率 2/31，m=1 时是 1/31。应先均匀取余数 r∈{0,…,25}，再从与 r 同余的允许密钥中选一个。这样密钥标签分布可以不均匀，但实际移位仍均匀。</p></details>
+<details><summary>2024 期中第 1 题 · 模 4 乘法</summary><p>消息与密钥均从 {1,2,3} 取值时，只有 m=2 且 k=2 能使 c=0。只要选取对三个消息都赋正概率的先验，观察到 0 就改变了对消息的判断。还要留意 k=2 的乘法不可逆，不能为所有输入提供确定正确的解密。</p></details>
+<details id="crypto-reading-information">
+<summary>A Mathematical Theory of Communication.pdf · 先读熵、信道和编码</summary>
+<p>先读离散无噪信源的表示，理解自信息 −log₂ p、平均后得到 H(X)，再过渡到有噪信道的条件熵、信息量与容量。取一枚公平硬币，熵是 1 bit；若 1 的概率是 1/4，熵约 0.811 bit。重复两次独立取值的联合熵是两倍。熵度量分布的不确定性，压缩、传输可靠性与密码保密是不同问题。</p>
+<p>复习桥梁：完美保密要求在给定密文后明文分布不变，等价于二者的互信息为零。若密文只暴露一个与明文无关的独立随机位，它会影响密文熵，却不改变这一结论。配合 <a href="#classical">完美保密定义</a>。</p>
+</details><details id="crypto-reading-secrecy">
+<summary>Communication Theory of Secrecy Systems.pdf · 保密、冗余和唯一解距</summary>
+<p>先看保密系统把密钥与变换关联的模型，再看先验和后验概率、完全保密及其资源限制。对可正确解密的方案 H(M∣K,C)=0；完美保密又给 H(M∣C)=H(M)，由条件互信息上界可推出 H(K)≥H(M)。自然语言冗余可能使一个密文只有少量看似合理的明文，唯一解距是依赖源模型的估计，与高效求密钥是两个命题。</p>
+<p>把论文与课件并读时，先写密钥如何抽样、消息分布是否任意、是否只有一次加密。用这些问题区分信息论结论和现代计算安全归约。</p>
+</details><h3 id="crypto-classical-worked">1.4　逐字母计算与统计口径</h3><p>以课件的周期移位定义作自编计算。令 A=0、…、Z=25，消息 CAT=(2,0,19)，短密钥 BE=(1,4) 循环成 (1,4,1)。逐位置模 26 加法得到 (3,4,20)=DEU。接收端用同一位置的密钥减去，(3−1,4−4,20−1)=(2,0,19)。第三位重新使用密钥首位，这就是周期为 2 的含义；跨位置重复取同一移位，是后来按周期分列讨论统计的数学依据。</p><div aria-label="三元组统计口径" class="table-wrap" role="region" tabindex="0">
+<table><thead><tr><th scope="col">同一短语</th><th scope="col">滑动窗口</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><td>THE THE，按词计数</td><td>THE、THE</td><td>THE 两次</td></tr>
+<tr><td>THE THE，只保留字母后计数</td><td>THE、HET、ETH、THE</td><td>THE 两次，其余各一次</td></tr></tbody></table>
+</div><p>频率统计作业 HW1 可从同一套口径出发。固定语料、大小写和边界后，窗口数为所有有效词的 max(0,词长−2) 之和，或者整段预处理后的 max(0,字符数−2)。先用一条短句核对这一总数，再以次数除以窗口数。密文频率只是从所用语料获得的估计，试卷没有给语料时无需编造一个唯一比例。</p><h3 id="crypto-perfect-worked">1.5　四个符号上的完整加密分布</h3><p>自编模型把消息、密钥和密文都取在 ℤ₄，<var>C</var>=<var>M</var>+<var>K</var> mod 4，且 <var>K</var> 独立均匀。固定密文为 1 时，四个可能消息需要的密钥依次为 1、0、3、2，各以 1/4 出现。</p><div aria-label="模四移位加密方表" class="table-wrap" role="region" tabindex="0">
+<table><thead><tr><th scope="col">消息 m</th><th scope="col">k=0</th><th scope="col">k=1</th><th scope="col">k=2</th><th scope="col">k=3</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>0</td></tr><tr><th scope="row">2</th><td>2</td><td>3</td><td>0</td><td>1</td></tr><tr><th scope="row">3</th><td>3</td><td>0</td><td>1</td><td>2</td></tr></tbody></table>
+</div><p>对每个密文都可做相同计数。取任意消息先验 <var>p</var><sub>m</sub>，则 Pr[C=c]=Σ<sub>m</sub><var>p</var><sub>m</sub>·1/4=1/4，后验等于 <var>p</var><sub>m</sub>·(1/4)/(1/4)=<var>p</var><sub>m</sub>。从方表也能验证正确性：固定密钥列是一个置换，接收端唯一求出消息。若只把密钥 0 的概率改为 1/2、其余各设 1/6，固定密文 0 对消息 0 的条件概率是 1/2、对消息 1 是 1/6；当消息 0 和 1 等概率时，观察 0 后其后验变成 3/4 和 1/4。</p><p>这两个模型的置换表相同，只改了密钥分布，说明正确性依赖各列可逆，完美保密依赖各行的加权输出分布相同。计算顺序可固定为：写取样分布，固定两个消息和一个候选密文，算条件概率，最后再用等价定义得出结论。</p><section class="crypto-drills">
+<h3 id="crypto-drills-1">1.6　本章习题</h3>
+<details><summary>古典密码：反向复核周期移位（自编）</summary><p>在 A=0 的编号下，用密钥 BE 解密 DEU。写出位置密钥和每次模减法。</p><p>解。密钥编号循环为 (1,4,1)，密文编号 (3,4,20)；按位减得 (2,0,19)，所以明文是 CAT。若密文有小于密钥的编号，先相减再加 26 取代表元。</p></details>
+<details><summary>从均匀密钥标签到有效移位（自编）</summary><p>对 ℤ₄ 加法，五个密钥标签 0 至 4 等概率。算出 Pr[C=0∣M=0] 与 Pr[C=0∣M=1]，再分配能实现完美保密的标签概率。</p><p>解。0、4 都是零移位，故前一个概率 2/5；消息 1 要移位 3，概率 1/5。将标签 0、4 各赋 1/8，把 1、2、3 各赋 1/4，每个有效余数的总概率都为 1/4。</p></details>
+</section></section><section id="computational">
+<h2>第 2 章　计算安全、可忽略量与归约</h2>
+<h3 id="crypto-lesson-2-1">2.1　可忽略性的量词</h3>
+<p>函数 ε(n) 可忽略是指对每个常数 c&gt;0，都存在阈值 N(c)，使所有 n≥N(c) 满足 ε(n)&lt;n<sup>−c</sup>。先固定 c，再找阈值。n<sup>−2</sup> 固定只比一部分逆多项式小，2<sup>−(log₂ n)²</sup> 可写为 n<sup>−log₂ n</sup>，指数会超过任意固定 c。</p>
+<ul>
+<li>有限和仍可忽略。一个多项式项数的和也成立，但须各项被同一个可忽略函数控制。乘一个多项式时，把目标指数 c 换成 c+d。</li>
+<li>2<sup>−√log₂ n</sup> = n<sup>−1/√log₂ n</sup>，指数趋向 0，不能压过 1/n。相比之下，2<sup>−√n</sup> 的指数 √n 大于任意 c·log₂ n。</li>
+<li>n!/n<sup>n</sup> = ∏(i/n)，前一半的因子至多 1/2，其余至多 1，所以指数衰减。</li>
+<li>0&lt;g(n)&lt;1 且 g 不可忽略，不能直接决定 g(n)<sup>n</sup>。g=1/2 给可忽略的结果，g=1−1/n（小规模单独定义）给近似 e<sup>−1</sup>。</li>
+<li>两个可忽略量之商可等于 1。函数复合要检查内层输出是否走向外层定义的大输入区，单凭二者在 n→∞ 时的性质不能下结论。</li>
+</ul>
+<h3 id="crypto-lesson-2-2">2.2　EAV、CPA、CCA 的推导结构</h3>
+<p>EAV 只给挑战密文；CPA 附加自适应加密查询；CCA 再附加解密查询并保护挑战密文。比较的是等长消息，长度通常不能由这些定义隐藏。正确性独立于安全性，写完构造要另核对解密、随机化和错误概率。</p>
+<p>证明步骤依次是：说清待证假设；指定归约收到哪一种挑战；用挑战或预言机模拟待证方案；解释真实世界与理想世界分别对应什么；最后写区分优势。混合证明每一步只替换一个对象，若共有 q 个相邻替换，就把总差距分摊到至少一个相邻对。替换后若产生碰撞、重复 nonce 等坏事件，要用并集界单独计入。</p>
+<details><summary>2023 期中第 4 题 · 给密文附加密钥的一位</summary><p>原题按标准无状态 CPA 模型，附加固定一位仍保持 CPA 安全。归约均匀猜附加位 t，固定同一密钥和 t 将区分器独立运行两次。第一次接收真实挑战；第二次自己选随机挑战比特，调用加密接口生成已知答案的挑战。若第二次猜对则沿用第一次判断，否则反转。设给定密钥和 t 时区分器成功率为 1/2+δ，则这条规则的成功率为 (1/2+δ)²+(1/2−δ)²=1/2+2δ²。猜中真实附加位的概率为 1/2，取期望并用 E[δ²]≥E[δ]²，可把非可忽略的原优势转为非可忽略的正优势，猜错时也不会抵消。这个证明依赖可在同一密钥下独立模拟已知答案的 CPA 轮次，不能把结论直接搬到其他泄漏模型。</p>
+</details>
+<details><summary>2024 期中第 5 题 · 同密钥加密两次</summary><p>单次 EAV 的异或掩码方案连续运行两次会消掉掩码。若基础方案满足 CPA，消息空间允许把中间密文当作下一次等长输入，归约可以对普通询问连续转发两次，将两个候选先各加密一次，再把两个同长中间密文交给自己的挑战者。外层挑战直接就是双层加密的挑战。题目未保证封闭性时先检查中间输出可否作为输入。</p></details>
+<h3 id="crypto-negligible-worked">2.3　把量词写成可以计算的阈值</h3><p>作业 HW4 要证明 2<sup>−√n</sup> 可忽略。固定任意 <var>c</var>&gt;0，目标 2<sup>−√n</sup>&lt;<var>n</var><sup>−c</sup> 等价于 √<var>n</var>&gt;<var>c</var>log₂<var>n</var>。令 <var>t</var>=log₂<var>n</var>，只需 2<sup>t/2</sup>/<var>t</var>&gt;<var>c</var>；这个比值趋于无穷，因而存在对该 <var>c</var> 生效的阈值。对 2<sup>−√log₂ n</sup> 用同样变换，√<var>t</var>/<var>t</var> 却趋于零；取 <var>c</var>=1 便得到反例。</p><p>练习另一种常见情形：如果单步误差 ε(<var>n</var>) 可忽略，总步数不超过 <var>n</var>³，那么给定目标指数 <var>c</var>，调用定义时使用 <var>c</var>+3，而非原来的 <var>c</var>。充分大的 <var>n</var> 上，<var>n</var>³ε(<var>n</var>)&lt;<var>n</var>³·<var>n</var><sup>−(c+3)</sup>=<var>n</var><sup>−c</sup>。给出一个无限次出现的反例就足以否证可忽略；有限多个小参数异常不影响最终量词。</p><h3 id="crypto-reduction-worked">2.4　区分事件怎样变成归约的输出</h3><p>设基础挑战给出 <var>Z</var>：世界 0 是 <var>G</var>(均匀种子)，世界 1 是均匀的同长位串。要替换观测值 <var>M</var><sub>b</sub>⊕<var>Z</var> 时，归约先均匀取 <var>b</var>，把该值交给消息区分器，收到猜测 <var>b</var>′ 后输出指示值 [<var>b</var>′=<var>b</var>]。世界 0 正是原分布；世界 1 对每个等长消息都给均匀位串，与 <var>b</var> 独立。因此两世界的输出概率差精确等于原消息区分优势 Pr[猜对]−1/2。这个例子处理单次独立掩码，额外加密查询或多次观测需要单独模拟。</p><p>若有 <var>q</var> 次替换，记 <var>p</var><sub>i</sub> 是第 <var>i</var> 个世界中同一事件的概率。<var>p</var><sub>0</sub>−<var>p</var><sub>q</sub>=Σ(<var>p</var><sub>i−1</sub>−<var>p</var><sub>i</sub>)，故差值绝对值至多各差值绝对值之和。比如观测成功率从 0.60 经 0.58、0.53 变成 0.50，三段贡献分别是 0.02、0.05、0.03，总差 0.10。实际证明常均匀猜一个替换位置，使同一归约可在任意参数上多项式运行；用望远镜求和核对符号和因子。</p><section class="crypto-drills">
+<h3 id="crypto-drills-2">2.5　本章习题</h3>
+<details><summary>可忽略与常数幂（自编）</summary><p>判断 <var>n</var><sup>−8</sup> 与 2<sup>−(log₂ n)²</sup>，并分别给出一条量词理由。</p><p>解。前者取 <var>c</var>=9 后总无法小于 <var>n</var><sup>−9</sup>。后者等于 <var>n</var><sup>−log₂ n</sup>，任意给定 <var>c</var> 后取 <var>n</var>&gt;2<sup>c</sup> 即可。</p></details>
+<details><summary>混合证明的因子（自编）</summary><p>原世界和理想世界的接受概率相差 ε，沿 <var>q</var> 次相邻替换过渡。至少存在多大的相邻差？若每步最多 η，整段至多多少？</p><p>解。若每个相邻差都严格小于 ε/<var>q</var>，三角不等式会使总差小于 ε，矛盾，故至少一段不小于 ε/<var>q</var>。反方向逐段相加，得到 <var>q</var>η。</p></details>
+</section></section><section id="generators">
+<h2>第 3 章　伪随机生成器、流密码与序列</h2>
+<h3 id="crypto-lesson-3-1">3.1　PRG 的输入分布与构造</h3>
+<p>在均匀种子 Uₙ 上，长度扩展的 G(Uₙ) 与同长度的均匀串对 PPT 观察者不可区分。种子均匀是定义的一部分；两个特定种子是否碰撞、某个相关种子是否安全，要另外分析。直接比较支持集大小可以说明统计上不同，不能自动得到高效区分器。</p>
+<p>把 G 的输出拆成 x∥y，对 y 再调用 G，得到 x∥G(y)。先把第一层 x∥y 换成独立均匀串，第二步把均匀 y 的输出换成均匀串，即为两步混合。相反，重复同一输出 G(s)∥G(s) 会让两半恒等。保留种子的一位并与第一输出位异或，也可能把某位固定为零，因为合法 PRG 可以原样输出一位独立种子，另用其余位生成伪随机尾部。</p>
+<p>2025 期中第 3 题还问平衡重量事件：正好有 ⌊n/2⌋ 个 1 的均匀种子占比 Θ(1/√n)，把这些种子的输出统一置零会让全零事件不可忽略。对每个均匀种子先做固定取反则是输入置换，输出分布不变。拼接独立种子位时，还需检验新构造满足长度扩展。</p>
+<h3 id="crypto-lesson-3-2">3.2　流密码的状态与序列</h3>
+<p>把密钥与 IV 装入状态，经过初始化后每拍更新并输出一位，密文由消息与密钥流异或得到。IV 可公开，职责是让同密钥的多个会话使用不同密钥流。若同一流用于两条消息，C₁⊕C₂=M₁⊕M₂。IV 的唯一性、随机性及计数器范围取决于具体构造。</p>
+<p>n 级 LFSR 的线性递推可写成特征多项式。状态全零会一直为零。多项式在 GF(2) 上本原且种子非零时，序列周期为 2<sup>n</sup>−1。作业 5 的次数 5：2⁵−1=31 是质数，因此每个 5 次不可约二元多项式均本原，共 (2⁵−2)/5=6 个。判不可约可以检查与 x<sup>2</sup>−x、x<sup>4</sup>−x 的公因子及验证 x<sup>32</sup>≡x；相反方向的位编号会改变多项式写法，需要先固定寄存器约定。</p>
+<p>Berlekamp–Massey 追踪当前线性递推与观测位不一致的“差值”，利用较早的递推更新最短长度。它处理的是序列的线性复杂度，不能用某一段序列拟合出来的长度替代内部状态位数。作业 6 问 Grain 的 NFSR 周期时，先说明初态和初始化、反馈是否依赖 LFSR，以及所求是整个状态重现还是单独的输出序列周期。仅凭 NFSR 的位数不能推出最小周期。</p>
+<p>本原多项式的六个结果依次是 x⁵+x²+1、x⁵+x³+1、x⁵+x³+x²+x+1、x⁵+x⁴+x²+x+1、x⁵+x⁴+x³+x+1、x⁵+x⁴+x³+x²+1。手算某个连接多项式的序列时，先列初始五位，再用系数为 1 的反馈抽头求下一位。线性递推的可预测性解释了为什么仅使用 LFSR 作为流密码不足。</p>
+<p>流密码课件也用 RC4 和早期无线协议区分组件选择与协议使用：有偏的密钥流、短 IV 及同一密钥下反复使用同一公开参数都会削弱保密。改协议时还要分别检查认证、重放保护和密钥管理，不能只问密文是不是经过流密码。</p>
+<p>专项阅读各有侧重：Grain 组合 LFSR 与 NFSR，Trivium 以相互耦合的三段状态产生密钥流，祖冲之 ZUC 划分线性反馈、比特重组和非线性函数。对比时跟踪初始化阶段和工作阶段的状态读写。Massey 论文把线性递推与 BCH 解码中的综合序列联系起来，课内最常用的是恢复满足观测序列的最短线性递推。</p>
+<details id="crypto-reading-massey">
+<summary>Shift-register synthesis and BCH decoding.pdf · Massey 的最短递推</summary>
+<p>把 Berlekamp 迭代看成用有限前缀合成最短线性反馈移位寄存器。每步先看当前连接多项式能否满足新加入的一项，若出现非零 discrepancy，就根据此前保存的更新信息修正。BCH 解码中的综合序列同样有递推结构，这解释了信道编码和移位寄存器合成为什么共用一类算法。</p>
+<p>自编小例。前缀 <code>1001110</code> 的二阶递推不可能成立：第三位为 0 先迫使最旧项系数为 0，第四位 1 却只能由前两个 0 产生。三阶递推 <code>sᵢ=sᵢ₋₁⊕sᵢ₋₃</code> 可以从初值 100 生成此串，因此该前缀的线性复杂度为 3。有限观察能支持一个最短解释，不证明未观察的后缀也采用相同递推。见 <a href="#crypto-audit-hw5">本原多项式</a>。</p>
+</details><details id="crypto-reading-grain">
+<summary>Grain(1).pdf · 线性与非线性寄存器的角色</summary>
+<p>按原文顺序读两条各 80 位的寄存器、非线性输出滤波、初始化，再读设计权衡。LFSR 提供已知的非零周期结构，NFSR 与非线性滤波引入额外非线性；NFSR 更新受 LFSR 驱动。初始化把输出重新反馈，正式产生流时进入不同运行阶段。论文给出的非零 LFSR 周期不能自动变成联合系统的精确输出周期或安全证明。</p>
+<p>核对 <a href="#crypto-audit-hw6">HW6</a> 时，把“最小”写精确：是给定密钥和 IV 的周期、对所有可达初态取最小，还是只对未驱动独立寄存器讨论。原问题的措辞不足以直接给唯一数字。</p>
+</details><details id="crypto-reading-trivium">
+<summary>Trivium(1).pdf · 状态更新、初始化与成本</summary>
+<p>先读状态更新图和初始化阶段，确认 288 位状态由三个长度为 93、84、111 的片段构成。使用来自片段的线性与二次项更新，初始化进行 1152 步后才取输出。然后读作者的周期讨论与硬件吞吐取舍。作者给出的结构观察、对部分变体的结论与完整方案的安全论证是不同层级。</p>
+<p>与 Grain 并读时，以“状态大小—输出函数—初始化—状态周期—可测攻击成本”为对照轴。不要用一个短前缀的线性复杂度替代全过程的计算安全评价。</p>
+</details><details id="crypto-reading-zuc">
+<summary>GM/T 0001.1–2012 祖冲之序列密码算法 · 按结构和测试向量阅读</summary>
+<p>扫描标准可从术语、符号、整体图、分阶段操作顺序读起。上层为 16 级 LFSR，每级 31 位，按模 2³¹−1 更新；中间比特重组从寄存器抽取 32 位字；下层非线性 F 使用 32 位状态和字运算，形成输出路径。区分字宽、模运算与按位逻辑，不能用同一个“取模”替代所有加法。</p>
+<p>按标准测试向量时，先确定密钥和 IV 的字节顺序，再分别检验初始化结束状态和首个输出。这个阅读对象是算法描述页，不把它与后续面向不同用途的标准分部分混为一篇。</p>
+</details><h3 id="crypto-prg-worked">3.3　逐步替换扩展生成器</h3><p>设 <var>G</var> 把 <var>n</var> 位种子扩为 2<var>n</var> 位。拆 <var>G</var>(<var>s</var>)=<var>x</var>∥<var>y</var>，令 <var>G</var>′(<var>s</var>)=<var>x</var>∥<var>G</var>(<var>y</var>)，输出 3<var>n</var> 位。把 2<var>n</var> 位挑战输入先按位长拆成 (<var>a</var>,<var>b</var>) 再应用固定后处理 (<var>a</var>,<var>b</var>)↦<var>a</var>∥<var>G</var>(<var>b</var>)，就把第一次替换化成基础 <var>G</var> 的不可区分性。替换后 <var>a</var>,<var>b</var> 独立均匀，第二次用 <var>G</var> 的挑战替换 <var>G</var>(<var>b</var>)，同时独立生成 <var>a</var>。最终两段都是独立均匀串，长度恰为目标长度。</p><p>反看 <var>G</var>(<var>s</var>)∥<var>G</var>(<var>s</var>)，两段同源，在原世界恒相等；一条均匀的 4<var>n</var> 位串拆成两个 2<var>n</var> 位块时，两段相等的概率仅 2<sup>−2n</sup>。这是定义上的对照练习。一次混合里若保留两部分之间的相关性，不能在下一行把它们直接改写成两个独立变量。</p><h3 id="crypto-lfsr-worked">3.4　三个状态位的周期完整跟算</h3><p>自编示例在 GF(2) 上取递推 <var>s</var><sub>i+3</sub>=<var>s</var><sub>i+1</sub>⊕<var>s</var><sub>i</sub>，状态为 (<var>s</var><sub>i</sub>,<var>s</var><sub>i+1</sub>,<var>s</var><sub>i+2</sub>)。由初值 100，先算下一位 1⊕0=1 并左移得到 001，随后同样更新：</p><div aria-label="三阶移位寄存器状态表" class="table-wrap" role="region" tabindex="0">
+<table><thead><tr><th scope="col">拍数</th><th scope="col">当前状态</th><th scope="col">新添位</th><th scope="col">下一状态</th></tr></thead>
+<tbody><tr><td>0</td><td>100</td><td>1</td><td>001</td></tr><tr><td>1</td><td>001</td><td>0</td><td>010</td></tr><tr><td>2</td><td>010</td><td>1</td><td>101</td></tr><tr><td>3</td><td>101</td><td>1</td><td>011</td></tr><tr><td>4</td><td>011</td><td>1</td><td>111</td></tr><tr><td>5</td><td>111</td><td>0</td><td>110</td></tr><tr><td>6</td><td>110</td><td>0</td><td>100</td></tr></tbody></table>
+</div><p>首次回到初态用了 7 步，遍历全部七个非零状态。零状态另成一个固定点。多项式 <var>x</var>³+<var>x</var>+1 在 0、1 上均非零，因此在 GF(2) 上不可约；根的乘法阶是 7 的因子且不为 1，故为本原。这个例子可把 HW5 的五次题换成同样的两步检查：先不可约，再验证根的阶。若 2<sup>k</sup>−1 不是素数，须对它的每个不同素因子 <var>r</var> 排除根的 (2<sup>k</sup>−1)/<var>r</var> 次幂为 1。</p><p>状态周期和输出序列周期是两个量。当前跟算的输出取每拍首位，七步确实重复且输出不是常数；若输出函数总返回 0，那么同一个状态机仍走七步，但输出周期为 1。Grain 的问题同样应先指明讨论哪部分状态、初态取值范围与输出规则。</p><section class="crypto-drills">
+<h3 id="crypto-drills-3">3.5　本章习题</h3>
+<details><summary>换初态，检验寄存器的周期（自编）</summary><p>沿本章的三位递推，从 011 出发，写出前三个后继状态，再说明非零周期。</p><p>解。011→111→110→100。该初态已在完整七状态环上，只是把起点移到环中另一处，因此回到 011 仍恰需 7 步。</p></details>
+<details><summary>种子重排和概率质量（自编）</summary><p>把均匀 <var>n</var> 位种子先全部取反，<var>G</var> 的输出分布是否改变？若 <var>n</var>=6，正好三位为 1 的种子概率是多少？</p><p>解。逐位取反是种子空间上的置换，均匀分布保持不变。六个位中选三个有 C(6,3)=20 种，相对于 64 个均匀种子，质量是 20/64=5/16。这是计数而非把重量假定成均匀。</p></details>
+</section></section><section id="symmetric">
+<h2>第 4 章　伪随机函数、分组密码与工作模式</h2>
+<h3 id="crypto-lesson-4-1">4.1　PRF 与 PRP</h3>
+<p>PRF 比较同一个隐藏密钥下的可查询函数与随机函数。理想函数在新输入上独立均匀，在重复输入上返回旧值。PRP 还要求每个密钥给出一个置换，强 PRP 的模型还给逆置换查询。若 q 次查询远小于 2<sup>b/2</sup>，随机函数和随机置换在仅向前查询中的差别受约 q(q−1)/2<sup>b+1</sup> 的碰撞概率控制。</p>
+<p>2024 期中第 3 题和 2025 期中第 4–5 题可用同一规则：F<sub>k</sub>(G(x)) 只有在 G 的映射保持不同查询输入不同（例如单射）时，理想世界才保持独立。把一个 PRG 在两个特定种子改成同一值，得到仍伪随机的反例。F<sub>k</sub>(x)∥F<sub>k</sub>(¬x) 在互补查询下暴露二半交换的关系；F<sub>k</sub>(x)⊕x 在每个输入上对输出做固定置换，随机函数分布保持。</p>
+<h3 id="crypto-lesson-4-2">4.2　构造与安全假设</h3>
+<p>随机 r 与 F<sub>k</sub>(r) 组成加密 (r, m⊕F<sub>k</sub>(r))。混合到随机函数后，若各次 r 不重复，掩码独立均匀。普通查询和挑战都计入碰撞概率。固定 r 或强制重复分组输入时，这个论证失效。CPA 可以涵盖被动多次加密，因为归约能用加密接口模拟非挑战项；从单条挑战推广多条，逐条做混合。</p>
+<p>Feistel 一轮把 (L,R) 变成 (R,L⊕F(R))，已知输出 (L′,R′)，可由 R=L′、L=R′⊕F(L′) 还原，因此轮函数无需可逆。AES 的轮由字节代换、行移位、列混合和轮密钥加共同实现非线性和扩散，最后一轮少列混合。DES 是 56 位有效密钥、64 位分组的 Feistel 密码；分组长度与密钥长度分别影响生日碰撞和穷举工作量。Double-DES 的中间状态可分离，不能把两个 56 位直接当作 112 位搜索难度。Triple-DES 的 168 位名义密钥长度同样不直接等于安全等级，课件比较约 112 位水平。</p>
+<div aria-label="分组模式对照" class="table-wrap" role="region" tabindex="0">
+<table><thead><tr><th>模式</th><th>每块的计算</th><th>判题条件</th></tr></thead><tbody>
+<tr><th scope="row">ECB</th><td>Cᵢ=Eₖ(Mᵢ)</td><td>同明文块产生同密文块，可并行，泄漏重复结构。</td></tr>
+<tr><th scope="row">CBC</th><td>C₀=IV，Cᵢ=Eₖ(Mᵢ⊕Cᵢ₋₁)</td><td>新鲜且不可预测 IV，需处理填充；加密串行，解密可并行。</td></tr>
+<tr><th scope="row">OFB</th><td>Z₀=IV，Zᵢ=Eₖ(Zᵢ₋₁)，Cᵢ=Mᵢ⊕Zᵢ</td><td>状态反馈是密钥流，重用 IV 会重用流；可提前产生流。</td></tr>
+<tr><th scope="row">CFB</th><td>C₀=IV，Cᵢ=Mᵢ⊕Eₖ(Cᵢ₋₁)</td><td>反馈的是密文，与 CBC 的异或位置不同。</td></tr>
+<tr><th scope="row">CTR</th><td>Cᵢ=Mᵢ⊕Eₖ(nonce∥counterᵢ)</td><td>同密钥下所有计数器输入必须唯一；可并行且可随机访问。</td></tr>
+</tbody></table></div>
+<details><summary>2024 期中第 4 题 · 逐块手算</summary><p>置换 e(b₁b₂b₃b₄b₅)=b₂b₅b₄b₁b₃，输入首块 01101，IV=11001。ECB 得 e(01101)=11001；CBC 得 e(01101⊕11001)=e(10100)=00011；OFB 得 01101⊕e(11001)=01101⊕11010=10111；若题解采用 IV+1 作为首个工作计数值，CTR 得 01101⊕e(11010)=11011。续算时分别沿着对应的反馈列或计数器列填写，IV 本身是否列入输出按题目约定。</p></details>
+<p>作业 7 的证明应先将 AES 视为安全 PRP，并转到理想随机对象。CTR 的关键是各掩码输入唯一；OFB 要控制不同会话的状态链重叠；CBC 要分析经过随机 IV 和前块密文遮罩后的置换输入是否重复。只说明“输出看起来随机”无法处理重复输入。2025 期中最后一题的构造让末块部分位固定、随机位太少，导致同一前缀下只剩极少可能结果，题型正好反考此条件。</p>
+<p>补读 Feistel 可逆性。若一轮输出为 (L′,R′)=(R,L⊕F(R))，则 R 取 L′，L 取 R′⊕F(L′)。因此轮函数本身无需可逆；SPN 的 S 盒和置换需按其结构可逆。雪崩是让局部变化广泛扩散的设计现象，本身不是 PRP 安全证明。</p><h3 id="crypto-functions-worked">4.3　用查询表区分随机函数与随机置换</h3><p>自编小域 {00,01,10,11}。随机函数可先留空四格，遇到新输入再填独立均匀的两位值，重复输入读取旧值。两次查询相同输入时，输出必相同；两次查询不同输入时，第二个输出与第一个碰巧相同的概率是 1/4。随机置换也保留旧记录，但第二个新输入只能从三个空闲值中取，碰撞概率为零。</p><p>若完成了 <var>q</var> 次相异输入查询，在随机函数模型下任意两次输出相等的概率至多 Σ<sub>i&lt;j</sub>2<sup>−b</sup>=<var>q</var>(<var>q</var>−1)/2<sup>b+1</sup>。随机函数与随机置换可以逐次同步抽样，直到函数给出先前见过的值才分歧。归约先写查询数和位宽，再把这个坏事件预算加入总不可区分误差。重复输入不算一个新的独立抽样机会。</p><h3 id="crypto-block-worked">4.4　一轮 Feistel 与 AES 字节运算</h3><p>自编三位半块例：取 <var>L</var>=101、<var>R</var>=011，约定玩具函数 <var>F</var>(011)=110。一轮输出 (<var>L</var>′,<var>R</var>′)=(011,101⊕110)=(011,011)。反方向先由 <var>L</var>′还原旧 <var>R</var>=011，再计算 <var>R</var>′⊕<var>F</var>(<var>L</var>′)=011⊕110=101。输入输出有六位且轮可逆这一事实，可独立于任何安全性假设验证。</p><p>AES 列混合的加法是字节异或，乘法是在 GF(2⁸) 中对 <var>x</var>⁸+<var>x</var>⁴+<var>x</var>³+<var>x</var>+1 取余。按字节乘 <var>x</var> 时左移一位，如果旧最高位为 1，再异或 0x1B。例如 0x57 依次乘 <var>x</var> 得 0xAE、0x47、0x8E、0x07：第二步 0xAE 左移的低八位是 0x5C，与 0x1B 异或是 0x47。由于 0x13 对应 <var>x</var>⁴+<var>x</var>+1，故 0x57·0x13=0x07⊕0xAE⊕0x57=0xFE。不能用整数乘法后模 256 代替。</p><h3 id="crypto-modes-worked">4.5　同一个玩具置换下的前两块</h3><p>沿用 2024 期中的五位置换、首块 01101 和公开初值 11001，另外自选第二块 10001。CBC 先算 01101⊕11001=10100，置换输出 00011；下一块输入是 10001⊕00011=10010，得 00110。OFB 的第二步要把第一密钥流 11010 继续送入置换，得到 10110，和 10001 异或为 00111。CTR 的输入按讲解约定依次用 IV+1=11010 和 IV+2=11011，置换输出依次 10110、11110，对应密文 11011、01111。三种模式只有相同的分组原语，喂给它的状态路径不同。</p><p>复核 CBC 的第二块，先对密文 00110 用逆置换得到 10010，再异或前一密文 00011，还原 10001。复核 OFB、CTR 时不需要逆置换，只需用完全相同的序列与密文再次异或。考题说明起始计数不同，应从题面起算。</p><section class="crypto-drills">
+<h3 id="crypto-drills-4">4.6　本章习题</h3>
+<details><summary>Feistel 倒推（自编）</summary><p>已知一轮输出 (100,001)，且 <var>F</var>(100)=011，求旧左右半块。</p><p>解。旧右半是 100；旧左半是 001⊕011=010。复代 010⊕011=001。</p></details>
+<details><summary>按位域的选择（自编）</summary><p>在 AES 的约定中，计算 0x80 乘 <var>x</var> 与 0x7F 乘 <var>x</var>。</p><p>解。0x80 的旧最高位为 1，移位的低八位全零，异或 0x1B 得 0x1B。0x7F 的最高位为 0，直接左移得 0xFE。</p></details>
+</section></section><section id="authentication">
+<h2>第 5 章　消息认证和哈希</h2>
+<h3 id="crypto-lesson-5-1">5.1　消息认证码的目标</h3>
+<p>MAC 由 Gen、Mac、Vrfy 组成，加标记与验证者共享密钥。EUF-CMA 允许查询任意消息的有效标记，最后要求提交一条没查询过的新消息及有效标记；强不可伪造还关心已经查询过的消息的新标记。MAC 给完整性与认证，消息内容依然可以公开。若使用长度 t 的随机化标签，单次猜中约 2<sup>−t</sup>，q 次猜测的并集界是 q·2<sup>−t</sup>。</p>
+<p>把长消息逐块单独认证会失去顺序与整条消息身份。加入块号只限制顺序，仍可能拼接两次认证的位置相同块。加入长度可以区分长度，等长消息之间还需每次随机消息标识与块号共同进入标记；接收端也要验证标识一致和块数齐全。</p>
+<p>固定长度使用 PRF 可作 MAC。CBC-MAC 固定初值，对块迭代最终取一个分组长度的状态。固定消息长度是基础构造的定义域边界；把不同长度混在一起会使前缀与状态可被关联。作业 9 比较长度前缀和长度后缀：前缀进入链的第一步，可以区分消息编码域；后缀在已有链经过可被重用的前缀之后才参与。以抽象分组推导：得到单块消息 a 和 b 的标签 tₐ、tᵦ；把长度编码 L 当作中间块，a∥L 与 b∥L 对应状态 tₐ、tᵦ。各接第三块 x 和 x⊕tₐ⊕tᵦ，就在新一轮得到相同的置换输入；两个三块消息长度相同，末尾相同的长度编码无法分开这一碰撞。CMAC 类做法通过末块处理规则在完整块和填充块间作域分离。</p>
+<p>先加密再认证应以不同密钥处理密文及需要绑定的 nonce、上下文。接收端验证成功后解密，认证失败不将未验证数据交给应用。AEAD 还能认证不必加密的关联数据，例如协议头。课堂 2023 期中 CFB-MAC 让公开固定 IV 对应的首块值可从短输入的标签直接确定，说明将加密链的密文简单异或并不构成可信的认证设计。</p>
+<h3 id="crypto-lesson-5-2">5.2　哈希、Merkle–Damgård、HMAC</h3>
+<p>抗碰撞要找任意两个不同的同哈希消息；抗第二原像给定一个消息再找配对；抗原像只给摘要。题目问推导时要照定义里的生成方式比较，随机输出与由随机消息生成的输出可能有不同分布。输出 b 位的理想哈希下，目标命中平均约需 2<sup>b</sup> 次，任意碰撞是约 2<sup>b/2</sup> 量级，由 q(q−1)/2 个配对给出直观。</p>
+<p>Merkle–Damgård 先无歧义填充并编码消息长度，再从 IV 迭代压缩。若两条消息的最终状态相同，长度不同则最后长度块不同，最后一轮给出压缩碰撞；长度相同则并行比较两条轨迹，从末端往前找到不同输入进入同一输出的那一轮。普通迭代摘要暴露最后状态，附加公开数据仍可延展轨迹，所以不能未经证明把 H(k∥m) 当 MAC。</p>
+<p>HMAC 用内外两层和不同 ipad/opad 域标记，结构是 H((k′⊕opad)∥H((k′⊕ipad)∥m))。固定长安全 MAC 可以认证抗碰撞摘要来处理任意长消息：若新消息摘要是旧摘要，出现哈希碰撞；若是新摘要，出现内部 MAC 伪造。作业 10 的 H(k∥m) 泄漏可继续迭代的末状态，后续几块的计算量与添加块数同阶。H(m∥k) 的问题是可在公开前缀找到两个等长、完整块边界的相同内部状态，然后拼接同一密钥也从相同状态继续。对理想 n 位宽状态，寻找这种任意碰撞是生日界量级，不能把这一步当作预先指定标签的原像搜索。</p>
+<p>课件讨论的实际应用分别依赖不同性质：Merkle 树通过同路径兄弟哈希核对数据与可信根，指纹去重依赖不同对象不碰撞，密码派生要使用盐和有可调成本的专门构造，承诺还需隐藏与绑定。课件的 MD5、SHA-1、SHA-2 是哈希家族比较，SHA-3 用海绵的吸收与挤出。比较时把输出位数、压缩方式和构造类别分开；“哈希公开”解释任何人都可算摘要，安全目标是逆向或构造碰撞的困难性。</p>
+<details><summary>2023 期末第 1 题 · 两种异或派生</summary><p>固定非零 Δ，H(m)⊕H(m⊕Δ) 在 m 与 m⊕Δ 交换时值相同，故存在结构化碰撞。H(m)⊕Δ 在输出端是双射，两个输出相同恰好意味着原哈希相同。</p></details>
+<h3 id="crypto-mac-worked">5.3　长度前缀、域与验证步骤</h3><p>固定长基础 MAC 的实质是让不同输入属于约定的同一类对象。自编编码例中，设一块 4 位、用一块编码长度；一块消息 0101 的编码是 0001∥0101，两块消息 0101∥0010 的编码则是 0010∥0101∥0010。第一块已经不同，所以一个编码不可能是另一个编码的前缀。在相同长度下，分块数相同，两个完整编码成为前缀关系只可能是它们相等。长度前缀的论证需先约定长度字段宽度与允许的最大块数。</p><p>再用一个自编玩具置换验证迭代过程。取 <var>E</var>(<var>x</var>)=(<var>x</var>+3) mod 16，4 位表示；以 0 作为初始链值。两块编码 0001∥0101 依次给链值 <var>E</var>(0001)=0100、<var>E</var>(0100⊕0101)=0100，标签是末态 0100。验证端在相同长度规则下重算两步，要求完整标签一致。该小置换只有算术演练用途；证明安全的起点应当是题设中的强原语和正确的消息编码。</p><p>证明“先加密再认证”时，发送端标签覆盖接收端实际要解释的字段。用 AEAD 的视角分开三个输入：待加密数据、需要认证但可公开的关联数据、确保同密钥下加密调用唯一的 nonce。若接收端本次期待的关联数据发生变化，即使密文未变，验证仍须校验新的完整输入。</p><h3 id="crypto-hash-worked">5.4　生日项、压缩迭代与归约分类</h3><p>把摘要视为均匀独立的 8 位输出，依次计算四个不同输入时，与此前相同摘要的可能配对总数为 6，因此有碰撞的概率至多 6/256。若只检查是否命中特定的一个 8 位摘要，最多四次机会，概率至多 4/256。扩展到 <var>q</var> 次时，前者的配对数是 <var>q</var>(<var>q</var>−1)/2，后者的机会数是 <var>q</var>；这解释了两种目标的数量级不同。</p><p>压缩函数的无歧义迭代可用符号轨迹检查。设两条等长消息的块序列分别为 (<var>a</var>,<var>b</var>,<var>ℓ</var>) 与 (<var>c</var>,<var>d</var>,<var>ℓ</var>)，其中 <var>ℓ</var> 是末尾长度块。从共同初值出发，若两条链最终状态相同，最后一轮输出相同。若最后一轮的输入状态不同，马上得到压缩函数的两组不同输入。若相同，则把比较位置前移一轮；消息块序列不同，过程必能找到输入不同、输出相同的边界。若长度不同，则末尾长度块不同，最后一轮已经满足比较条件。</p><p>对“先哈希再认证”的证明，也按事件拆分。设认证接口已处理 <var>m</var><sub>1</sub>,…，新消息为 <var>m</var>′。若 <var>H</var>(<var>m</var>′) 等于某个已查询摘要，以 <var>m</var>′ 与该对应消息定义一个哈希碰撞；若从未出现过，就把新摘要和其有效标记交给固定长 MAC 的挑战者。两件事覆盖成功事件的全部情况，无需假定新旧消息本身含相同分块数。</p><section class="crypto-drills">
+<h3 id="crypto-drills-5">5.5　本章习题</h3>
+<details><summary>摘要长度与概率上界（自编）</summary><p>假设理想摘要长 16 位，对 20 个不同输入求摘要。写出任意碰撞及命中特定摘要的概率上界。</p><p>解。共有 C(20,2)=190 对相异输入，碰撞上界为 190/65536。给定目标摘要，每个样本一次机会，命中上界为 20/65536。</p></details>
+<details><summary>固定长度编码与有效域（自编）</summary><p>用 4 位长度前缀分别编码一块消息 1111 与两块消息 1111∥0000。说明为什么两码串不存在前缀关系。</p><p>解。码字是 0001∥1111 和 0010∥1111∥0000。首块 0001 与 0010 不同，所以首四位已经排除前缀。若相同长度，码字长度也相同，真前缀关系不可能出现。</p></details>
+</section></section><section id="math">
+<h2>第 6 章　数论、单向函数与困难性</h2>
+<h3 id="crypto-lesson-6-1">6.1　计算原像、硬核位与 PRG</h3>
+<p>单向性实验从均匀输入出发计算 y=f(x)，攻击者输出任意 x′ 使 f(x′)=y 就算反演成功。若 f 多对一，题目要求往往不是找最初的 x。候选例包括在参数生成正确时的 RSA 映射、模幂和其他数学问题构造；某个固定输入很容易求原像，不能直接推翻对随机实例的单向性。</p>
+<p>硬核谓词 h(x) 能由 x 高效计算，但给定 f(x) 时，预测 h(x) 的优势至多可忽略。Goldreich–Levin 把 f 扩展为 g(x,r)=(f(x),r)，硬核位取 mod 2 内积 x·r。若 f 是单向置换且已有只依赖 x 的硬核位 h(x)，均匀输入下 f(x) 仍均匀，f(x)∥h(x) 可把 n 位扩成 n+1 位。用 Goldreich–Levin 扩展时，种子是 (x,r)，输出应为 f(x)∥r∥(x·r)，由 2n 位扩成 2n+1 位。一步扩展可迭代获得更长输出；一般单向函数的输出不一定均匀，不能直接使用此处的置换证明。</p>
+<h3 id="crypto-lesson-6-2">6.2　模运算的机械步骤</h3>
+<ul>
+<li>逆元存在当且仅当 gcd(a,N)=1。用扩展欧几里得回代找 ax+Ny=1。例 5x≡1 (mod 91)，91=18·5+1，得 x≡−18≡73。</li>
+<li>CRT 设 N=∏nᵢ，Nᵢ=N/nᵢ，tᵢ=Nᵢ<sup>−1</sup> mod nᵢ，解为 ΣaᵢNᵢtᵢ mod N。模数非互素时先检验余数在公共因子上相容。</li>
+<li>模幂用平方乘。把指数写成二进制，每拍平方，遇到 1 再乘底数，逐步取模。Euler 指数化简只对单位有效；素数模有 a<sup>p−1</sup>=1（a≠0）。</li>
+<li>元素阶是最小正指数 k 使 gᵏ=1，必须整除群阶。乘法群 Z<sub>p</sub><sup>*</sup> 的阶是 p−1。使用子群时把指数空间改为子群阶 q，不能依惯例把 q 写成 p。</li>
+</ul>
+<details><summary>2023 期末第 2–3 题 · 立方根与 CRT</summary><p>p=2 (mod 3) 时 gcd(3,p−1)=1，令 d=(2p−1)/3，则 3d=1+2(p−1)。α≠0 时 α<sup>d</sup> 的三次方等于 α；α=0 单独返回 0。CRT 题给 x≡6 (mod 9)、2 (mod 7)、3 (mod 5)，以 x=6+9k 得 2k≡3 (mod 7)，k≡5，故 x=51+63t。代入模 5 得 1+3t≡3，t≡4，最后 x≡303 (mod 315)。</p></details>
+<h3 id="crypto-lesson-6-3">6.3　二次剩余与 DLog、CDH、DDH</h3>
+<p>DLog 从 g、gˣ 求 x；CDH 从 gˣ、gʸ 算 gˣʸ；DDH 判断给出的第三项是 gˣʸ 还是随机元素。求出离散对数可解 CDH，解 CDH 可做 DDH。难性蕴含方向相反，DDH 困难推出 CDH 困难。DDH 的成立还依赖所选群。</p>
+<p>对 p=2q+1、q 为奇素数，Z<sub>p</sub><sup>*</sup> 的平方映射是乘法同态，核为 ±1，像的阶 q。G={a²} 中每个元素满足 x<sup>q</sup>=1，反过来，域上的多项式 X<sup>q</sup>−1 至多有 q 个根。满乘法群中的 g<sup>q</sup>=−1 让 x、y 的奇偶从 gˣ、gʸ 的 q 次幂可见，第三项的奇偶在真实 DDH 中受它们决定，在随机世界独立。2019 期末第 4 题和旧作业文件组的证明用这个区别。</p>
+<h3 id="crypto-number-worked">6.4　逆元、平方乘、CRT 各做一遍</h3><p>自编逆元题，求 11 在模 26 下的逆。26=2·11+4，11=2·4+3，4=1·3+1。回代得 1=4−3=3·4−11=3·26−7·11，所以逆元是 −7≡19。验算 11·19=209=8·26+1。若最后一个非零余数是 2，欧几里得回代只能组合出 2，对模 26 的逆元就不存在。</p><p>平方乘自编实例算 7<sup>13</sup> mod 23。13=8+4+1，7²≡3，7⁴≡9，7⁸≡12；仅取对应的幂相乘，12·9·7≡20。可在每次乘法后取模，剩下的计算都在小代表元上。RSA 解密、ElGamal 掩码与验签均重复使用同一操作。</p><p>用 2023 期末第 3 题补算 CRT 的直接式。模数 9、7、5 两两互素，乘积 315。对应 <var>N</var><sub>i</sub> 为 35、45、63，其模对应模数的逆元依次是 8、5、2。于是取 6·35·8+2·45·5+3·63·2=2508，减去 7·315 得 303。直接验余数分别为 6、2、3；解集是 303+315ℤ。这个做法和先把两个同余联立、再代第三个所得结果一致。</p><h3 id="crypto-group-worked">6.5　在小群中说明阶、余数与困难性假设</h3><p>自编小群题取模素数 23，非零乘法群阶 22。2 的幂从 2⁰ 起依次为 1、2、4、8、16、9、18、13、3、6、12，到 2¹¹≡1。11 是素数且 2≠1，所以 ord(2)=11。这些是阶为 11 的二次剩余子群全部元素。指数按 11 取余，群元素的乘法按 23 取余，这两个模数不能混用。</p><p>取 <var>g</var>=2，在同一群内能列出 <var>g</var>⁰,…,<var>g</var>¹⁰，所以纸笔样例可枚举离散对数；真实安全命题处理的是随安全参数扩大而生成的群。三个假设可按信息量读：DLog 还原指数，CDH 只输出两指数乘积对应的群元素，DDH 只给真假判断。若已知可高效解 DLog，则先取一个指数并对另一公值做幂即可解 CDH；若可解 CDH，就与候选第三项比较。表达困难性时把箭头反向，不把小样例中的可算性当一般证明。</p><section class="crypto-drills">
+<h3 id="crypto-drills-6">6.6　本章习题</h3>
+<details><summary>逆元是否存在（自编）</summary><p>判断 6 在模 14 下是否有逆元，再算 9 在模 14 下的逆。</p><p>解。gcd(6,14)=2，故没有逆元。9·11=99≡1 mod 14，所以 9 的逆是 11；用扩展欧几里得也可回代得到 −3。</p></details>
+<details><summary>合并两个同余（自编）</summary><p>求 <var>x</var>≡2 mod 5 且 <var>x</var>≡3 mod 7 的所有整数解。</p><p>解。写 <var>x</var>=2+5<var>k</var>，代入第二式得 5<var>k</var>≡1。5 在模 7 的逆是 3，所以 <var>k</var>≡3。于是 <var>x</var>≡17 mod 35。</p></details>
+</section></section><section id="public-key">
+<h2>第 7 章　密钥交换与公钥加密</h2>
+<h3 id="crypto-lesson-7-1">7.1　从 KDC 到 Diffie–Hellman</h3>
+<p>对称密钥分发中心把两两预先共享改成每个实体和中心有一把长期密钥，再分发会话密钥。中心需要可用且受信，票据必须绑定对端、用途和时效。DH 中互换 A=gᵃ、B=gᵇ，分别算 Bᵃ=Aᵇ=gᵃᵇ。没有端点认证的 DH 只针对被动监听；若要抵御插入对话的主动参与者，要用签名、证书或已共享密钥认证握手记录。</p>
+<p>2019 期末第 1 题的 p=17、g=5、a=3 给 q=16、A=125 mod 17=6，收到 B=10 后算 10²≡15、10³≡14。试题设在满群，求阶与现代协议选安全子群是两个问题。</p>
+<h3 id="crypto-lesson-7-2">7.2　ElGamal 与混合加密</h3>
+<p>令 h=gˣ，随机 y，密文 (gʸ,hʸ·m)，用 c₂/(c₁ˣ) 还原。证明 CPA 时把 hʸ 换成独立均匀的群元素，乘未知消息后的分布仍均匀。乘法必须属于同一群。旧作业的改造用模 p 加法替代群乘法，掩码与消息混合后不再封闭，是否还在子群成为区分信息。</p>
+<p>2019 期末第 2 题以“是否是 DH 配对”编码 1 比特。解密计算 c₁ˣ 并与 c₂ 比较。消息 1 总能通过；随机生成的消息 0 有 1/q 碰巧相等。两套输出分布正好是 DDH 的两种挑战分布。第 5 题用穷举界证明短密文不可行：若可枚举集合只有 poly(n) 个元素，两个消息的正确解密支撑分开，多次公开加密候选消息就会让新样本与已知样本匹配的概率不可忽略。</p>
+<p>公开密钥分发解决的是谁可以加密。若加密完全确定，观察者也可用公钥重算两个候选，短消息尤其容易暴露。重新随机化则将同一消息映到不同的合法密文。实际系统的大部分数据由会话密钥处理，公钥封装的长度和对称负载的长度分开计算。</p>
+<p>混合加密用 KEM 产生会话密钥 k 及封装 c₁，再由 DEM 加密真实消息生成 c₂。解密先解封装得到 k，再验证和解密负载。作证明通常先把封装的共享密钥替换成独立随机值，再用对称部分的安全性替换负载。公钥算法的随机性和对称算法的 nonce 各有职责。</p>
+<details><summary>两套期末中的 ElGamal 手算与变形</summary><p>2019 第 1 题给 p=19、g=3、x=5，h=15，y=7 且 m=3 时，gʸ=2、hʸ·m≡1。密文 (5,6) 的掩码 5⁵≡9，9 的逆元为 17，故明文为 6·17≡7。</p><p>2023 第 5 题考查群运算可塑性。给两分量分别乘 gʳ、hʳ相当于把随机数 y 改为 y+r，保持消息；在倒数密文的消息因子上补一枚 g 会把 g<sup>a</sup> 变成 g<sup>1−a</sup>。若题目要求新密文与旧密文不同，可检查第一分量并选择不同的再随机化参数。性质是方案代数结构的结果，不能用 CPA 安全推断密文不可修改。</p></details>
+<h3 id="crypto-lesson-7-3">7.3　RSA 的钥匙、正确性与填充</h3>
+<p>选择不同奇素数 p,q，N=pq，φ(N)=(p−1)(q−1)，选与 φ(N) 互素的 e 并求 d=e<sup>−1</sup>。m∈Z<sub>N</sub><sup>*</sup> 时 Euler 定理即可证明还原。若消息允许所有模 N 余数，分别在模 p、模 q 上讨论 m 为零和 m 非零，再由 CRT 合并。题目给 e=2 时，φ(N) 为偶数，e 无逆元；平方映射还会合并 m 和 −m。</p>
+<p>教科书形式 c=mᵉ 是确定性的，可公开重算候选；还具有乘法代数结构。不能把来源于随机输入的反演困难直接等同于公钥加密的语义安全。复习材料中 RSA 假设、分解 N 的能力、随机化填充及混合封装分别对应不同层次。RSA-OAEP 是带随机化和格式检查的公开标准构造，不等同于在消息后随意拼几个随机比特。</p>
+<p>旧公钥作业的手算给 gcd(589,722)=19，N=77 时 φ(N)=60，e=31 的逆仍为 31。最低位谓词题要区分“对随机实例预测位有优势”与“可访问始终正确的位谓词”两种前提，再给相应归约。</p>
+<details id="crypto-audit-protocols">
+<summary>HIT 资料中的协议专题</summary>
+<p>协议题先写每一轮的参与方、可见消息、状态及信任假设。被动观察、主动改动和参与方偏离规则需要分开讨论。三次传递的正确性依赖两把锁的操作可交换：去除第一把锁后剩下第二把锁，最后由持钥者唯一解开。仅有这条等式无法证明对端身份。互锁协议把密文分段交付，约束替换消息的时机；安全分析还须明确消息格式和交付假设。</p>
+<p>盲签名让签名者授权而不读待签消息；环签名验证签名者属于某组而隐藏其身份；有开封管理者的群签名需要额外的追责模型。身份加密可由标识推导加密用参数，但持有主密钥的发钥方能够为该身份派生私钥，信任边界与公钥证书体系不同。</p>
+<p>Shamir 门限分享令秘密为有限域多项式常数项。过 t−1 次的随机多项式，t 点能插值，少于 t 点时每个候选秘密的相容多项式数量相同。模 17 下若规定 2 份恢复，秘密 5、斜率 3 产生 (1,8)、(2,11)，在 0 点插值得 2·8−11=5。门限解密使用份额计算局部结果再组合，和先把完整私钥还原到同一台机器的信任条件不同。</p>
+<p>承诺分为提交和开启，隐藏性约束接收者在开启前的认知，绑定性约束提交者事后改口。基于哈希承诺时，抗碰撞支撑绑定，隐藏还要分析随机盐及消息分布。零知识的完备性、健全性和可模拟性分别回答真命题能证明、假命题难混过、验证记录能否不靠见证生成。课件的汉密尔顿环例题中，先承诺随机重标号的图，再按挑战打开同构或只打开环，二者可信的理由分别来自图结构与承诺绑定。</p>
+<p>一取二的不经意传输要求接收方只得到所选消息，发送方不知道选择。安全多方计算明确仍会公开函数输出，隐私目标是把额外泄露限制在由自己输入和输出可推知的信息。若各方把输入拆成模 q 的加法份额，分别加总后再合并，可恢复总和而无需公示各项；加入比较或乘法时须另设协议。加同态加密允许直接组合密文得到明文和，和“能在密文上任意计算”的全同态要求不同。</p>
+<p>端到端投票可验证投出、记入、计数三个环节，仍须单独设计选票隐私和抗胁迫性。课件的 ThreeBallot 用三张分票的每行标记数编码选项，用作分离凭单核对与单票隐私的例子。BB84 的随机测量基公开后只保留基一致的数据，再抽样估计误码并做纠错、隐私放大；经典通信仍须认证。</p>
+</details><h3 id="crypto-dh-elgamal-worked">7.4　同一小群里的密钥协商和加解密</h3><p>沿用自编群 <var>p</var>=23、<var>q</var>=11、<var>g</var>=2。双方留在各自本地的指数是 <var>a</var>=3、<var>b</var>=7，公开值 <var>A</var>=8、<var>B</var>=13。第一方算 13³≡12；第二方算 8⁷≡12，因为两方所得都是 2²¹=2¹⁰（指数模 11）。应把公开值、私有指数、共享群元素分开记录。正确性来自同一个指数表达式；端点身份和会话绑定则要另有认证条件。</p><p>用同一小群写 ElGamal 自编手算。私钥 <var>x</var>=3，公钥 <var>h</var>=8，明文取群元素 9，随机指数取 4。首分量 2⁴=16，掩码 8⁴≡2，余下分量为 9·2≡18，所以密文是 (16,18)。接收端算 16³≡2，2 的逆是 12，恢复 18·12≡9。两边掩码相同正是上一步 DH 等式，只是角色换成了固定接收方与每次新取随机数的发送方。</p><p>CPA 论证先区分这个算术正确性结论。DDH 混合把真实掩码 <var>g</var><sup>xy</sup> 换成独立的均匀群元素。对任意固定 <var>m</var>，左乘 <var>m</var> 是群上的双射，因此第二分量的条件分布保持均匀，和挑战取了哪个消息无关。这个步骤依赖消息和掩码确实取在同一个群中。</p><h3 id="crypto-rsa-worked">7.5　RSA 对非单位消息也正确</h3><p>自编纸笔参数 <var>p</var>=5、<var>q</var>=11、<var>N</var>=55，φ(<var>N</var>)=40；取 <var>e</var>=3，<var>d</var>=27，因为 3·27=1+2·40。取非单位消息 <var>m</var>=15，计算 <var>c</var>=15³ mod 55=20。解密若直接对模 55 引用 Euler 定理会漏掉 gcd(15,55)=5，因此分别检查两素数模：</p><ol><li>模 5 时 <var>m</var> 与 <var>c</var> 都是 0，解密后仍为 0。</li><li>模 11 时 <var>c</var>≡9，故 9²≡4、9⁴≡5，9²⁷≡9⁷≡5·4·9≡4，即 15 的余数。</li><li>由 CRT，0 mod 5 且 4 mod 11 的模 55 唯一代表元是 15。</li></ol><p>一般证明上，若 <var>m</var> 在某个素数模下非零，用 <var>ed</var>≡1 mod(<var>p</var>−1) 或 mod(<var>q</var>−1)；若在该模下为零，幂同样为零。两边都核对后才用 CRT 合并。这里的小参数和教材公式用于理解正确性，不是实践参数或安全填充建议。</p><section class="crypto-drills">
+<h3 id="crypto-drills-7">7.6　本章习题</h3>
+<details><summary>换用另一指数的 DH 手算（自编）</summary><p>在同一模 23 的 11 阶群中取 <var>a</var>=2、<var>b</var>=5，求两方公开值和共享元素。</p><p>解。公开值为 2²=4、2⁵≡9。两边共享值都是 2¹⁰≡12，直接核对 9²≡12、4⁵≡12。</p></details>
+<details><summary>RSA 指数与逆元条件（自编）</summary><p>仍取 <var>N</var>=55。比较公开指数 5 和 7，各自是否满足本章选择条件？对允许的指数求 <var>d</var>。</p><p>解。φ(55)=40。5 与 40 的最大公因数为 5，不能求逆；7 与 40 互素，7·23=161≡1 mod 40，故可取 <var>d</var>=23。</p></details>
+</section></section><section id="signatures">
+<h2>第 8 章　数字签名</h2>
+<h3 id="crypto-lesson-8-1">8.1　签名的实验和域绑定</h3>
+<p>Gen 产生 (pk,sk)，Sign 用私钥，Vrfy 用公钥。EUF-CMA 的新鲜性针对整条消息。把消息拆成许多片段签名，就必须绑定份次、位置和整条消息身份，否则即使每个片段都合法也可能组成从未签过的新消息。若用抗碰撞哈希签摘要，分析沿用“碰撞或伪造”的拆分。</p>
+<p>教科书 RSA 签名 σ=mᵈ，验 σᵉ=m；乘积保持验证关系，普通签名的不可伪造目标因此要求设计合适的编码。2019 期末取 N=299、e=7，5⁷≡86，故 σ=5 对 m=5 不合格。已知 (m,σ)=(2,141) 后，两者平方取模得到 (4,147)，是题设结构要求的另一对。</p>
+<p>Lamport 一次性签名公布每个位置两份秘密的单向像。签 m 时只揭示各位置对应那份原像。一份新的消息必有位置翻转，成功伪造需要为该位的另一份公开像找原像；归约猜中这个位置及未揭示位的概率至多损失一个多项式因子。多签几条消息后，两个分支可能都公开，因此称一次性。</p>
+<p>离散对数型签名把一次承诺、由消息与承诺产生的挑战、线性响应结合，验证者通过群等式检查。以 Schnorr 记号为例，R=gʳ，c=H(R,m)，s=r+cx，核对 gˢ=R·hᶜ。相同 r 对两个不同挑战给两个线性方程，说明每次 nonce 的生成和保密也是安全条件。签名认证消息，密钥身份由证书或明确的信任关系建立。</p>
+<details><summary>2023 期末第 6 题 · 三种签名组合</summary><p>同一消息由两把钥匙各签一次，OR 验证在两组都安全时可以归约：嵌入随机一把公钥，若伪造落到那一支，新鲜消息就构成对应的基础伪造，至少损失常数概率。分半签名的两个片段可来自不同已签消息，整条消息缺少绑定。随机掩码的构造分开签 r 与 m⊕r；一次查询内交换两个签名分量只会得到原消息。两次独立查询给出已签的随机串 r₀、r₁，将其组合可验证消息 r₀⊕r₁；若没有碰到已经查询的消息，即得到一条新消息的有效签名。</p></details>
+<p>旧公钥作业还比较“丢弃固定两位”和“隐匿常数长度排列”。当修改后的验证等同于存在一个正确补全，归约随机补全一次，分别损失 1/4 或 1/c!；这些是常数。长度随安全参数增长时，就须重新计算成功概率。</p>
+<h3 id="crypto-signature-worked">8.2　验证等式与安全目标各自检查</h3><p>延用自编小整数 <var>N</var>=55、<var>e</var>=3、<var>d</var>=27，仅对编码代表元 2 演算教材等式。签名值 σ=2²⁷ mod 55=18，验算 18³ mod 55=2，故对代表元 2 验证通过。同一 σ 放到代表元 3 上，验方仍算出 2，结果不匹配。写出这个等式只完成了正确性检查；真正的签名定义还要求在允许签名查询后，不能有效地产出从未查询过的整条消息的有效签名。题目不给编码约定时，不能把比特串随意当同一个整数。</p><p>基于群的另一个自编等式取 <var>p</var>=23、<var>q</var>=11、<var>g</var>=2、<var>x</var>=3，公开 <var>h</var>=8；令 <var>r</var>=4、<var>R</var>=16，假设本次挑战 <var>c</var>=5，则 <var>s</var>=4+5·3≡8 mod 11。验方的左式 2⁸≡3，右式 <var>R</var>·<var>h</var><sup>c</sup>≡16·16≡3。机制的验签过程把挑战与承诺及消息一起计算；手算时直接给定 <var>c</var> 只测试代数关系。</p><h3 id="crypto-lamport-worked">8.3　三位一次性签名的可见信息</h3><p>自编三位例。每个位置各有两份独立秘密 <var>x</var><sub>i,0</sub>、<var>x</var><sub>i,1</sub>，公开的是对应函数像 <var>y</var><sub>i,0</sub>、<var>y</var><sub>i,1</sub>。签 101 时只公开 (<var>x</var><sub>1,1</sub>,<var>x</var><sub>2,0</sub>,<var>x</var><sub>3,1</sub>)。验方分别计算三次函数值，与 (<var>y</var><sub>1,1</sub>,<var>y</var><sub>2,0</sub>,<var>y</var><sub>3,1</sub>) 对照，按位置全部相符才接受。对另一条消息 111，匹配条件必涉及第 2 位的另一公开像，而该像的原像并未在这次签名中给出。</p><p>把这个观察改成证明，需要在随机位置和随机分支放入单向函数挑战。若挑战分支恰好不被那唯一一次签名问到，能照常完成答复；若新消息恰在该位选择那个分支，其有效分量就是某个满足公开像的原像。随机猜测最多损失一个与消息位数线性相关的因子，因此基于单向性的归约有效。签名目标只要求找到一个可过验证的原像，未必是密钥生成时抽得的那一个。</p><section class="crypto-drills">
+<h3 id="crypto-drills-8">8.4　本章习题</h3>
+<details><summary>按群等式核对一次签名（自编）</summary><p>取本章小群、公钥 <var>h</var>=8，令 <var>R</var>=16、<var>c</var>=1。若仍用 <var>r</var>=4，求响应并分别计算等式两边。</p><p>解。<var>s</var>=4+3=7 mod 11。左边 2⁷≡13，右边 16·8≡13 mod 23，关系成立。</p></details>
+<details><summary>一次性签名中哪些位置需要新原像（自编）</summary><p>仅签过消息 1010。若新消息分别为 1000、0101，在哪些位置会验证此前未揭示的分支？</p><p>解。1000 仅第 3 位从 1 改为 0；0101 与原消息的四位都相反，四个位置均换了验证分支。只需其中一个原像难求就可用于证明，但归约要说明如何猜中对应位置及分支。</p></details>
+</section></section></section><section aria-label="题目" class="problem-book" data-review-panel="questions" id="questions"><section id="exams">
+<h2>作业与历年题复盘</h2>
+</section><nav aria-label="题库阅读顺序" class="crypto-mode-nav review-mode-tabs"><a data-review-route="" href="#crypto-years">按年份</a><a data-review-route="" href="#crypto-topics">按知识点</a></nav><section aria-label="按年份" data-review-label="按年份" data-review-mode="" id="crypto-years"><section id="crypto-audit-papers">
+<h3>历年试卷</h3>
+<details class="crypto-paper" data-review-label="2025 年期中" id="crypto-audit-2025-mid" open="">
+<summary>2025 年期中</summary>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q1" open=""><summary>Q1　准则与一次一密</summary><p class="crypto-prompt"><strong>题意。</strong>解释 Kerckhoffs 准则；举一个完美保密方案并说明实用中的密钥负担。</p><div class="crypto-answer"><p><strong>解。</strong>算法公开、密钥保密。OTP 的密钥均匀、独立、与消息等长且只用一次；实际负担是密钥分发、保存与规模。这里问准则与完美保密代价。2024 Q1 给具体乘法构造，要检查条件分布和正确性。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q2" open=""><summary>Q2　五个可忽略量判断</summary><p class="crypto-prompt"><strong>题意。</strong>判断 (log n)^(−log n)、固定 c 的 1/C(n,c)、在 n 是 3 的倍数时递归到 n/3 的 f(n)、g+h 和 g/h；对第三式，非 3 的倍数用 3⁻ⁿ 作为基例，g、h 均可忽略。</p><div class="crypto-answer"><p><strong>解。</strong>一定可忽略的结论为是、否、否、是、否。第一项等于 <code>n^(−log log n)</code>（统一对数底），第二项固定 c 时为 <code>Θ(n⁻ᶜ)</code>。递归项沿 n=3ʲ 一直归到 f(1)=1/3。和仍可忽略；商可令 g=h 得 1。相比 2024 的显式函数，此题还考递归子序列和闭包性质。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q3" open=""><summary>Q3　四种 PRG 变形</summary><p class="crypto-prompt"><strong>题意。</strong>比较拼接独立种子尾位、输出和填充种子异或、将重量约半的种子统一映为零、对均匀种子整体取反。</p><div class="crypto-answer"><p><strong>解。</strong>四种 PRG 变形依次是、否、否、是。前 n−1 位生成伪随机，拼上独立的一位仍伪随机。输出与输入异或可能消去底层已包含的输入位。把所有近一半为 1 的种子映射为全零，其质量是 Θ(1/√n)，足以改变输出分布。最后按位取反种子只是置换均匀种子空间。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q4" open=""><summary>Q4　两种 PRF 复合</summary><p class="crypto-prompt"><strong>题意。</strong>判断 F(k,x)∥F(k,反码 x) 与 F(k,G(x)) 是否一定为 PRF。</p><div class="crypto-answer"><p><strong>解。</strong>两问均不一定。F(x)∥F(反码 x) 与反码输入交换时两半镜像，真随机函数没有这种确定约束。F(G(x)) 重现 2024 的非单射反例，但 2024 另明确问了“G 单射时为何成立”。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q5" open=""><summary>Q5　给 PRF 输出异或输入</summary><p class="crypto-prompt"><strong>题意。</strong>证明等长的 F(k,x)⊕x 在 F 为 PRF 时仍满足 PRF 定义。</p><div class="crypto-answer"><p><strong>解。</strong>对每个输入，<code>F(k,x)⊕x</code> 只将对应均匀输出作一个确定双射，且保持重复查询的一致性。替换 F 为随机函数后，两种函数分布完全相同，可用一次黑盒转换归约。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2025-mid-q6" open=""><summary>Q6　末块仅混合一位的模式</summary><p class="crypto-prompt"><strong>题意。</strong>题图的最后消息段长为一个分组减一位，置换输入附接前块状态的一位。判断 CPA 安全性并解释有限的末块输出支持集。</p><div class="crypto-answer"><p><strong>解。</strong>图中末块只取前一密文块的一位补到原末段，没有像标准 CBC 那样整块异或。对固定末段只有两个可能的置换输入，因此末块输出支持集很小，不同末段对应的支持集在置换假设下相互分离。若补位在独立观察中均匀，q 次观察后还未看到另一个输出的概率按图中计算为 2^(1−q)；再乘挑战为指定类别和命中未见输出的两个 1/2，整体获胜率为 <code>1−2^(−q−1)</code>。这是课程讲解采用的理想假设。若补位分布或独立性变化，不能机械沿用该概率。与 2024 Q4 常规模式逐块代入不同，本题识别的是修改结构依赖的随机位数量。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　Solution for Midterm 2025.pdf · 六题及与 2024 的区别</p></details><details class="crypto-paper" data-review-label="2024 年期中" id="crypto-audit-2024-mid">
+<summary>2024 年期中</summary>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2024-mid-q1" open=""><summary>Q1　模 4 乘法的完美保密性</summary><p class="crypto-prompt"><strong>题意。</strong>消息、密钥均取 {1,2,3}，密钥均匀，密文为 mk mod 4。检查正确性与密文条件分布。</p><div class="crypto-answer"><p><strong>解。</strong>m,k∈{1,2,3} 且相乘模 4。只有 m=k=2 能产生 0，所以保密性失败。k=2 还使 m=1 和 3 都映射为 2，构造也不符合确定解密的正确性要求。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2024-mid-q2" open=""><summary>Q2　五种衰减速度</summary><p class="crypto-prompt"><strong>题意。</strong>依次判断 2^(−λ/2)、2^(−log₂ λ²)、λ^(−log λ)、λ⁻²、2^(−(log₂ λ)²)。</p><div class="crypto-answer"><p><strong>解。</strong>按原题为是、否、是、否、是。<code>2^(−log₂ λ²)=λ⁻²</code> 与 <code>λ⁻²</code> 都只衰减为一个固定幂；<code>λ^(−log λ)</code>、<code>2^(−(log₂ λ)²)</code> 最终快于任意固定倒数幂。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2024-mid-q3" open=""><summary>Q3　PRG 作 PRF 输入</summary><p class="crypto-prompt"><strong>题意。</strong>F 接收 2λ 位，G 把 λ 位扩为 2λ 位。判断 F(k,G(x)) 一定安全与否，再证明附加 G 为单射时的结论。</p><div class="crypto-answer"><p><strong>解。</strong>G 对均匀随机种子伪随机，不保证单射。改写有限个固定种子的输出至相同值，只以可忽略概率影响随机种子试验，却给定输入对出现确定的相关性。若 G 单射，随机函数在不同 G(x) 上的输出独立，复合仍是真正随机函数分布。题解的一处优势式为 <code>1−2⁻²λ</code>，应保持减号。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2024-mid-q4" open=""><summary>Q4　四种分组模式的逐块计算</summary><p class="crypto-prompt"><strong>题意。</strong>对 01101、11011、11010、00110 用五位置换 e(b₁b₂b₃b₄b₅)=b₂b₅b₄b₁b₃ 计算 ECB、CBC、OFB、CTR。公开初值为 11001，按参考讲解的计数规则。</p><div class="crypto-answer"><p><strong>解。</strong>按 5 位轮 <code>E(b₁b₂b₃b₄b₅)=b₂b₅b₄b₁b₃</code> 对题给四块计算如下。IV=11001。CBC、OFB、CTR 表以 IV 作为公开元数据，不把它计入四个数据块。CTR 使用原讲解的计数器先递增口径。</p><div aria-label="2024 年 Q4 分组密码计算结果" class="table-wrap" role="region" tabindex="0"><table>
+<thead><tr><th scope="col">模式</th><th scope="col">四块数据密文</th></tr></thead>
+<tbody>
+<tr><th scope="row">ECB</th><td><code>11001 11110 10110 00101</code></td></tr>
+<tr><th scope="row">CBC</th><td><code>00011 10010 10000 00111</code></td></tr>
+<tr><th scope="row">OFB</th><td><code>10111 01101 11101 01011</code></td></tr>
+<tr><th scope="row">CTR</th><td><code>11011 00101 01001 11101</code></td></tr>
+</tbody>
+</table></div><p>CBC 第 3 个数据块的轮输入为 01000，置换后 10000，讲解同一行有一处 10001 的笔误；该页最后结果串及下一步输入使用正确的 10000。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2024-mid-q5" open=""><summary>Q5　同一密钥连续加密两次</summary><p class="crypto-prompt"><strong>题意。</strong>给定复合算法 E(k,E(k,m))，给出仅 EAV 安全时的反例，再证明基础方案 CPA 安全且输入域兼容时的结论。</p><div class="crypto-answer"><p><strong>解。</strong>同钥双重应用 OTP 式确定掩码会抵消，故单次 EAV 安全并不保证复合安全。若原方案 CPA 安全且两层的输入域兼容，把内层作为挑战密文，外层用同钥的允许加密接口处理，能精确模拟双层加密；其他查询也连续两次调用。关键是原 CPA 实验允许额外同钥加密。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　2024-Mid-Solution.pdf · 含题干的讲解课件</p></details><details class="crypto-paper" data-review-label="2023 年期末" id="crypto-audit-2023-final">
+<summary>2023 年期末</summary>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q1" open=""><summary>Q1　两种哈希变换的抗碰撞性</summary><p class="crypto-prompt"><strong>题意。</strong>已知 H 抗碰撞；分别判断 H(m)⊕H(m⊕Δ) 和 H(m)⊕Δ，Δ 为相应空间中的固定非零串。</p><div class="crypto-answer"><p><strong>解。</strong>固定非零 Δ，<code>H(m)⊕H(m⊕Δ)</code> 对 m 与 m⊕Δ 完全对称，故不抗碰撞。只对输出异或固定 Δ 是双射，抗碰撞性保留。见 <a href="#authentication">哈希派生</a>。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q2" open=""><summary>Q2　在特定素数模下开三次方</summary><p class="crypto-prompt"><strong>题意。</strong>p 是满足 p≡2 mod 3 的素数。给定 α，说明如何在模 p 下找其三次根并验证唯一性。</p><div class="crypto-answer"><p><strong>解。</strong>正式卷提示是 xᵖ⁻¹≡1，不直接给根的指数。p≡2 mod 3 时，d=(2p−1)/3 为整数，且 3d=2(p−1)+1。因此输出 αᵈ，再立方即 α；立方在非零群上是双射。Word 嵌入旧图已写出这个 d，复习时从正式提示自行推出。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q3" open=""><summary>Q3　用 CRT 求人数</summary><p class="crypto-prompt"><strong>题意。</strong>按每组 9、7、5 人分组分别余 6、2、3，求最小正人数。</p><div class="crypto-answer"><p><strong>解。</strong>令 x≡6 mod 9、2 mod 7、3 mod 5。先令 x=6+9k，代入 mod 7 得 k≡5；于是 x=51+63t。代入 mod 5 得 t≡4，故 x≡303 mod 315，最小正整数 303。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q4" open=""><summary>Q4　RSA 指数 2 的可行性</summary><p class="crypto-prompt"><strong>题意。</strong>常规 RSA 的公开指数是否可以取 2？用密钥生成条件和映射正确性解释。</p><div class="crypto-answer"><p><strong>解。</strong>正式卷问常规 RSA 能否取 e=2，而旧图把它表述成安全性影响。标准 RSA 的 p、q 是不同的大奇素数，φ(N) 或 λ(N) 为偶数，e=2 无所需逆元。平方也不是该单位群上的双射。先指出密钥不符合定义，不把它当作正常 RSA 再讨论安全水平。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q5" open=""><summary>Q5　ElGamal 的代数变形</summary><p class="crypto-prompt"><strong>题意。</strong>已知两分量密文对应群消息 gᵃ，a 为一位。讨论能否形成另一个合法密文，分别对应同一位与相反位；区分保持消息和改变消息。</p><div class="crypto-answer"><p><strong>解。</strong>考查 ElGamal 的代数性质。对任意两对合法密文，其分量乘积是明文乘积的加密，随机指数相加；分量取逆对应求逆。乘上独立随机化的单位明文对可改变随机指数而保持 gᵃ；映射 u↦g·u⁻¹ 则在 u∈{1,g} 上交换 g⁰ 和 g¹。这两个性质解释 a⊕b=0 或 1 在代数层面对应的变形，须与可独立解密的正式协议场景区分。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-final-q6" open=""><summary>Q6　两把钥匙的三种签名组合</summary><p class="crypto-prompt"><strong>题意。</strong>比较同时签同一完整消息而任一通过、分别签左右半段、分别签随机掩码和掩盖后的字符串。逐一判断整条消息的不可伪造性。</p><div class="crypto-answer"><p><strong>解。</strong>① 两把独立密钥都签同一条完整消息，任一验过即可。对成功伪造均衡地猜测哪一个验证分支有效，至少以其一半概率可归约到基础方案。② 左、右半分别签，标签没有绑定所属完整消息和半块组合。复核域长度时假定每个半块可按规定编码进基础消息空间。③ 第三种验签只检查 r 和 m⊕r 两个同一密钥下的签名。对已验证的任意签名输入 u、v，验证关系把它们解释为 r=v、m=u⊕v，缺少“二者来自同一签名调用”的约束。Word 解答最后一题输出的三元组记号不完整，不能把交换两个分量直接当作新消息，因为 XOR 具有交换律。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　2023-Final.pdf、2023-Final-Solution.docx · 六题对照及勘误</p></details><details class="crypto-paper" data-review-label="2023 年期中" id="crypto-audit-2023-mid">
+<summary>2023 年期中</summary>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2023-mid-q1" open=""><summary>Q1　移位密钥空间扩容</summary><p class="crypto-prompt"><strong>题意。</strong>在 26 字母移位中均匀抽取 0–30，判断是否完美保密；再给一种非均匀的密钥抽样，使有效移位均匀。</p><div class="crypto-answer"><p><strong>解。</strong>0–30 均匀抽密钥，余数 0–4 各出现两次，其余一次。因此固定密文与两个不同明文可能分别对应 2/31 和 1/31。将每个余数的总权重设成 1/26。例如 0–4 的两份密钥各取 1/52，其他余数各对应的唯一密钥取 1/26，即恢复完美保密。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-mid-q2" open=""><summary>Q2　五类函数的可忽略性</summary><p class="crypto-prompt"><strong>题意。</strong>判断 2^(−√log n)、n^(−log log log n)、n!/nⁿ、g(n)ⁿ 和 g(h(n))。第四项 g 不可忽略且取值在 (0,1)，第五项 g、h 符合题面给出的正可忽略前提。</p><div class="crypto-answer"><p><strong>解。</strong>依次为否、是、是、否、否。第一小问的指数仅为 √log n，不能压过对数本身。第二小问的 <code>log log log n</code> 最终超过任意固定常数。第三小问 Stirling 给 <code>n!/nⁿ∼√(2πn)e⁻ⁿ</code>。第四取 <code>g(n)=n/(n+1)</code>，其 n 次幂极限是 e⁻¹，解答写成 1 仍不影响“不可忽略”的结论。第五外层 g 只受无穷远的条件约束，内层 h(n) 却趋 0；若 g 仅定义在自然数上，复合先要解决定义域。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-mid-q3" open=""><summary>Q3　对 PRG 的后半输出再扩展</summary><p class="crypto-prompt"><strong>题意。</strong>G 将 n 位扩为 2n 位。把 G(s) 拆前半、后半，再用后半作为 G 的种子，判断新构造 G′ 是否为 PRG。</p><div class="crypto-answer"><p><strong>解。</strong>把 2n 位 G(s) 的两半一次换成独立 U、V；输出受到后处理 <code>(u,v)↦u∥G(v)</code>，仍不可区分。随后把 <code>G(V)</code> 换成 2n 位均匀串，与独立 U 拼接得到 3n 位均匀串。两次更换各付一次 PRG 优势。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-mid-q4" open=""><summary>Q4　附加密钥末位后的 CPA 定义</summary><p class="crypto-prompt"><strong>题意。</strong>给定无状态 CPA 方案，把固定密钥的最低位附在每条密文后。判断变体是否仍满足 CPA，并说明同钥查询如何进入归约。</p><div class="crypto-answer"><p><strong>解。</strong>在有常规同钥加密接口、调用独立随机且无隐式状态的 CPA 模型中，追加固定一位密钥泄漏仍保持 CPA 安全。证明不能只猜一位就结束。固定密钥 K 和猜测位 r，用两轮独立试验，将一轮真实挑战和一轮可由加密接口生成且答案已知的校准相结合。若单轮正确率为 p，两轮正确性一致的概率为 <code>p²+(1−p)²=1/2+2(p−1/2)²</code>。要先固定 K 与 r 再乘概率，最后求平均。正确猜测概率 1/2，平方平均不小于平均的平方，因此不会被错误猜测的负偏差抵消。此结论针对这个实验和常数泄漏，不能直接推广到任意泄漏模型。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2023-mid-q5" open=""><summary>Q5　从 CFB 分组组合出消息标签</summary><p class="crypto-prompt"><strong>题意。</strong>给定固定公开 IV，变体先计算 CFB 各输出块，再异或成消息标签。评价这个抽象构造能否实现整条消息的认证。</p><div class="crypto-answer"><p><strong>解。</strong>固定公开 IV，单块 CFB-MAC 把一个固定掩码与该块相加，故单块输入与标签之间只有已知的 XOR 关系，掩码不再受独立认证算法保护。两块时 <code>T=y₁⊕Eₖ(y₁)⊕x₂</code>。若首块状态等于 IV，后两项中的函数值恰是先前已知的固定状态值，于是 <code>T=IV⊕Eₖ(IV)⊕x₂</code>。因 x₂ 在二进制向量空间任意取值，标签可落在任何 64 位结果。题目是在特意定义的抽象课堂结构中分析认证失败，不能把它当成对具有独立认证算法的 CFB 加密的结论。原试卷最后一页为空白，不另有 Q6。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　2023-Mid.pdf、2023-Mid-Solution (1).pdf · 五题与参考解答</p></details><details class="crypto-paper" data-review-label="2019 年期末" id="crypto-audit-2019">
+<summary>2019 年期末</summary>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2019-q1" open=""><summary>Q1　模逆、DH、ElGamal、RSA 验签</summary><p class="crypto-prompt"><strong>题意。</strong>依次求 5 在模 91 下的逆；在 p=17、g=5、私有指数 3、对方公开值 10 时求群阶、公值、共享量；在 p=19、g=3、x=5 下求公值，用 y=7 加密 3 并解密 (5,6)；最后用 N=299、e=7 核验给定的小整数签名关系。</p><div class="crypto-answer"><p>数论、密钥交换与验签。</p><p><strong>解。</strong>5×73=4×91+1，逆元 73。DH 中 q=16，5³ mod 17=6，10³ mod 17=14。ElGamal 中 h=3⁵ mod 19=15，第一分量 3⁷≡2，第二分量 15⁷×3≡1，故密文 (2,1)。对 (5,6)，5⁵≡9，9⁻¹≡17，6×17≡7。RSA 的 5⁷ mod 299=86，σ=5 对 m=5 不成立；乘积关系的题内数值见 <a href="#signatures">RSA 验签与签名代数</a>。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2019-q2" open=""><summary>Q2　用两种 DDH 分布编码一个比特</summary><p class="crypto-prompt"><strong>题意。</strong>公钥带群和 h=gˣ。比特 0 对应独立均匀指数的 (gʸ,gᶻ)，比特 1 对应 (gʸ,hʸ)。写出密钥生成与解密，计算允许的正确性误差，并解释 DDH 归约。</p><div class="crypto-answer"><p>一位加密与 DDH。</p><p><strong>解。</strong>Gen 选群、阶与生成元，均匀取 x，公开 h=gˣ。解密判断 <code>c₂=c₁ˣ</code> 即输出 1，否则输出 0。明文 1 时恒成立；明文 0 的指数 z 均匀独立，恰有 z≡xy 时误判，概率 1/q。两种加密的分布正对应 DDH 的真实与随机三元组。公钥可直接模拟加密接口，q 非小群时误差可忽略。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2019-q3" open=""><summary>Q3　Lamport 签名的一次不可伪造性</summary><p class="crypto-prompt"><strong>题意。</strong>从单向函数构造按位揭示原像的签名，给已知一条签名时的归约，说明新消息为何需要此前未揭示的分支。</p><div class="crypto-answer"><p>Lamport 单次签名。</p><p><strong>解。</strong>每个位置 i 为 0、1 各生成一个独立原像，公钥给像；签名只公开对应消息位的一组。不同消息至少一个位置改变，在该位需要新的原像，原像可与原秘密值不同，但其像必须相等。把单向性挑战嵌入随机位置和随机位，猜中这个未在唯一一次签名中公开的位置与位的概率至少为 1/(2ℓ)，故多项式消息长度下非可忽略伪造会矛盾。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2019-q4" open=""><summary>Q4　二次剩余子群和满群 DDH</summary><p class="crypto-prompt"><strong>题意。</strong>在 p=2q+1 的模素数乘法群里，证明平方集合是 q 阶子群，证明成员资格等价于 hᑫ=1，并解释满群假设与子群假设的差别。</p><div class="crypto-answer"><p>二次剩余子群。</p><p><strong>解。</strong>模 p 的平方映射是同态，核为 ±1，故像 G 有 (p−1)/2=q 个元素。平方元都有 h^q=1，而次数为 q 的多项式最多 q 个根，因而等价。满乘法群中，生成元 g 的指数奇偶能由该判据区分；在 DH 三元组中，第三个指数奇偶必须等于前两指数奇偶的积，独立随机指数仅以 1/2 满足，因此整个满群上的两种分布不同。该判据在素数阶平方子群中对所有成员相同。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2019-q5" open=""><summary>Q5　一位公钥加密的密文长度下界</summary><p class="crypto-prompt"><strong>题意。</strong>说明 CPA 安全的一位加密，对每个固定 c，密文长度最终必须超过 c log n。用正确解密的输出分布及有限支持规模论证。</p><div class="crypto-answer"><p>短密文下界。</p><p><strong>解。</strong>证明的是对每个常数 c，充分大的 n 均满足 ℓ(n)&gt;c log n。若反复出现长度不超过 c log n，密文空间仅多项式大小。对公钥及固定比特，生成超过密文空间规模一个多项式因子的独立样本；未覆盖的概率质量至多为状态数除以样本数加一，因为每个支持点的漏采质量 p(1−p)^t≤1/(t+1)。正确解密要求两个消息的支持集不交。故小密文空间与该安全定义不兼容。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　2019-Final.pdf · 五道期末题</p></details><details><summary>按试卷回查</summary><ul>
+<li><strong>2019 期末。</strong>四项计算分别回到<a href="#math">模逆</a>、<a href="#public-key">DH 与 ElGamal</a>、<a href="#signatures">RSA 验签</a>。论证题分别用 DDH 的两分布、Lamport 未公开原像、二次剩余子群及长度下界。</li>
+<li><strong>2023 期末。</strong>六题依次对应<a href="#authentication">哈希变换</a>、<a href="#math">立方根与 CRT</a>、<a href="#public-key">RSA 指数和 ElGamal 变形</a>、<a href="#signatures">签名组合</a>。</li>
+<li><strong>2023 期中。</strong>沿<a href="#classical">移位分布</a>、<a href="#computational">可忽略与泄漏模型</a>、<a href="#generators">PRG 复合</a>、<a href="#authentication">CFB 与认证</a>回看。不能把有加密接口的保密实验和有标记接口的完整性实验混用。</li>
+<li><strong>2024 期中。</strong>完美保密、可忽略、PRF 输入单射条件、分组模式手算与双层加密。模式题先写状态递推，再逐步填写，避免在公式推导正确的同时抄错某个中间比特。</li>
+<li><strong>2025 期中。</strong>Kerckhoffs、一次一密限制、可忽略量闭包、PRG/PRF 构造、分组模式的随机输入检验。若参考解答列有递归函数，先检查余数分支、基例和沿 n→∞ 的乘积，切勿因递归表达中出现指数项就断定可忽略。</li>
+<li><strong>文件名带 2021-Final 的组。</strong>正文与解答为公钥部分作业，二次剩余、ElGamal 变形、RSA 与签名的知识点已归入对应章节。</li>
+</ul></details></section><section id="crypto-audit-homework">
+<h3>平时作业</h3><div aria-label="作业与对应训练" class="table-wrap" role="region" tabindex="0"><table>
+<thead><tr><th>作业</th><th>完成时应写出的判断</th></tr></thead><tbody>
+<tr><th scope="row">HW1–HW3</th><td>统计规则与语料、四种攻击模型、完美保密三种写法。HW3 本地文件只给教材习题编号，题文由保密定义和变式例题练习。</td></tr>
+<tr><th scope="row">HW4–HW6</th><td>可忽略的量词、两种挑战表述的等价、IV 作用、本原多项式判法、Grain 的周期边界、从 CPA 到多次被动加密的混合证明。</td></tr>
+<tr><th scope="row">HW7–HW8</th><td>对 CBC、OFB、CTR 逐一给证明的输入唯一或碰撞条件，分析 DES 层数与实际工作量的关系。</td></tr>
+<tr><th scope="row">HW9–HW10</th><td>固定长度、编码域和 MAC 安全实验，辨认长度后缀与长度前缀的不同，判断朴素哈希认证泄漏的状态与工作量。</td></tr>
+</tbody></table></div>
+<details class="crypto-homework" id="crypto-audit-hw1">
+<summary>HW1 · 英文三元词频</summary><p class="crypto-prompt"><strong>题意。</strong>给定英文语料，自己统计连续三个字母的频率，说明样本与边界口径，再比较哪个三元组最常见。</p>
+<p>以字母为滑窗，先约定数据来源、是否忽略大小写、是否跨词边界。下例不跨词、保留重叠，比较结果时报告样本体量。给定 <code>THE THERE THEN</code>，六个窗口为 THE、THE、HER、ERE、THE、HEN，THE=3/6=0.5。扩大语料后重新计数，没有与语料无关的最高频三元组。</p>
+<pre><code>from collections import Counter
+
+import re
+
+
+
+words = re.findall(r"[A-Za-z]+", text.upper())
+
+counts = Counter(word[i:i + 3] for word in words
+
+                 for i in range(len(word) - 2))
+
+total = sum(counts.values())
+
+ranking = [(gram, count, count / total)
+
+           for gram, count in counts.most_common()]</code></pre>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw2">
+<summary>HW2 · 四个攻击者模型</summary><p class="crypto-prompt"><strong>题意。</strong>区分唯密文、已知明文、选择明文和选择密文，并比较四种模型的能力。</p>
+<p>唯密文只观察密文；已知明文还看到若干自然出现的明密文对；选择明文允许请求自选消息的加密；选择密文再允许在安全实验规定的范围内请求解密。标准自适应 IND-CCA 不允许直接解密挑战密文。按课件比较，选择密文模型最强，唯密文最弱。比较的是可观察信息或接口，不是现实中攻击一定会成功。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw3">
+<summary>HW3 · 第三版第 36–37 页 2.1–2.10</summary><p class="crypto-prompt"><strong>题意。</strong>题面只引用教材第三版第 36–37 页的 2.1–2.10。按一次一密、密文分布、正确性和长度等原编号复习。</p>
+<ol>
+<li><strong>2.1。</strong>以 Gen 的完整随机带为新密钥，均匀取随机带。加密解密时先按随机带恢复原来的密钥。多条随机带可能指向同一密钥，恰好保持其原始概率，所以每个条件密文分布不变。</li>
+<li><strong>2.2。</strong>把 Enc 的随机带并入密钥，按加密时固定的随机带执行即可得到确定性方案。一次加密下输出分布不变；同一新密钥被多次使用会重复其随机带，不能用这一步代替多消息安全证明。</li>
+<li><strong>2.3。</strong>对所有明文分布都使密文在整个密文空间均匀是充分条件：取在单个 m 的点质量，便得到各 m 的条件密文分布相同。它不是必要条件。例如在一次一密输出后并入独立但不均匀的公开位，输出整体不均匀但仍独立于明文。</li>
+<li><strong>2.4。</strong>不成立。完美保密给 <code>Pr[M=m | C=c]=Pr[M=m]</code>；若先验为 3/4 和 1/4，两个后验仍是 3/4 和 1/4，并不相等。</li>
+<li><strong>2.5。</strong>固定对手所有随机位得到一族确定性策略。随机策略的成功率是各确定性策略成功率的平均，因此若每个确定性策略都不能超过随机猜测，随机策略也不能。</li>
+<li><strong>2.6。</strong>完美保密意味着任意两个挑战明文产生相同密文分布，看到密文后对 b 的最优判断仍只有 1/2。反之，若某个 c 的两个条件概率有差，事件“观察到 c”便能给一个非零区分差，违背完美不可区分。</li>
+<li><strong>2.7。</strong><code>01⊕FF=FE</code>、<code>23⊕EE=CD</code>、<code>45⊕DD=98</code>，故密文为 <code>0xFECD98</code>。</li>
+<li><strong>2.8。</strong>(a) 模 5 的余数 0 被两个密钥对应，其余余数只一个，所以密文 0 对明文 0 的概率是 2/6，对明文 1 是 1/6，不保密。(b) 尾位在明文空间固定为 0，前 ℓ−1 位是一次一密，所有允许明文的密文分布相同。</li>
+<li><strong>2.9。</strong>三问依次为否、是、是。(a) 明文 0 产生 {0,1}，明文 1 产生 {1,2}，因此不保密。(b)(c) 加一个在全部三种余数上均匀的密钥，对任何允许的明文都产生均匀余数。</li>
+<li><strong>2.10。</strong>只取 |m| 位做 OTP，密文长度直接保留明文长度。统一编码为 <code>m∥1∥0…0</code> 至 ℓ+1 位，再使用均匀 ℓ+1 位的一次性密钥。解密按最右的 1 切回原消息，可以同时隐藏内容和原长度。</li>
+</ol>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw4">
+<summary>HW4 · 可忽略量与 EAV 定义等价</summary><p class="crypto-prompt"><strong>题意。</strong>证明 2⁻√ⁿ 可忽略，并证明教材定义 3.8 与 3.9 的等价性。</p>
+<p>题面是 <code>2^(−√n)</code>。对任意 c&gt;0，<code>√n/log₂ n</code> 趋于无穷，所以最终 <code>√n&gt;c log₂ n</code>，从而小于 <code>n^(−c)</code>。它不同于 2023 期中出现的 <code>2^(−√log₂ n)</code>；后者对于充分大的 n 甚至大于 <code>1/n</code>。</p>
+<p>第三版定义 3.8 和 3.9 对同一个 EAV 左右挑战比较。记 <code>pᵢ=Pr[A 输出 1|b=i]</code>。猜测正确率 = <code>((1−p₀)+p₁)/2=1/2+(p₁−p₀)/2</code>。如差为负，交换输出的位即可。两个定义使用的优势相差常数因子 2，因此“优势可忽略”等价。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw5">
+<summary>HW5 · IV 与六个五次本原多项式</summary><p class="crypto-prompt"><strong>题意。</strong>说明流密码为什么使用 IV，写出 GF(2) 上全部五次本原多项式。</p>
+<p>相同密钥需要避免重复生成密钥流。在相同密钥和 IV 重用同一流时，密文的异或等于两条明文异或，所以 IV 的核心职责是隔离不同加密流。IV 一般公开，随机、唯一或其他限制由具体构造规定。</p>
+<p>F₂[x] 中首一五次不可约多项式有 (2⁵−2)/5=6 个。对任一个，x 的非零余类位于乘法阶为 31 的域；阶不为 1，因 31 是素数，必为 31。因此六个均本原。列式并按模约简复核 x³¹≡1，可得到：</p>
+<pre><code>x⁵+x²+1
+
+x⁵+x³+1
+
+x⁵+x³+x²+x+1
+
+x⁵+x⁴+x²+x+1
+
+x⁵+x⁴+x³+x+1
+
+x⁵+x⁴+x³+x²+1</code></pre>
+<p>用有限域不可约判据核对时检验 <code>x³²≡x (mod f)</code>，并检查 <code>gcd(f, x²−x)=1</code>。次数 5 是素数，这两步足以排除所有更小次数因子。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw6">
+<summary>HW6 · Grain 周期与 CPA 涵盖的多次被动加密</summary><p class="crypto-prompt"><strong>题意。</strong>区分 Grain 的 NFSR、联合状态与输出周期；证明 CPA 涵盖多次被动加密不可区分。</p>
+<p>Grain 的 NFSR 受 LFSR 位驱动，因此先区分 NFSR 独立的周期、耦合后的全状态重复周期、输出序列周期。论文说明 80 位本原 LFSR 非零状态的周期为 2⁸⁰−1，联合状态若重复要求 LFSR 相位同时重复；由此不能宣布单独 NFSR 的精确最小周期，也不能从一小段输出推断完整周期。完整结论需要固定初始化、输入序列、所测对象及可达状态集。</p>
+<p>将两列共 q 对挑战消息排成 q+1 个混合：逐项从左列替换成右列。相邻只改变一条，其他位置用 CPA 的加密接口按该混合的列生成；同一密钥下允许的被动多条观察便被纳入。若前后差为 ε，至少一个相邻差不小于 ε/q；q 为多项式，故 CPA 下该差可忽略。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw7">
+<summary>HW7 · PRP 下 CBC、OFB、CTR 的 CPA 论证</summary><p class="crypto-prompt"><strong>题意。</strong>假设底层是安全伪随机置换，为 CBC、OFB、CTR 各写一遍 CPA 证明及其随机参数条件。</p>
+<p>先用 PRP 安全把 AES 换成一个随机置换，必要时再在总块数 σ 下用 PRP/PRF switching 付出 O(σ²/2ᵇ)，其中 b 为块长。随后按模式证明各条消息端所需的随机性。</p>
+<ul>
+<li>CBC 的独立均匀 IV 让第一输入 <code>M₁⊕IV</code> 随机，后续由新的链值确定。除非遇到先前输入或跨链冲突，否则随机函数输出是新的均匀块。坏事件以生日量级界定。仅保证 IV 公开但唯一还不够，CBC 选择明文实验需要不可预知的 IV。</li>
+<li>OFB 迭代生成掩码状态。从独立随机 IV 开始，除非状态沿不同消息或同一链再次出现，每个新函数输出可当作独立随机块来掩盖对应明文。</li>
+<li>CTR 直接对计数器输入取样。计数器范围跨消息和块都不重复时，随机函数给每个不同输入独立均匀掩码。随机起点实现还需为区间碰撞付出概率界；固定唯一 nonce 加块索引则明确保证两者不重叠。</li>
+</ul>
+<p>最后将 PRP 的区分优势与坏事件界相加。这里证明保密性质，不能由此推出模式输出具有消息认证。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw8">
+<summary>HW8 · 3DES 的密钥位数和安全位数</summary><p class="crypto-prompt"><strong>题意。</strong>解释 3DES 名义位数与安全强度之间的差别，区分密钥长度和每一层的计算成本。</p>
+<p>三独立 DES 子密钥共 168 位。组合的正反两侧可在中间状态相遇：一侧对应一个子密钥约 2⁵⁶ 个取值，另一侧对应两个子密钥约 2¹¹² 个组合。抽象的 meet-in-the-middle 时间量级为 2¹¹²，存储和验证样本另行计算。112 位表述的是经典模型中的有效量级上界，与输入的 168 密钥位和 64 位分组长度是三个不同概念。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw9">
+<summary>HW9 · 长度编码与第三版 4.5、4.6、4.7</summary><p class="crypto-prompt"><strong>题意。</strong>比较 CBC-MAC 长度后缀与长度前缀，并处理教材 4.5、4.6、4.7 的认证组合题。</p>
+<p>CBC-MAC 的固定长度证明依赖有效输入间的边界。把长度放在末尾时，短消息的编码可以成为长消息编码的前缀，例如将旧长度块当成长消息的数据块。固定长度的输出状态于是也能进入长链中间位置，不能依赖长度末尾块为不同长度隔离计算。前置唯一长度编码让规范形式按长度分离；也可用第二独立密钥封装最终状态，或采用有相应证明的认证构造。</p>
+<ol>
+<li><strong>4.5。</strong>两个固定角色位只把左块和右块的函数输入域分开。标签仍是两个独立分量，各自不能证明另一半和它属于同一个完整消息。可在任意两对同型输入间比较分量重合，分量逐一匹配并不等价于整条消息被认证。</li>
+<li><strong>4.6(a)。</strong>异或交换律导致不同次序的同一批块拥有相同标签，重复块还会两两抵消。(b) 位置编码排除了简单换序，但标签是不同位置各自贡献的和；对两个位置、各两种取值形成四角，四个标签的异或为零。这一代数约束在理想随机函数下也存在。(c) 随机值遮盖整个异或和，却不改变同一随机值下各位置贡献独立相加的结构；两条消息仅改一个位置时，标签差只依赖该位置的两个块值，与 nonce 和其他位置无关。随机掩码和位置编码均没有给消息各部分建立整体绑定。</li>
+<li><strong>4.7。</strong>第二半虽然多套一次 F，但仍是只由第二个输入块决定的单独分量。第一块相同则第一分量相同，第二块相同则第二分量相同，验证接受的关系可分解。增加一层变换不修复 4.5 所揭示的分量可组合性。</li>
+</ol>
+<p>题号与排印页以 Katz、Lindell《Introduction to Modern Cryptography》第三版 p.141 为准。这里用理想函数与块级恒等式说明不足。</p>
+</details>
+<details class="crypto-homework" id="crypto-audit-hw10">
+<summary>HW10 · 哈希加密钥的两种不充分构造</summary><p class="crypto-prompt"><strong>题意。</strong>分析 H(k∥m) 与 H(m∥k) 的认证目标、消息编码域和压缩迭代状态。</p>
+<p>课件第 29 页考 <code>H(k∥m)</code> 与 <code>H(m∥k)</code>。前缀构造在公开迭代状态、具备长度延展性质的哈希中，输出可对应扩展计算的中间状态；结构问题不需要穷举密钥。延展负担由额外数据与填充长度决定，并非生日复杂度。后缀构造的反例需要“带相同长度及对齐的中间状态碰撞”，然后共同的后缀不能区分它们；不能从任意 <code>H(m)=H(m′)</code> 无条件推出 <code>H(m∥k)=H(m′∥k)</code>。在理想 b 位状态模型中寻找一般碰撞的生日量级是约 2^(b/2)。最终应使用经过分析的 HMAC 等构造。</p>
+</details>
+<details class="crypto-paper" data-review-label="公钥部分作业" id="crypto-audit-2021">
+<summary>公钥部分作业</summary>
+<p>Word 内页写“作业 5”，PDF 内页亦为 Homework 5 解答，并标 Fall 2023。材料按题目相配使用，不能据文件名认定为 2021 真正期末卷或官方答案。</p>
+<ol class="crypto-question-list">
+<li><details class="crypto-exam-question" id="crypto-paper-2021-q1" open=""><summary>Q1–Q2　平方像的阶与生成元</summary><p class="crypto-prompt"><strong>题意。</strong>证明模 p 的平方像是 q 阶群；若 q 为素数，说明每个非单位元为何都能生成该群。</p><div class="crypto-answer"><p><strong>解。</strong>平方映射像有 q 个元素，闭合、单位元和逆元由乘法同态得到。一个阶为素数 q 的群中非单位元的阶只能是 q，故全体非单位元均可以生成 G。参照 <a href="#crypto-audit-2019">2019 期末 Q4</a>。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2021-q2" open=""><summary>Q3　把群乘法换成模 p 加法</summary><p class="crypto-prompt"><strong>题意。</strong>考察 ElGamal 第二分量改用加法后，固定消息与变化消息的支持集合。注意原卷图和解答所用消息空间的差异。</p><div class="crypto-answer"><p>书中 11.7。</p><p><strong>解。</strong>印图写 m∈Zq，解答改用 m∈Zp。使用模 p 加法时，第二分量并不是原构造的乘法群运算。若明文取 m=0，第二分量始终在平方集合 G；若明文在 Zp 中均匀，第二分量在全部 p 个余数均匀，落入 G 的精确概率是 q/p，不是精确的 1/2。原 Zq 也可比较固定消息 0 与 1：对奇素数 q，|G∩(G−1)|=(p−3)/4，比例约为 1/2。用二次特征 χ，将 <code>(1+χ(x))(1+χ(x+1))/4</code> 在 x≠0,−1 求和即可复算。恒等式 <code>Σχ(x(x+1))=−1</code> 可由 <code>(2x+1)²−(2y)²=1</code> 的 p−1 组解推出。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2021-q3" open=""><summary>Q4(a)(b)(c)　最大公因数和模幂</summary><p class="crypto-prompt"><strong>题意。</strong>应用欧几里得算法计算 gcd(589,722)；再核对 N=77、e=31 的逆元及题目要求的小整数模幂。</p><div class="crypto-answer"><p><strong>解。</strong>gcd(589,722)=19，欧几里得余数依次为 133、57、19、0。N=77 时 φ=60，31²≡1 mod 60，所以 d=31，4³¹ mod 77=4。第三小问用 e=9，所以 gcd(9,60)=3，不能得到标准 RSA 私钥指数，也没有唯一明文。c=36 的模 77 原像为 4、15、37，逐一代入有 m⁹≡36。用 CRT 可得模 11 唯一余数为 4，模 7 则为 1、2、4。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2021-q4" open=""><summary>Q5　RSA 原像最低位的概念题</summary><p class="crypto-prompt"><strong>题意。</strong>在已给定理论位谓词的前提下，说明奇模数下乘 2 或除 2 与最低位、模数折返之间的算术关系。</p><div class="crypto-answer"><p>书中 11.20。</p><p><strong>解。</strong>题面假定存在在素性与密钥条件正确时总能输出 RSA 原像最低位的理论黑盒。数学问题是说明最低位与求完整原像有归约关系。奇模数下“乘 2 的逆元”的整数表示分两种，偶数用 x/2，奇数用 (x+N)/2。若漏掉奇数的回绕，位与余数结论会错误。这里按抽象黑盒区分假设和结论。</p></div></details></li>
+<li><details class="crypto-exam-question" id="crypto-paper-2021-q5" open=""><summary>Q6　截掉少量位或隐藏固定排列</summary><p class="crypto-prompt"><strong>题意。</strong>讨论对签名截掉两位或对前 c 位隐藏固定规模排列后的验证。比较补全次数，以及归约中付出的概率因子。</p><div class="crypto-answer"><p>签名前缀或排列。</p><p><strong>解。</strong>截掉前 2 位时，验证枚举四种可能还原；归约随机猜一个前缀，成功概率至少为原变体的 1/4。随机排列前 c 位时，验证枚举逆排列，归约抓住一个有效排列的概率至少为 1/c!。因为 c 固定，两者为常数因子，基本 EUF-CMA 的新消息条件仍成立。若 c 随安全参数增长，不能沿用该结论。</p></div></details></li>
+</ol>
+<p class="crypto-paper-source">来源　2021-Final.docx、2021-Final-Solution.pdf · 文件名与内页题名不同</p></details></section></section><section aria-label="按知识点" data-review-label="按知识点" data-review-mode="" id="crypto-topics"><section data-review-label="从古典密码到现代安全定义" id="crypto-topic-1"><h3>1　从古典密码到现代安全定义</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q1" open=""><summary>2025 年期中　Q1　准则与一次一密</summary><p class="crypto-prompt"><strong>题意。</strong>解释 Kerckhoffs 准则；举一个完美保密方案并说明实用中的密钥负担。</p><div class="crypto-answer"><p><strong>解。</strong>算法公开、密钥保密。OTP 的密钥均匀、独立、与消息等长且只用一次；实际负担是密钥分发、保存与规模。这里问准则与完美保密代价。2024 Q1 给具体乘法构造，要检查条件分布和正确性。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2024-mid-q1" open=""><summary>2024 年期中　Q1　模 4 乘法的完美保密性</summary><p class="crypto-prompt"><strong>题意。</strong>消息、密钥均取 {1,2,3}，密钥均匀，密文为 mk mod 4。检查正确性与密文条件分布。</p><div class="crypto-answer"><p><strong>解。</strong>m,k∈{1,2,3} 且相乘模 4。只有 m=k=2 能产生 0，所以保密性失败。k=2 还使 m=1 和 3 都映射为 2，构造也不符合确定解密的正确性要求。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-mid-q1" open=""><summary>2023 年期中　Q1　移位密钥空间扩容</summary><p class="crypto-prompt"><strong>题意。</strong>在 26 字母移位中均匀抽取 0–30，判断是否完美保密；再给一种非均匀的密钥抽样，使有效移位均匀。</p><div class="crypto-answer"><p><strong>解。</strong>0–30 均匀抽密钥，余数 0–4 各出现两次，其余一次。因此固定密文与两个不同明文可能分别对应 2/31 和 1/31。将每个余数的总权重设成 1/26。例如 0–4 的两份密钥各取 1/52，其他余数各对应的唯一密钥取 1/26，即恢复完美保密。</p></div></details><details class="crypto-homework" id="crypto-topic-view-audit-hw1" open="">
+<summary>HW1 · 英文三元词频</summary><p class="crypto-prompt"><strong>题意。</strong>给定英文语料，自己统计连续三个字母的频率，说明样本与边界口径，再比较哪个三元组最常见。</p>
+<p>以字母为滑窗，先约定数据来源、是否忽略大小写、是否跨词边界。下例不跨词、保留重叠，比较结果时报告样本体量。给定 <code>THE THERE THEN</code>，六个窗口为 THE、THE、HER、ERE、THE、HEN，THE=3/6=0.5。扩大语料后重新计数，没有与语料无关的最高频三元组。</p>
+<pre><code>from collections import Counter
+
+import re
+
+
+
+words = re.findall(r"[A-Za-z]+", text.upper())
+
+counts = Counter(word[i:i + 3] for word in words
+
+                 for i in range(len(word) - 2))
+
+total = sum(counts.values())
+
+ranking = [(gram, count, count / total)
+
+           for gram, count in counts.most_common()]</code></pre>
+</details><details class="crypto-homework" id="crypto-topic-view-audit-hw3" open="">
+<summary>HW3 · 第三版第 36–37 页 2.1–2.10</summary><p class="crypto-prompt"><strong>题意。</strong>题面只引用教材第三版第 36–37 页的 2.1–2.10。按一次一密、密文分布、正确性和长度等原编号复习。</p>
+<ol>
+<li><strong>2.1。</strong>以 Gen 的完整随机带为新密钥，均匀取随机带。加密解密时先按随机带恢复原来的密钥。多条随机带可能指向同一密钥，恰好保持其原始概率，所以每个条件密文分布不变。</li>
+<li><strong>2.2。</strong>把 Enc 的随机带并入密钥，按加密时固定的随机带执行即可得到确定性方案。一次加密下输出分布不变；同一新密钥被多次使用会重复其随机带，不能用这一步代替多消息安全证明。</li>
+<li><strong>2.3。</strong>对所有明文分布都使密文在整个密文空间均匀是充分条件：取在单个 m 的点质量，便得到各 m 的条件密文分布相同。它不是必要条件。例如在一次一密输出后并入独立但不均匀的公开位，输出整体不均匀但仍独立于明文。</li>
+<li><strong>2.4。</strong>不成立。完美保密给 <code>Pr[M=m | C=c]=Pr[M=m]</code>；若先验为 3/4 和 1/4，两个后验仍是 3/4 和 1/4，并不相等。</li>
+<li><strong>2.5。</strong>固定对手所有随机位得到一族确定性策略。随机策略的成功率是各确定性策略成功率的平均，因此若每个确定性策略都不能超过随机猜测，随机策略也不能。</li>
+<li><strong>2.6。</strong>完美保密意味着任意两个挑战明文产生相同密文分布，看到密文后对 b 的最优判断仍只有 1/2。反之，若某个 c 的两个条件概率有差，事件“观察到 c”便能给一个非零区分差，违背完美不可区分。</li>
+<li><strong>2.7。</strong><code>01⊕FF=FE</code>、<code>23⊕EE=CD</code>、<code>45⊕DD=98</code>，故密文为 <code>0xFECD98</code>。</li>
+<li><strong>2.8。</strong>(a) 模 5 的余数 0 被两个密钥对应，其余余数只一个，所以密文 0 对明文 0 的概率是 2/6，对明文 1 是 1/6，不保密。(b) 尾位在明文空间固定为 0，前 ℓ−1 位是一次一密，所有允许明文的密文分布相同。</li>
+<li><strong>2.9。</strong>三问依次为否、是、是。(a) 明文 0 产生 {0,1}，明文 1 产生 {1,2}，因此不保密。(b)(c) 加一个在全部三种余数上均匀的密钥，对任何允许的明文都产生均匀余数。</li>
+<li><strong>2.10。</strong>只取 |m| 位做 OTP，密文长度直接保留明文长度。统一编码为 <code>m∥1∥0…0</code> 至 ℓ+1 位，再使用均匀 ℓ+1 位的一次性密钥。解密按最右的 1 切回原消息，可以同时隐藏内容和原长度。</li>
+</ol>
+</details></section><section data-review-label="计算安全、可忽略量与归约" id="crypto-topic-2"><h3>2　计算安全、可忽略量与归约</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q2" open=""><summary>2025 年期中　Q2　五个可忽略量判断</summary><p class="crypto-prompt"><strong>题意。</strong>判断 (log n)^(−log n)、固定 c 的 1/C(n,c)、在 n 是 3 的倍数时递归到 n/3 的 f(n)、g+h 和 g/h；对第三式，非 3 的倍数用 3⁻ⁿ 作为基例，g、h 均可忽略。</p><div class="crypto-answer"><p><strong>解。</strong>一定可忽略的结论为是、否、否、是、否。第一项等于 <code>n^(−log log n)</code>（统一对数底），第二项固定 c 时为 <code>Θ(n⁻ᶜ)</code>。递归项沿 n=3ʲ 一直归到 f(1)=1/3。和仍可忽略；商可令 g=h 得 1。相比 2024 的显式函数，此题还考递归子序列和闭包性质。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2024-mid-q2" open=""><summary>2024 年期中　Q2　五种衰减速度</summary><p class="crypto-prompt"><strong>题意。</strong>依次判断 2^(−λ/2)、2^(−log₂ λ²)、λ^(−log λ)、λ⁻²、2^(−(log₂ λ)²)。</p><div class="crypto-answer"><p><strong>解。</strong>按原题为是、否、是、否、是。<code>2^(−log₂ λ²)=λ⁻²</code> 与 <code>λ⁻²</code> 都只衰减为一个固定幂；<code>λ^(−log λ)</code>、<code>2^(−(log₂ λ)²)</code> 最终快于任意固定倒数幂。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2024-mid-q5" open=""><summary>2024 年期中　Q5　同一密钥连续加密两次</summary><p class="crypto-prompt"><strong>题意。</strong>给定复合算法 E(k,E(k,m))，给出仅 EAV 安全时的反例，再证明基础方案 CPA 安全且输入域兼容时的结论。</p><div class="crypto-answer"><p><strong>解。</strong>同钥双重应用 OTP 式确定掩码会抵消，故单次 EAV 安全并不保证复合安全。若原方案 CPA 安全且两层的输入域兼容，把内层作为挑战密文，外层用同钥的允许加密接口处理，能精确模拟双层加密；其他查询也连续两次调用。关键是原 CPA 实验允许额外同钥加密。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-mid-q2" open=""><summary>2023 年期中　Q2　五类函数的可忽略性</summary><p class="crypto-prompt"><strong>题意。</strong>判断 2^(−√log n)、n^(−log log log n)、n!/nⁿ、g(n)ⁿ 和 g(h(n))。第四项 g 不可忽略且取值在 (0,1)，第五项 g、h 符合题面给出的正可忽略前提。</p><div class="crypto-answer"><p><strong>解。</strong>依次为否、是、是、否、否。第一小问的指数仅为 √log n，不能压过对数本身。第二小问的 <code>log log log n</code> 最终超过任意固定常数。第三小问 Stirling 给 <code>n!/nⁿ∼√(2πn)e⁻ⁿ</code>。第四取 <code>g(n)=n/(n+1)</code>，其 n 次幂极限是 e⁻¹，解答写成 1 仍不影响“不可忽略”的结论。第五外层 g 只受无穷远的条件约束，内层 h(n) 却趋 0；若 g 仅定义在自然数上，复合先要解决定义域。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-mid-q4" open=""><summary>2023 年期中　Q4　附加密钥末位后的 CPA 定义</summary><p class="crypto-prompt"><strong>题意。</strong>给定无状态 CPA 方案，把固定密钥的最低位附在每条密文后。判断变体是否仍满足 CPA，并说明同钥查询如何进入归约。</p><div class="crypto-answer"><p><strong>解。</strong>在有常规同钥加密接口、调用独立随机且无隐式状态的 CPA 模型中，追加固定一位密钥泄漏仍保持 CPA 安全。证明不能只猜一位就结束。固定密钥 K 和猜测位 r，用两轮独立试验，将一轮真实挑战和一轮可由加密接口生成且答案已知的校准相结合。若单轮正确率为 p，两轮正确性一致的概率为 <code>p²+(1−p)²=1/2+2(p−1/2)²</code>。要先固定 K 与 r 再乘概率，最后求平均。正确猜测概率 1/2，平方平均不小于平均的平方，因此不会被错误猜测的负偏差抵消。此结论针对这个实验和常数泄漏，不能直接推广到任意泄漏模型。</p></div></details><details class="crypto-homework" id="crypto-topic-view-audit-hw2" open="">
+<summary>HW2 · 四个攻击者模型</summary><p class="crypto-prompt"><strong>题意。</strong>区分唯密文、已知明文、选择明文和选择密文，并比较四种模型的能力。</p>
+<p>唯密文只观察密文；已知明文还看到若干自然出现的明密文对；选择明文允许请求自选消息的加密；选择密文再允许在安全实验规定的范围内请求解密。标准自适应 IND-CCA 不允许直接解密挑战密文。按课件比较，选择密文模型最强，唯密文最弱。比较的是可观察信息或接口，不是现实中攻击一定会成功。</p>
+</details><details class="crypto-homework" id="crypto-topic-view-audit-hw4" open="">
+<summary>HW4 · 可忽略量与 EAV 定义等价</summary><p class="crypto-prompt"><strong>题意。</strong>证明 2⁻√ⁿ 可忽略，并证明教材定义 3.8 与 3.9 的等价性。</p>
+<p>题面是 <code>2^(−√n)</code>。对任意 c&gt;0，<code>√n/log₂ n</code> 趋于无穷，所以最终 <code>√n&gt;c log₂ n</code>，从而小于 <code>n^(−c)</code>。它不同于 2023 期中出现的 <code>2^(−√log₂ n)</code>；后者对于充分大的 n 甚至大于 <code>1/n</code>。</p>
+<p>第三版定义 3.8 和 3.9 对同一个 EAV 左右挑战比较。记 <code>pᵢ=Pr[A 输出 1|b=i]</code>。猜测正确率 = <code>((1−p₀)+p₁)/2=1/2+(p₁−p₀)/2</code>。如差为负，交换输出的位即可。两个定义使用的优势相差常数因子 2，因此“优势可忽略”等价。</p>
+</details></section><section data-review-label="伪随机生成器、流密码与序列" id="crypto-topic-3"><h3>3　伪随机生成器、流密码与序列</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q3" open=""><summary>2025 年期中　Q3　四种 PRG 变形</summary><p class="crypto-prompt"><strong>题意。</strong>比较拼接独立种子尾位、输出和填充种子异或、将重量约半的种子统一映为零、对均匀种子整体取反。</p><div class="crypto-answer"><p><strong>解。</strong>四种 PRG 变形依次是、否、否、是。前 n−1 位生成伪随机，拼上独立的一位仍伪随机。输出与输入异或可能消去底层已包含的输入位。把所有近一半为 1 的种子映射为全零，其质量是 Θ(1/√n)，足以改变输出分布。最后按位取反种子只是置换均匀种子空间。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-mid-q3" open=""><summary>2023 年期中　Q3　对 PRG 的后半输出再扩展</summary><p class="crypto-prompt"><strong>题意。</strong>G 将 n 位扩为 2n 位。把 G(s) 拆前半、后半，再用后半作为 G 的种子，判断新构造 G′ 是否为 PRG。</p><div class="crypto-answer"><p><strong>解。</strong>把 2n 位 G(s) 的两半一次换成独立 U、V；输出受到后处理 <code>(u,v)↦u∥G(v)</code>，仍不可区分。随后把 <code>G(V)</code> 换成 2n 位均匀串，与独立 U 拼接得到 3n 位均匀串。两次更换各付一次 PRG 优势。</p></div></details><details class="crypto-homework" id="crypto-topic-view-audit-hw5" open="">
+<summary>HW5 · IV 与六个五次本原多项式</summary><p class="crypto-prompt"><strong>题意。</strong>说明流密码为什么使用 IV，写出 GF(2) 上全部五次本原多项式。</p>
+<p>相同密钥需要避免重复生成密钥流。在相同密钥和 IV 重用同一流时，密文的异或等于两条明文异或，所以 IV 的核心职责是隔离不同加密流。IV 一般公开，随机、唯一或其他限制由具体构造规定。</p>
+<p>F₂[x] 中首一五次不可约多项式有 (2⁵−2)/5=6 个。对任一个，x 的非零余类位于乘法阶为 31 的域；阶不为 1，因 31 是素数，必为 31。因此六个均本原。列式并按模约简复核 x³¹≡1，可得到：</p>
+<pre><code>x⁵+x²+1
+
+x⁵+x³+1
+
+x⁵+x³+x²+x+1
+
+x⁵+x⁴+x²+x+1
+
+x⁵+x⁴+x³+x+1
+
+x⁵+x⁴+x³+x²+1</code></pre>
+<p>用有限域不可约判据核对时检验 <code>x³²≡x (mod f)</code>，并检查 <code>gcd(f, x²−x)=1</code>。次数 5 是素数，这两步足以排除所有更小次数因子。</p>
+</details><details class="crypto-homework" id="crypto-topic-view-audit-hw6" open="">
+<summary>HW6 · Grain 周期与 CPA 涵盖的多次被动加密</summary><p class="crypto-prompt"><strong>题意。</strong>区分 Grain 的 NFSR、联合状态与输出周期；证明 CPA 涵盖多次被动加密不可区分。</p>
+<p>Grain 的 NFSR 受 LFSR 位驱动，因此先区分 NFSR 独立的周期、耦合后的全状态重复周期、输出序列周期。论文说明 80 位本原 LFSR 非零状态的周期为 2⁸⁰−1，联合状态若重复要求 LFSR 相位同时重复；由此不能宣布单独 NFSR 的精确最小周期，也不能从一小段输出推断完整周期。完整结论需要固定初始化、输入序列、所测对象及可达状态集。</p>
+<p>将两列共 q 对挑战消息排成 q+1 个混合：逐项从左列替换成右列。相邻只改变一条，其他位置用 CPA 的加密接口按该混合的列生成；同一密钥下允许的被动多条观察便被纳入。若前后差为 ε，至少一个相邻差不小于 ε/q；q 为多项式，故 CPA 下该差可忽略。</p>
+</details></section><section data-review-label="伪随机函数、分组密码与工作模式" id="crypto-topic-4"><h3>4　伪随机函数、分组密码与工作模式</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q4" open=""><summary>2025 年期中　Q4　两种 PRF 复合</summary><p class="crypto-prompt"><strong>题意。</strong>判断 F(k,x)∥F(k,反码 x) 与 F(k,G(x)) 是否一定为 PRF。</p><div class="crypto-answer"><p><strong>解。</strong>两问均不一定。F(x)∥F(反码 x) 与反码输入交换时两半镜像，真随机函数没有这种确定约束。F(G(x)) 重现 2024 的非单射反例，但 2024 另明确问了“G 单射时为何成立”。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q5" open=""><summary>2025 年期中　Q5　给 PRF 输出异或输入</summary><p class="crypto-prompt"><strong>题意。</strong>证明等长的 F(k,x)⊕x 在 F 为 PRF 时仍满足 PRF 定义。</p><div class="crypto-answer"><p><strong>解。</strong>对每个输入，<code>F(k,x)⊕x</code> 只将对应均匀输出作一个确定双射，且保持重复查询的一致性。替换 F 为随机函数后，两种函数分布完全相同，可用一次黑盒转换归约。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2025-mid-q6" open=""><summary>2025 年期中　Q6　末块仅混合一位的模式</summary><p class="crypto-prompt"><strong>题意。</strong>题图的最后消息段长为一个分组减一位，置换输入附接前块状态的一位。判断 CPA 安全性并解释有限的末块输出支持集。</p><div class="crypto-answer"><p><strong>解。</strong>图中末块只取前一密文块的一位补到原末段，没有像标准 CBC 那样整块异或。对固定末段只有两个可能的置换输入，因此末块输出支持集很小，不同末段对应的支持集在置换假设下相互分离。若补位在独立观察中均匀，q 次观察后还未看到另一个输出的概率按图中计算为 2^(1−q)；再乘挑战为指定类别和命中未见输出的两个 1/2，整体获胜率为 <code>1−2^(−q−1)</code>。这是课程讲解采用的理想假设。若补位分布或独立性变化，不能机械沿用该概率。与 2024 Q4 常规模式逐块代入不同，本题识别的是修改结构依赖的随机位数量。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2024-mid-q3" open=""><summary>2024 年期中　Q3　PRG 作 PRF 输入</summary><p class="crypto-prompt"><strong>题意。</strong>F 接收 2λ 位，G 把 λ 位扩为 2λ 位。判断 F(k,G(x)) 一定安全与否，再证明附加 G 为单射时的结论。</p><div class="crypto-answer"><p><strong>解。</strong>G 对均匀随机种子伪随机，不保证单射。改写有限个固定种子的输出至相同值，只以可忽略概率影响随机种子试验，却给定输入对出现确定的相关性。若 G 单射，随机函数在不同 G(x) 上的输出独立，复合仍是真正随机函数分布。题解的一处优势式为 <code>1−2⁻²λ</code>，应保持减号。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2024-mid-q4" open=""><summary>2024 年期中　Q4　四种分组模式的逐块计算</summary><p class="crypto-prompt"><strong>题意。</strong>对 01101、11011、11010、00110 用五位置换 e(b₁b₂b₃b₄b₅)=b₂b₅b₄b₁b₃ 计算 ECB、CBC、OFB、CTR。公开初值为 11001，按参考讲解的计数规则。</p><div class="crypto-answer"><p><strong>解。</strong>按 5 位轮 <code>E(b₁b₂b₃b₄b₅)=b₂b₅b₄b₁b₃</code> 对题给四块计算如下。IV=11001。CBC、OFB、CTR 表以 IV 作为公开元数据，不把它计入四个数据块。CTR 使用原讲解的计数器先递增口径。</p><div aria-label="2024 年 Q4 分组密码计算结果" class="table-wrap" role="region" tabindex="0"><table>
+<thead><tr><th scope="col">模式</th><th scope="col">四块数据密文</th></tr></thead>
+<tbody>
+<tr><th scope="row">ECB</th><td><code>11001 11110 10110 00101</code></td></tr>
+<tr><th scope="row">CBC</th><td><code>00011 10010 10000 00111</code></td></tr>
+<tr><th scope="row">OFB</th><td><code>10111 01101 11101 01011</code></td></tr>
+<tr><th scope="row">CTR</th><td><code>11011 00101 01001 11101</code></td></tr>
+</tbody>
+</table></div><p>CBC 第 3 个数据块的轮输入为 01000，置换后 10000，讲解同一行有一处 10001 的笔误；该页最后结果串及下一步输入使用正确的 10000。</p></div></details><details class="crypto-homework" id="crypto-topic-view-audit-hw7" open="">
+<summary>HW7 · PRP 下 CBC、OFB、CTR 的 CPA 论证</summary><p class="crypto-prompt"><strong>题意。</strong>假设底层是安全伪随机置换，为 CBC、OFB、CTR 各写一遍 CPA 证明及其随机参数条件。</p>
+<p>先用 PRP 安全把 AES 换成一个随机置换，必要时再在总块数 σ 下用 PRP/PRF switching 付出 O(σ²/2ᵇ)，其中 b 为块长。随后按模式证明各条消息端所需的随机性。</p>
+<ul>
+<li>CBC 的独立均匀 IV 让第一输入 <code>M₁⊕IV</code> 随机，后续由新的链值确定。除非遇到先前输入或跨链冲突，否则随机函数输出是新的均匀块。坏事件以生日量级界定。仅保证 IV 公开但唯一还不够，CBC 选择明文实验需要不可预知的 IV。</li>
+<li>OFB 迭代生成掩码状态。从独立随机 IV 开始，除非状态沿不同消息或同一链再次出现，每个新函数输出可当作独立随机块来掩盖对应明文。</li>
+<li>CTR 直接对计数器输入取样。计数器范围跨消息和块都不重复时，随机函数给每个不同输入独立均匀掩码。随机起点实现还需为区间碰撞付出概率界；固定唯一 nonce 加块索引则明确保证两者不重叠。</li>
+</ul>
+<p>最后将 PRP 的区分优势与坏事件界相加。这里证明保密性质，不能由此推出模式输出具有消息认证。</p>
+</details><details class="crypto-homework" id="crypto-topic-view-audit-hw8" open="">
+<summary>HW8 · 3DES 的密钥位数和安全位数</summary><p class="crypto-prompt"><strong>题意。</strong>解释 3DES 名义位数与安全强度之间的差别，区分密钥长度和每一层的计算成本。</p>
+<p>三独立 DES 子密钥共 168 位。组合的正反两侧可在中间状态相遇：一侧对应一个子密钥约 2⁵⁶ 个取值，另一侧对应两个子密钥约 2¹¹² 个组合。抽象的 meet-in-the-middle 时间量级为 2¹¹²，存储和验证样本另行计算。112 位表述的是经典模型中的有效量级上界，与输入的 168 密钥位和 64 位分组长度是三个不同概念。</p>
+</details></section><section data-review-label="消息认证和哈希" id="crypto-topic-5"><h3>5　消息认证和哈希</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q1" open=""><summary>2023 年期末　Q1　两种哈希变换的抗碰撞性</summary><p class="crypto-prompt"><strong>题意。</strong>已知 H 抗碰撞；分别判断 H(m)⊕H(m⊕Δ) 和 H(m)⊕Δ，Δ 为相应空间中的固定非零串。</p><div class="crypto-answer"><p><strong>解。</strong>固定非零 Δ，<code>H(m)⊕H(m⊕Δ)</code> 对 m 与 m⊕Δ 完全对称，故不抗碰撞。只对输出异或固定 Δ 是双射，抗碰撞性保留。见 <a href="#authentication">哈希派生</a>。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-mid-q5" open=""><summary>2023 年期中　Q5　从 CFB 分组组合出消息标签</summary><p class="crypto-prompt"><strong>题意。</strong>给定固定公开 IV，变体先计算 CFB 各输出块，再异或成消息标签。评价这个抽象构造能否实现整条消息的认证。</p><div class="crypto-answer"><p><strong>解。</strong>固定公开 IV，单块 CFB-MAC 把一个固定掩码与该块相加，故单块输入与标签之间只有已知的 XOR 关系，掩码不再受独立认证算法保护。两块时 <code>T=y₁⊕Eₖ(y₁)⊕x₂</code>。若首块状态等于 IV，后两项中的函数值恰是先前已知的固定状态值，于是 <code>T=IV⊕Eₖ(IV)⊕x₂</code>。因 x₂ 在二进制向量空间任意取值，标签可落在任何 64 位结果。题目是在特意定义的抽象课堂结构中分析认证失败，不能把它当成对具有独立认证算法的 CFB 加密的结论。原试卷最后一页为空白，不另有 Q6。</p></div></details><details class="crypto-homework" id="crypto-topic-view-audit-hw9" open="">
+<summary>HW9 · 长度编码与第三版 4.5、4.6、4.7</summary><p class="crypto-prompt"><strong>题意。</strong>比较 CBC-MAC 长度后缀与长度前缀，并处理教材 4.5、4.6、4.7 的认证组合题。</p>
+<p>CBC-MAC 的固定长度证明依赖有效输入间的边界。把长度放在末尾时，短消息的编码可以成为长消息编码的前缀，例如将旧长度块当成长消息的数据块。固定长度的输出状态于是也能进入长链中间位置，不能依赖长度末尾块为不同长度隔离计算。前置唯一长度编码让规范形式按长度分离；也可用第二独立密钥封装最终状态，或采用有相应证明的认证构造。</p>
+<ol>
+<li><strong>4.5。</strong>两个固定角色位只把左块和右块的函数输入域分开。标签仍是两个独立分量，各自不能证明另一半和它属于同一个完整消息。可在任意两对同型输入间比较分量重合，分量逐一匹配并不等价于整条消息被认证。</li>
+<li><strong>4.6(a)。</strong>异或交换律导致不同次序的同一批块拥有相同标签，重复块还会两两抵消。(b) 位置编码排除了简单换序，但标签是不同位置各自贡献的和；对两个位置、各两种取值形成四角，四个标签的异或为零。这一代数约束在理想随机函数下也存在。(c) 随机值遮盖整个异或和，却不改变同一随机值下各位置贡献独立相加的结构；两条消息仅改一个位置时，标签差只依赖该位置的两个块值，与 nonce 和其他位置无关。随机掩码和位置编码均没有给消息各部分建立整体绑定。</li>
+<li><strong>4.7。</strong>第二半虽然多套一次 F，但仍是只由第二个输入块决定的单独分量。第一块相同则第一分量相同，第二块相同则第二分量相同，验证接受的关系可分解。增加一层变换不修复 4.5 所揭示的分量可组合性。</li>
+</ol>
+<p>题号与排印页以 Katz、Lindell《Introduction to Modern Cryptography》第三版 p.141 为准。这里用理想函数与块级恒等式说明不足。</p>
+</details><details class="crypto-homework" id="crypto-topic-view-audit-hw10" open="">
+<summary>HW10 · 哈希加密钥的两种不充分构造</summary><p class="crypto-prompt"><strong>题意。</strong>分析 H(k∥m) 与 H(m∥k) 的认证目标、消息编码域和压缩迭代状态。</p>
+<p>课件第 29 页考 <code>H(k∥m)</code> 与 <code>H(m∥k)</code>。前缀构造在公开迭代状态、具备长度延展性质的哈希中，输出可对应扩展计算的中间状态；结构问题不需要穷举密钥。延展负担由额外数据与填充长度决定，并非生日复杂度。后缀构造的反例需要“带相同长度及对齐的中间状态碰撞”，然后共同的后缀不能区分它们；不能从任意 <code>H(m)=H(m′)</code> 无条件推出 <code>H(m∥k)=H(m′∥k)</code>。在理想 b 位状态模型中寻找一般碰撞的生日量级是约 2^(b/2)。最终应使用经过分析的 HMAC 等构造。</p>
+</details></section><section data-review-label="数论、单向函数与困难性" id="crypto-topic-6"><h3>6　数论、单向函数与困难性</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q2" open=""><summary>2023 年期末　Q2　在特定素数模下开三次方</summary><p class="crypto-prompt"><strong>题意。</strong>p 是满足 p≡2 mod 3 的素数。给定 α，说明如何在模 p 下找其三次根并验证唯一性。</p><div class="crypto-answer"><p><strong>解。</strong>正式卷提示是 xᵖ⁻¹≡1，不直接给根的指数。p≡2 mod 3 时，d=(2p−1)/3 为整数，且 3d=2(p−1)+1。因此输出 αᵈ，再立方即 α；立方在非零群上是双射。Word 嵌入旧图已写出这个 d，复习时从正式提示自行推出。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q3" open=""><summary>2023 年期末　Q3　用 CRT 求人数</summary><p class="crypto-prompt"><strong>题意。</strong>按每组 9、7、5 人分组分别余 6、2、3，求最小正人数。</p><div class="crypto-answer"><p><strong>解。</strong>令 x≡6 mod 9、2 mod 7、3 mod 5。先令 x=6+9k，代入 mod 7 得 k≡5；于是 x=51+63t。代入 mod 5 得 t≡4，故 x≡303 mod 315，最小正整数 303。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2019-q4" open=""><summary>2019 年期末　Q4　二次剩余子群和满群 DDH</summary><p class="crypto-prompt"><strong>题意。</strong>在 p=2q+1 的模素数乘法群里，证明平方集合是 q 阶子群，证明成员资格等价于 hᑫ=1，并解释满群假设与子群假设的差别。</p><div class="crypto-answer"><p>二次剩余子群。</p><p><strong>解。</strong>模 p 的平方映射是同态，核为 ±1，故像 G 有 (p−1)/2=q 个元素。平方元都有 h^q=1，而次数为 q 的多项式最多 q 个根，因而等价。满乘法群中，生成元 g 的指数奇偶能由该判据区分；在 DH 三元组中，第三个指数奇偶必须等于前两指数奇偶的积，独立随机指数仅以 1/2 满足，因此整个满群上的两种分布不同。该判据在素数阶平方子群中对所有成员相同。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2021-q1" open=""><summary>公钥部分作业　Q1–Q2　平方像的阶与生成元</summary><p class="crypto-prompt"><strong>题意。</strong>证明模 p 的平方像是 q 阶群；若 q 为素数，说明每个非单位元为何都能生成该群。</p><div class="crypto-answer"><p><strong>解。</strong>平方映射像有 q 个元素，闭合、单位元和逆元由乘法同态得到。一个阶为素数 q 的群中非单位元的阶只能是 q，故全体非单位元均可以生成 G。参照 <a href="#crypto-audit-2019">2019 期末 Q4</a>。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2021-q3" open=""><summary>公钥部分作业　Q4(a)(b)(c)　最大公因数和模幂</summary><p class="crypto-prompt"><strong>题意。</strong>应用欧几里得算法计算 gcd(589,722)；再核对 N=77、e=31 的逆元及题目要求的小整数模幂。</p><div class="crypto-answer"><p><strong>解。</strong>gcd(589,722)=19，欧几里得余数依次为 133、57、19、0。N=77 时 φ=60，31²≡1 mod 60，所以 d=31，4³¹ mod 77=4。第三小问用 e=9，所以 gcd(9,60)=3，不能得到标准 RSA 私钥指数，也没有唯一明文。c=36 的模 77 原像为 4、15、37，逐一代入有 m⁹≡36。用 CRT 可得模 11 唯一余数为 4，模 7 则为 1、2、4。</p></div></details></section><section data-review-label="密钥交换与公钥加密" id="crypto-topic-7"><h3>7　密钥交换与公钥加密</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q4" open=""><summary>2023 年期末　Q4　RSA 指数 2 的可行性</summary><p class="crypto-prompt"><strong>题意。</strong>常规 RSA 的公开指数是否可以取 2？用密钥生成条件和映射正确性解释。</p><div class="crypto-answer"><p><strong>解。</strong>正式卷问常规 RSA 能否取 e=2，而旧图把它表述成安全性影响。标准 RSA 的 p、q 是不同的大奇素数，φ(N) 或 λ(N) 为偶数，e=2 无所需逆元。平方也不是该单位群上的双射。先指出密钥不符合定义，不把它当作正常 RSA 再讨论安全水平。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q5" open=""><summary>2023 年期末　Q5　ElGamal 的代数变形</summary><p class="crypto-prompt"><strong>题意。</strong>已知两分量密文对应群消息 gᵃ，a 为一位。讨论能否形成另一个合法密文，分别对应同一位与相反位；区分保持消息和改变消息。</p><div class="crypto-answer"><p><strong>解。</strong>考查 ElGamal 的代数性质。对任意两对合法密文，其分量乘积是明文乘积的加密，随机指数相加；分量取逆对应求逆。乘上独立随机化的单位明文对可改变随机指数而保持 gᵃ；映射 u↦g·u⁻¹ 则在 u∈{1,g} 上交换 g⁰ 和 g¹。这两个性质解释 a⊕b=0 或 1 在代数层面对应的变形，须与可独立解密的正式协议场景区分。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2019-q1" open=""><summary>2019 年期末　Q1　模逆、DH、ElGamal、RSA 验签</summary><p class="crypto-prompt"><strong>题意。</strong>依次求 5 在模 91 下的逆；在 p=17、g=5、私有指数 3、对方公开值 10 时求群阶、公值、共享量；在 p=19、g=3、x=5 下求公值，用 y=7 加密 3 并解密 (5,6)；最后用 N=299、e=7 核验给定的小整数签名关系。</p><div class="crypto-answer"><p>数论、密钥交换与验签。</p><p><strong>解。</strong>5×73=4×91+1，逆元 73。DH 中 q=16，5³ mod 17=6，10³ mod 17=14。ElGamal 中 h=3⁵ mod 19=15，第一分量 3⁷≡2，第二分量 15⁷×3≡1，故密文 (2,1)。对 (5,6)，5⁵≡9，9⁻¹≡17，6×17≡7。RSA 的 5⁷ mod 299=86，σ=5 对 m=5 不成立；乘积关系的题内数值见 <a href="#signatures">RSA 验签与签名代数</a>。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2019-q2" open=""><summary>2019 年期末　Q2　用两种 DDH 分布编码一个比特</summary><p class="crypto-prompt"><strong>题意。</strong>公钥带群和 h=gˣ。比特 0 对应独立均匀指数的 (gʸ,gᶻ)，比特 1 对应 (gʸ,hʸ)。写出密钥生成与解密，计算允许的正确性误差，并解释 DDH 归约。</p><div class="crypto-answer"><p>一位加密与 DDH。</p><p><strong>解。</strong>Gen 选群、阶与生成元，均匀取 x，公开 h=gˣ。解密判断 <code>c₂=c₁ˣ</code> 即输出 1，否则输出 0。明文 1 时恒成立；明文 0 的指数 z 均匀独立，恰有 z≡xy 时误判，概率 1/q。两种加密的分布正对应 DDH 的真实与随机三元组。公钥可直接模拟加密接口，q 非小群时误差可忽略。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2019-q5" open=""><summary>2019 年期末　Q5　一位公钥加密的密文长度下界</summary><p class="crypto-prompt"><strong>题意。</strong>说明 CPA 安全的一位加密，对每个固定 c，密文长度最终必须超过 c log n。用正确解密的输出分布及有限支持规模论证。</p><div class="crypto-answer"><p>短密文下界。</p><p><strong>解。</strong>证明的是对每个常数 c，充分大的 n 均满足 ℓ(n)&gt;c log n。若反复出现长度不超过 c log n，密文空间仅多项式大小。对公钥及固定比特，生成超过密文空间规模一个多项式因子的独立样本；未覆盖的概率质量至多为状态数除以样本数加一，因为每个支持点的漏采质量 p(1−p)^t≤1/(t+1)。正确解密要求两个消息的支持集不交。故小密文空间与该安全定义不兼容。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2021-q2" open=""><summary>公钥部分作业　Q3　把群乘法换成模 p 加法</summary><p class="crypto-prompt"><strong>题意。</strong>考察 ElGamal 第二分量改用加法后，固定消息与变化消息的支持集合。注意原卷图和解答所用消息空间的差异。</p><div class="crypto-answer"><p>书中 11.7。</p><p><strong>解。</strong>印图写 m∈Zq，解答改用 m∈Zp。使用模 p 加法时，第二分量并不是原构造的乘法群运算。若明文取 m=0，第二分量始终在平方集合 G；若明文在 Zp 中均匀，第二分量在全部 p 个余数均匀，落入 G 的精确概率是 q/p，不是精确的 1/2。原 Zq 也可比较固定消息 0 与 1：对奇素数 q，|G∩(G−1)|=(p−3)/4，比例约为 1/2。用二次特征 χ，将 <code>(1+χ(x))(1+χ(x+1))/4</code> 在 x≠0,−1 求和即可复算。恒等式 <code>Σχ(x(x+1))=−1</code> 可由 <code>(2x+1)²−(2y)²=1</code> 的 p−1 组解推出。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2021-q4" open=""><summary>公钥部分作业　Q5　RSA 原像最低位的概念题</summary><p class="crypto-prompt"><strong>题意。</strong>在已给定理论位谓词的前提下，说明奇模数下乘 2 或除 2 与最低位、模数折返之间的算术关系。</p><div class="crypto-answer"><p>书中 11.20。</p><p><strong>解。</strong>题面假定存在在素性与密钥条件正确时总能输出 RSA 原像最低位的理论黑盒。数学问题是说明最低位与求完整原像有归约关系。奇模数下“乘 2 的逆元”的整数表示分两种，偶数用 x/2，奇数用 (x+N)/2。若漏掉奇数的回绕，位与余数结论会错误。这里按抽象黑盒区分假设和结论。</p></div></details></section><section data-review-label="数字签名" id="crypto-topic-8"><h3>8　数字签名</h3><details class="crypto-exam-question" id="crypto-topic-view-paper-2023-final-q6" open=""><summary>2023 年期末　Q6　两把钥匙的三种签名组合</summary><p class="crypto-prompt"><strong>题意。</strong>比较同时签同一完整消息而任一通过、分别签左右半段、分别签随机掩码和掩盖后的字符串。逐一判断整条消息的不可伪造性。</p><div class="crypto-answer"><p><strong>解。</strong>① 两把独立密钥都签同一条完整消息，任一验过即可。对成功伪造均衡地猜测哪一个验证分支有效，至少以其一半概率可归约到基础方案。② 左、右半分别签，标签没有绑定所属完整消息和半块组合。复核域长度时假定每个半块可按规定编码进基础消息空间。③ 第三种验签只检查 r 和 m⊕r 两个同一密钥下的签名。对已验证的任意签名输入 u、v，验证关系把它们解释为 r=v、m=u⊕v，缺少“二者来自同一签名调用”的约束。Word 解答最后一题输出的三元组记号不完整，不能把交换两个分量直接当作新消息，因为 XOR 具有交换律。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2019-q3" open=""><summary>2019 年期末　Q3　Lamport 签名的一次不可伪造性</summary><p class="crypto-prompt"><strong>题意。</strong>从单向函数构造按位揭示原像的签名，给已知一条签名时的归约，说明新消息为何需要此前未揭示的分支。</p><div class="crypto-answer"><p>Lamport 单次签名。</p><p><strong>解。</strong>每个位置 i 为 0、1 各生成一个独立原像，公钥给像；签名只公开对应消息位的一组。不同消息至少一个位置改变，在该位需要新的原像，原像可与原秘密值不同，但其像必须相等。把单向性挑战嵌入随机位置和随机位，猜中这个未在唯一一次签名中公开的位置与位的概率至少为 1/(2ℓ)，故多项式消息长度下非可忽略伪造会矛盾。</p></div></details><details class="crypto-exam-question" id="crypto-topic-view-paper-2021-q5" open=""><summary>公钥部分作业　Q6　截掉少量位或隐藏固定排列</summary><p class="crypto-prompt"><strong>题意。</strong>讨论对签名截掉两位或对前 c 位隐藏固定规模排列后的验证。比较补全次数，以及归约中付出的概率因子。</p><div class="crypto-answer"><p>签名前缀或排列。</p><p><strong>解。</strong>截掉前 2 位时，验证枚举四种可能还原；归约随机猜一个前缀，成功概率至少为原变体的 1/4。随机排列前 c 位时，验证枚举逆排列，归约抓住一个有效排列的概率至少为 1/c!。因为 c 固定，两者为常数因子，基本 EUF-CMA 的新消息条件仍成立。若 c 随安全参数增长，不能沿用该结论。</p></div></details></section></section><details id="crypto-audit">
+<summary>资料索引</summary>
+<nav aria-label="补遗目录"><ul class="topic-links">
+<li><a href="#crypto-audit-lectures">课件与参考资料</a></li>
+<li><a href="#crypto-audit-homework">十次作业</a></li>
+<li><a href="#crypto-audit-papers">九份试题与解答</a></li>
+<li><a href="#crypto-audit-reading">论文与标准</a></li>
+</ul></nav>
+<section id="crypto-audit-lectures">
+<h3>十三份主课件和三份复习资料</h3>
+<div aria-label="课件与复习资料的对应主题" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">来源</th><th scope="col">内容及入口</th></tr></thead>
+<tbody>
+<tr><th scope="row">01-rev.pdf</th><td>古典移位、多表替换、字母频率、Kerckhoffs 准则。频率和先验有关，见 <a href="#classical">古典密码</a> 与 <a href="#crypto-audit-hw1">HW1 统计窗口</a>。</td></tr>
+<tr><th scope="row">01-rev(1).pdf</th><td>相同主线的另一版，补读频率评分的目标值与密钥空间为什么过小。均匀随机挑古典密钥本身并不使一般多字母消息安全，见 <a href="#crypto-audit-2023-mid">2023 期中 Q1</a>。</td></tr>
+<tr><th scope="row">02-rev.pdf</th><td>条件分布、一次一密、左右挑战、密钥空间下界和 Shannon 判据，见 <a href="#classical">完美保密</a>、<a href="#crypto-audit-hw3">逐题证明</a>。</td></tr>
+<tr><th scope="row">03-rev.pdf</th><td>PPT 对手、可忽略、EAV 与 PRG 混合归约，见 <a href="#computational">复杂度和实验</a>、<a href="#crypto-audit-hw4">定义差值</a>。</td></tr>
+<tr><th scope="row">04-rev(1).pdf</th><td>流密码、同步和反馈、LFSR、非线性、RC4 历史和 IV 使用边界。线性模型的可预测性见 <a href="#crypto-audit-reading">Massey 读法</a>，历史协议案例用于辨认随机性假设失效。</td></tr>
+<tr><th scope="row">04-rev(3).pdf</th><td>在旧版主线外加入 F₂ 多项式、周期 2ⁿ−1、线性复杂度与 Berlekamp–Massey。见 <a href="#crypto-audit-hw5">五次本原判定</a>、<a href="#crypto-audit-hw6">周期边界</a>。</td></tr>
+<tr><th scope="row">05-rev(1).pdf</th><td>多消息 EAV、CPA、PRF/PRP 与 PRF 加密。见 <a href="#symmetric">伪随机函数与工作模式</a>、<a href="#crypto-audit-hw6">多次加密</a>。</td></tr>
+<tr><th scope="row">06-rev.pdf</th><td>分组及模式、雪崩、SPN 和 Feistel、DES/3DES/AES。见 <a href="#crypto-audit-2024-mid">四种手算</a>、<a href="#crypto-audit-hw7">模式证明</a>。</td></tr>
+<tr><th scope="row">07-rev.pdf</th><td>完整性目标、固定/可变长度 MAC、AE、CCA 与组合。MAC 认证的是完整消息，见 <a href="#authentication">认证章节</a>、<a href="#crypto-audit-hw9">长度与结构</a>。</td></tr>
+<tr><th scope="row">08-rev.pdf</th><td>抗碰撞、扩展、哈希后认证、HMAC 和生日界。见 <a href="#crypto-audit-hw10">密钥拼接边界</a>、<a href="#crypto-audit-2023-final">期末哈希派生</a>。</td></tr>
+<tr><th scope="row">09-rev.pdf</th><td>单向函数族、候选、hard-core 谓词和最小/多项式扩展，见 <a href="#math">单向性</a>。</td></tr>
+<tr><th scope="row">09-rev(1).pdf</th><td>同一主题另一版，参考章节行有改动，定义主线一致。单向性只限制求某个原像；hard-core 谓词才给出相对输出难预测的一位。见 <a href="#math">困难性和谓词</a>。</td></tr>
+<tr><th scope="row">10a-rev.pdf</th><td>整除、模、群及困难性预备。复习顺序：先求群阶，检查指数与群阶互素，再看消元是否可逆。见 <a href="#crypto-audit-2019">群与数论计算</a>、<a href="#crypto-audit-2021">无唯一 RSA 逆</a>。</td></tr>
+<tr><th scope="row">3 个问题.pdf</th><td>安全依赖攻击者能力；计算是数学抽象，也依赖通信、存储与测量的物理实现。零知识证明和 DH 是关联线索，概念入口为 <a href="#computational">安全实验与模型</a>。</td></tr>
+<tr><th scope="row">CheatSheetFinal.pdf</th><td>从渐近定义、模式与认证到数论、密钥交换、签名的速查。用 <a href="#crypto-audit-papers">期末逐题</a> 校准其中缩写指向的条件，先分保密与完整性，再选计算或归约。</td></tr>
+<tr><th scope="row">HIT-Crypto.zip</th><td>14 份章节课件、14 篇专题笔记与说明、README 与许可。块密码和理论 PRP 分开，可对照 <a href="#symmetric">SPN/Feistel 与模式</a>；MAC/CRHF 与 AE 分组见 <a href="#authentication">认证章节</a>；公钥理论、RSA、DH、签名分别跳 <a href="#public-key">公钥加密</a>和<a href="#signatures">签名</a>。另见 <a href="#crypto-audit-protocols">协议专题</a>。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="crypto-audit-reading">
+<h3>六份参考论文与标准</h3>
+<ul><li><a href="#crypto-reading-information">Shannon：信息论</a></li><li><a href="#crypto-reading-secrecy">Shannon：保密系统</a></li><li><a href="#crypto-reading-massey">Massey：最短线性递推与 BCH 译码</a></li><li><a href="#crypto-reading-grain">Grain：两类反馈移位寄存器</a></li><li><a href="#crypto-reading-trivium">Trivium：初始化、运行与周期</a></li><li><a href="#crypto-reading-zuc">ZUC：状态、非线性与测试向量</a></li></ul></section>
+</details></section></main>
+<script defer="" src="../reading-nav.js"></script></body>
+</html>

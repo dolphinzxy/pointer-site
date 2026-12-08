@@ -1,0 +1,33 @@
+.course-archive-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.6rem;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid var(--ink, #171914);
+	background: var(--ink, #171914);
+	color: var(--paper, #fcfbf7) !important;
+	font: 700 1.125rem/1.2 var(--sans, sans-serif);
+	text-decoration: none !important;
+	white-space: nowrap;
+}
+
+.course-archive-link:hover,
+.course-archive-link:focus-visible {
+	background: var(--accent, #395341);
+	border-color: var(--accent, #395341);
+	color: #fff !important;
+}
+
+@media (max-width: 38rem) {
+	.course-archive-link {
+		min-height: 2.5rem;
+		font-size: 1.125rem;
+	}
+}
+
+@media print {
+	.course-archive-link {
+		display: none !important;
+	}
+}

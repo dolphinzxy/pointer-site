@@ -1,0 +1,129 @@
+/* 课程讲义与题库共用一栏正文和一个目录。 */
+.review-reader {
+  --paper: #fcfbf7;
+  --ink: #171914;
+  --accent: #3b503e;
+  --column: 45rem;
+}
+
+.review-ready [hidden] { display: none !important; }
+.review-reader .mast { z-index: 5; }
+.review-reader .mast-inner { position: relative; }
+.review-reader .mast h1 { font-size: clamp(1.05rem, 3vw, 1.25rem); }
+.review-reader .mast-actions { display: flex; align-items: center; gap: clamp(.65rem, 2.5vw, 1.25rem); }
+
+.review-reader .mast nav a[aria-current],
+.review-mode-tabs a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .37em;
+  text-decoration-thickness: 2px;
+}
+
+.review-reader .mast summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  gap: .45rem;
+  font: .95rem/1.4 var(--sans);
+  white-space: nowrap;
+}
+.review-reader .mast summary::-webkit-details-marker { display: none; }
+.review-contents summary::after {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-.15rem) rotate(45deg);
+}
+.review-contents[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.review-reader .mast .review-directory {
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto auto;
+  display: block;
+  width: min(26rem, 100%);
+  max-height: min(75dvh, 36rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  padding: .5rem 1rem;
+  background: var(--paper);
+  box-shadow: 0 .5rem 1.4rem rgb(23 25 20 / .09);
+}
+.review-directory ul { list-style: none; margin: .35rem 0; padding: 0; }
+.review-directory ul ul { padding-inline-start: 1.15rem; }
+.review-directory li { margin: 0; }
+.review-reader .mast .review-directory a { display: flex; padding: .35rem .15rem; }
+.review-directory .review-return { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+.review-reader [data-review-panel] > section:first-of-type > h2,
+.review-reader [data-review-panel] > h2:first-child { margin-top: 0; }
+.review-reader [data-review-panel="learn"] > section > h2 {
+  text-align: center;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-block-end: 1.45rem;
+}
+.review-reader .review-scope { margin-block: 0 2rem; }
+.review-reader .review-scope > p { margin-top: 0; }
+.review-reader .review-scope + section > h2 { margin-top: 0; }
+.review-reader .retired-anchor { display: block; }
+
+.review-reader main { min-height: 65vh; }
+.review-reader main :is(section, details) { min-width: 0; }
+.review-reader main img { object-fit: contain; }
+.review-mode-tabs { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: -.2rem 0 1.65rem; font: .95rem/1.5 var(--sans); }
+.review-mode-tabs a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+.review-reader [data-review-mode] { padding-block-end: 1.05rem; }
+.review-reader .review-chapter-examples { margin-block: 1.55rem; }
+.review-reader details > :is(details, section) { margin-inline-start: .6rem; }
+
+@media (max-width: 38rem) {
+  .review-reader .mast-inner, .review-reader main { width: calc(100% - 2rem); }
+  .review-reader .mast-inner { min-height: 3.2rem; }
+  .review-reader .mast nav { gap: .72rem; }
+  .review-reader .mast nav a, .review-reader .mast summary { min-height: 2.5rem; }
+}
+@media print {
+  .review-reader .mast-actions, .review-mode-tabs { display: none; }
+  .review-reader .mast-inner, .review-reader main { width: 100%; }
+}
+
+/* 讲义沿用窄栏排版，题集中的同卷、同节内容连排。 */
+.review-reader .chapter-unit { margin-block: 2.2rem; }
+.review-reader .chapter-unit > h3 {
+  text-align: center;
+  font-size: clamp(1.22rem, 3.1vw, 1.45rem);
+  font-weight: 600;
+}
+.review-reader .worked-example { margin-block: 1.1rem 1.6rem; }
+.review-reader .worked-example > h4 { margin-bottom: .55rem; }
+.problem-book .linear-paper,
+.problem-book .linear-topic-group { margin-inline-start: 0; }
+.problem-book [data-review-mode] h2 { margin-top: 2.9rem; }
+.problem-book [data-review-mode] > .linear-year:first-child > section:first-of-type > h2,
+.problem-book [data-review-mode] > section:first-child > h2 { margin-top: .4rem; }
+.problem-book .book-problem {
+  padding-block: .85rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.problem-book .book-problem > :is(h3, h4):first-child {
+  font-size: clamp(1.02rem, 3.1vw, 1.17rem);
+  margin: 0 0 .6rem;
+}
+.problem-book .book-problem > h4:not(:first-child) {
+  margin: 1rem 0 .35rem;
+  font-size: 1rem;
+}
+.problem-book .problem-stem p { margin-block: .45rem; }
+.problem-book math { max-width: 100%; }
+.problem-book .formula { max-width: 100%; padding-block: .45rem; }
+.problem-book .linear-topic-subgroup > h3 { margin-block: 1.6rem .3rem; }
+.review-reader .review-directory a { line-height: 1.4; }
+@media print {
+  .problem-book .linear-paper:not(:first-child) > h2,
+  .problem-book .linear-topic-group:not(:first-child) > h2 { break-before: page; }
+  .problem-book .book-problem { break-inside: avoid-page; }
+}

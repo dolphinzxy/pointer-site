@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="基于数据库系统概论期末复习讲义与历年卷整理的 SQL 全知识点、例题、答题模板与自测。" name="description"/>
+<title>数据库系统概论 · SQL 期末通关讲义</title>
+<style>
+    :root {
+      --ink: #17202f;
+      --muted: #5f6c7b;
+      --paper: #fbfaf6;
+      --paper-2: #f2efe7;
+      --card: #ffffff;
+      --navy: #112b3c;
+      --navy-2: #193e53;
+      --teal: #007c78;
+      --teal-soft: #dff3ef;
+      --orange: #e36d3d;
+      --orange-soft: #fff0e8;
+      --red: #bd3f3f;
+      --red-soft: #fdeaea;
+      --green: #287a4b;
+      --green-soft: #e8f5ec;
+      --blue: #315f9d;
+      --blue-soft: #eaf1fc;
+      --line: #ddd9cf;
+      --shadow: 0 16px 40px rgba(27, 37, 50, .08);
+      --radius: 18px;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(0, 124, 120, .09), transparent 24rem),
+        radial-gradient(circle at 92% 8%, rgba(227, 109, 61, .09), transparent 22rem),
+        var(--paper);
+      font-family: var(--sans);
+      line-height: 1.75;
+    }
+    a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    ::selection { color: #fff; background: var(--teal); }
+
+    #reading-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 120;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), #42b9aa, var(--orange));
+      box-shadow: 0 1px 8px rgba(0,0,0,.15);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      max-width: 1500px;
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 22px 36px;
+      color: #ecf4f4;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 24%),
+        var(--navy);
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .brand { margin-bottom: 24px; }
+    .brand-kicker {
+      color: #8fd4ca;
+      font: 700 11px/1.4 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .brand h1 {
+      margin: 6px 0 5px;
+      color: #fff;
+      font: 700 22px/1.25 var(--serif);
+      letter-spacing: .02em;
+    }
+    .brand p { margin: 0; color: #a9bdc7; font-size: 13px; }
+
+    .side-search {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .side-search input {
+      width: 100%;
+      padding: 10px 12px 10px 34px;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      outline: none;
+    }
+    .side-search input:focus { border-color: #70c9bf; box-shadow: 0 0 0 3px rgba(112,201,191,.13); }
+    .side-search::before {
+      content: "⌕";
+      position: absolute;
+      left: 12px;
+      top: 9px;
+      color: #91aab6;
+      font-size: 18px;
+    }
+
+    .nav-label {
+      margin: 20px 9px 8px;
+      color: #7893a0;
+      font: 700 10px/1 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .toc { display: grid; gap: 3px; }
+    .toc a {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 7px 9px;
+      color: #c7d7dd;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .18s ease;
+    }
+    .toc a:hover, .toc a.active {
+      color: #fff;
+      background: rgba(255,255,255,.09);
+      transform: translateX(2px);
+    }
+    .toc .num {
+      width: 22px;
+      color: #6fbfb5;
+      font: 700 10px/1 var(--mono);
+      flex: 0 0 auto;
+    }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .side-btn {
+      padding: 8px 9px;
+      color: #dce9ec;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .side-btn:hover { background: rgba(255,255,255,.12); }
+
+    .main {
+      min-width: 0;
+      padding: 0 56px 100px;
+    }
+    .content { max-width: 1000px; margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 32px 0 30px;
+      padding: 58px 56px 52px;
+      color: #fff;
+      background:
+        linear-gradient(125deg, rgba(0,124,120,.97), rgba(18,73,92,.97) 58%, rgba(17,43,60,.98));
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+    }
+    .hero::before { width: 260px; height: 260px; right: -75px; top: -95px; }
+    .hero::after { width: 360px; height: 360px; right: -120px; bottom: -245px; }
+    .hero-kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      color: #d4fff6;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero h2 {
+      max-width: 760px;
+      margin: 20px 0 14px;
+      font: 800 clamp(38px, 6vw, 70px)/1.05 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .hero h2 span { color: #ffd6bd; }
+    .hero .lead {
+      max-width: 720px;
+      margin: 0;
+      color: #d4e4e8;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 34px;
+    }
+    .hero-stat {
+      padding: 14px 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 13px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-stat strong { display: block; color: #fff; font: 800 24px/1.1 var(--mono); }
+    .hero-stat span { color: #bdd2d8; font-size: 12px; }
+
+    .quick-start {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      gap: 18px;
+      margin: 0 0 34px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 25px rgba(27,37,50,.05);
+    }
+    .quick-start h3 { margin: 0 0 5px; font: 700 20px/1.3 var(--serif); }
+    .quick-start p { margin: 0; color: var(--muted); font-size: 14px; }
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .quick-steps div {
+      padding: 11px 12px;
+      background: var(--paper-2);
+      border-radius: 10px;
+    }
+    .quick-steps b { color: var(--ink); }
+
+    section {
+      scroll-margin-top: 24px;
+      margin-top: 68px;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 24px;
+      padding-bottom: 17px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .section-num {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 13px;
+      font: 800 15px/1 var(--mono);
+    }
+    .section-head h2 {
+      margin: 0;
+      font: 800 clamp(27px, 4vw, 40px)/1.18 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    h3 {
+      margin: 34px 0 12px;
+      font: 750 24px/1.35 var(--serif);
+      letter-spacing: -.01em;
+    }
+    h4 {
+      margin: 24px 0 9px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    p { margin: 10px 0; }
+    ul, ol { padding-left: 1.45em; }
+    li { margin: 5px 0; }
+    strong { color: #0f2c3d; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      padding: 19px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .card h4 { margin: 0 0 7px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--teal);
+      font: 700 10px/1 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .callout {
+      margin: 20px 0;
+      padding: 17px 19px 17px 21px;
+      border-left: 5px solid;
+      border-radius: 0 12px 12px 0;
+    }
+    .callout b.title { display: block; margin-bottom: 4px; font-size: 14px; }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout.core { background: var(--teal-soft); border-color: var(--teal); }
+    .callout.trap { background: var(--orange-soft); border-color: var(--orange); }
+    .callout.exam { background: var(--blue-soft); border-color: var(--blue); }
+    .callout.success { background: var(--green-soft); border-color: var(--green); }
+    .callout.danger { background: var(--red-soft); border-color: var(--red); }
+
+    .formula {
+      margin: 18px 0;
+      padding: 18px 20px;
+      color: #eaf4f6;
+      background: var(--navy);
+      border-radius: 13px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .table-wrap {
+      margin: 18px 0;
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #ebe7dd;
+    }
+    th {
+      color: #fff;
+      background: var(--navy-2);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #faf9f5; }
+    td code, p code, li code { white-space: nowrap; }
+
+    code {
+      padding: .14em .38em;
+      color: #9b3e20;
+      background: #f3eee4;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: .91em;
+    }
+    .sql-block {
+      position: relative;
+      margin: 16px 0;
+      background: #101b27;
+      border: 1px solid #263747;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sql-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 40px;
+      padding: 7px 10px 7px 16px;
+      color: #8fa8b6;
+      background: #152433;
+      border-bottom: 1px solid #263747;
+      font: 600 11px/1 var(--mono);
+      letter-spacing: .07em;
+    }
+    .copy-btn {
+      padding: 6px 10px;
+      color: #bbd0d8;
+      background: #1c3041;
+      border: 1px solid #31495c;
+      border-radius: 7px;
+      font-size: 11px;
+    }
+    .copy-btn:hover { color: #fff; background: #29465d; }
+    pre {
+      margin: 0;
+      padding: 18px 20px 20px;
+      overflow-x: auto;
+      color: #e8edf1;
+      line-height: 1.68;
+      tab-size: 2;
+    }
+    pre code {
+      padding: 0;
+      color: inherit;
+      background: transparent;
+      border-radius: 0;
+      font-size: 13.5px;
+      white-space: pre;
+    }
+    .kw { color: #7fd7ea; font-weight: 650; }
+    .str { color: #f4c777; }
+    .comment { color: #8094a1; font-style: italic; }
+
+    details.answer {
+      margin: 16px 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    details.answer > summary {
+      padding: 14px 17px;
+      color: var(--teal);
+      background: #f7faf8;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.answer > summary::-webkit-details-marker { display: none; }
+    details.answer > summary::before {
+      content: "▶";
+      display: inline-block;
+      margin-right: 8px;
+      font-size: 10px;
+      transition: transform .18s ease;
+    }
+    details.answer[open] > summary::before { transform: rotate(90deg); }
+    .answer-body { padding: 6px 18px 18px; border-top: 1px solid var(--line); }
+
+    .example {
+      margin: 24px 0;
+      padding: 23px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal);
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(27,37,50,.04);
+    }
+    .example-label {
+      color: var(--teal);
+      font: 800 11px/1 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .example h4 { margin-top: 7px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+      margin: 18px 0;
+    }
+    .check-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      margin-top: 4px;
+      accent-color: var(--teal);
+      flex: 0 0 auto;
+    }
+    .check-item span { color: var(--muted); font-size: 14px; }
+    .check-item input:checked + span { color: #8b948f; text-decoration: line-through; }
+
+    .accordion-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .tool-btn {
+      padding: 8px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .tool-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+    .badge {
+      display: inline-flex;
+      padding: 2px 7px;
+      color: var(--red);
+      background: var(--red-soft);
+      border-radius: 999px;
+      font: 700 10px/1.6 var(--mono);
+      white-space: nowrap;
+    }
+    .badge.mid { color: var(--orange); background: var(--orange-soft); }
+    .badge.low { color: var(--green); background: var(--green-soft); }
+
+    .exam-map {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .exam-map div {
+      min-height: 112px;
+      padding: 15px;
+      color: #e7f1f2;
+      background: var(--navy-2);
+      border-radius: 13px;
+    }
+    .exam-map b { display: block; margin-bottom: 5px; color: #fff; }
+    .exam-map span { color: #adbec6; font-size: 12px; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .flow div {
+      position: relative;
+      min-height: 90px;
+      padding: 13px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .flow b { display: block; margin-bottom: 4px; color: var(--teal); font-family: var(--mono); }
+
+    .footer {
+      margin-top: 80px;
+      padding: 28px 0 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .mobile-bar { display: none; }
+    body.nav-open .sidebar { transform: translateX(0); }
+    .search-hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 245px minmax(0, 1fr); }
+      .main { padding: 0 30px 80px; }
+      .hero { padding: 46px 38px 42px; }
+      .cards.three { grid-template-columns: 1fr 1fr; }
+      .exam-map { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .layout { display: block; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 100;
+        width: 286px;
+        transform: translateX(-102%);
+        transition: transform .22s ease;
+        box-shadow: 20px 0 50px rgba(0,0,0,.2);
+      }
+      .mobile-bar {
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 54px;
+        padding: 9px 16px;
+        color: #fff;
+        background: rgba(17,43,60,.96);
+        backdrop-filter: blur(10px);
+      }
+      .mobile-bar b { font: 700 14px/1.2 var(--serif); }
+      .mobile-bar button {
+        padding: 7px 10px;
+        color: #fff;
+        background: rgba(255,255,255,.1);
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 8px;
+      }
+      .main { padding: 0 16px 70px; }
+      .hero { margin-top: 18px; padding: 38px 24px 32px; border-radius: 20px; }
+      .hero h2 { font-size: 40px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+      .quick-start, .two-col { grid-template-columns: 1fr; }
+      .quick-steps { grid-template-columns: 1fr; }
+      .cards, .cards.three { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      section { margin-top: 52px; }
+      .section-head { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+      .section-num { width: 40px; height: 40px; border-radius: 11px; }
+    }
+    @media (max-width: 480px) {
+      .hero-grid, .exam-map, .flow { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 34px; }
+      .hero .lead { font-size: 15px; }
+      th, td { padding: 9px 10px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      #reading-progress, .sidebar, .mobile-bar, .sidebar-actions, .copy-btn, .accordion-tools { display: none !important; }
+      .layout { display: block; }
+      .main { padding: 0; }
+      .content { max-width: none; }
+      .hero { margin: 0 0 20px; padding: 25px; color: #000; background: #fff; border: 2px solid #111; box-shadow: none; }
+      .hero h2, .hero .lead, .hero-stat strong, .hero-stat span { color: #000; }
+      .hero-kicker, .hero-stat { color: #000; background: #fff; border-color: #bbb; }
+      .hero-grid { margin-top: 15px; }
+      section { break-inside: auto; margin-top: 34px; }
+      .example, .callout, .card, .sql-block, details.answer { break-inside: avoid; }
+      details.answer, details.answer > .answer-body { display: block; }
+      a { color: #000; }
+    }
+  </style>
+<style>
+:root {
+  --paper: #fdfcf9;
+  --ink: #25251f;
+  --muted: #51554d;
+  --line: #d8d7ce;
+  --paper-2: #f3f3ef;
+  --card: var(--paper);
+  --teal: #395341;
+  --teal-soft: #eef1ea;
+  --navy: #344338;
+  --shadow: none;
+  --radius: .25rem;
+  --serif: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+}
+html { scroll-behavior: auto; scroll-padding-top: 6rem; }
+body { background: var(--paper); font: 17px/1.85 var(--serif); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.skip { position: fixed; z-index: 5; top: .5rem; left: .75rem; padding: .4rem .8rem; background: var(--paper); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.reading-mast { position: sticky; z-index: 3; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.reading-mast-inner { position: relative; display: flex; width: min(45rem, calc(100% - 2.5rem)); margin: auto; align-items: center; gap: .35rem .95rem; min-height: 3.5rem; flex-wrap: wrap; padding-block: .5rem; }
+.reading-mast h1 { font: 700 1.12rem/1.35 var(--serif); margin: 0 auto 0 0; }
+.reading-mast h1 a { color: var(--ink); text-decoration: none; }
+.reading-links { display: flex; gap: .8rem; }
+.reading-links, .reading-menu { font: .95rem/1.45 var(--sans); }
+.reading-links a { color: var(--teal); text-decoration: none; }
+.reading-links a:hover { text-decoration: underline; }
+.reading-menu summary { cursor: pointer; padding-block: .35rem; }
+.reading-panel { position: absolute; inset: 100% 0 auto auto; width: min(23rem, 100%); max-height: calc(100vh - 6rem); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: .8rem; border: 1px solid var(--line); box-shadow: 0 .4rem 1.5rem #25251f14; }
+#navSearch { width: 100%; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .2rem; padding: .4rem .6rem; margin-bottom: .4rem; }
+.toc { gap: 0; }
+.toc a { display: block; color: var(--ink); padding: .4rem .25rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: inherit; }
+.toc a:hover, .toc a.active { color: var(--teal); background: var(--paper-2); }
+.sidebar-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.side-btn, .side-btn:hover { color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: .2rem; }
+.main { width: min(45rem, calc(100% - 2.5rem)); min-width: 0; margin: auto; padding: 2.6rem 0 4rem; overflow-wrap: anywhere; }
+.content { min-width: 0; max-width: none; }
+section { scroll-margin-top: 0; margin-top: 3rem; }
+section:first-child { margin-top: 0; }
+.section-head { display: block; margin-bottom: 1.05rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+.section-head h2 { font-size: 1.6rem; }
+.section-head p { font-size: 1rem; }
+section h3 { font-size: 1.22rem; }
+.exam-map, .flow, .cards, .cards.three, .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.exam-map > div, .flow > div, .callout, .card, .example, details.answer { background: transparent; color: var(--ink); border: 0; box-shadow: none; border-radius: 0; }
+.exam-map > div, .flow > div, .card { border-top: 1px solid var(--line); padding: .65rem .2rem; }
+.exam-map span, .flow span { font-size: .95rem; color: var(--muted); }
+.callout, .example { border-inline-start: 2px solid var(--line); padding: .25rem .9rem; }
+details.answer { border-block-end: 1px solid var(--line); }
+details.answer > summary { color: var(--teal); background: transparent; }
+.table-wrap, pre { min-width: 0; max-width: 100%; overflow-x: auto; }
+td code, p code, li code { white-space: normal; overflow-wrap: anywhere; }
+.sql-block { min-width: 0; max-width: 100%; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); box-shadow: none; }
+.sql-head { color: var(--ink); background: transparent; border-bottom: 1px solid var(--line); }
+.sql-head .copy-btn { margin-left: auto; color: var(--teal); background: var(--paper); border-color: var(--line); }
+.sql-block pre, .sql-block pre code { color: var(--ink); background: transparent; }
+.footer { font-size: .95rem; }
+@media (max-width: 38rem) {
+  body { font-size: 16px; }
+  .main { padding-top: 1.8rem; }
+  .reading-mast-inner { column-gap: .65rem; }
+  .reading-links { gap: .6rem; }
+  .exam-map, .flow, .cards, .cards.three, .two-col { grid-template-columns: minmax(0, 1fr); }
+}
+.tag { font-size: .93rem; }
+.example-label { font-size: .96rem; }
+@media print {
+  @page { margin: 17mm; }
+  .reading-links, .reading-menu, .skip { display: none; }
+  .reading-mast { position: static; }
+  .reading-mast-inner { width: 100%; min-height: 0; padding: 0 0 .5rem; }
+  .main { width: 100%; padding: 1rem 0 0; }
+  body { background: white; font-size: 11pt; line-height: 1.55; }
+  h2, h3, h4, summary { break-after: avoid; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+.exam-map b { color: var(--ink); }
+.table-wrap { border-radius: 0; }
+.table-wrap table { min-width: 29rem; }
+.table-wrap th { color: var(--ink); background: var(--paper-2); }
+.section-head p, .exam-map span { color: var(--muted); }
+@media print { .table-wrap table { min-width: 0; } }
+</style>
+<link href="../site-review.css" rel="stylesheet"/><link href="/courses/site-integration.css" rel="stylesheet"/></head>
+<body class="fr-course">
+<a class="skip" href="#main">跳到正文</a>
+<header class="reading-mast"><div class="reading-mast-inner">
+<h1><a href="#main">SQL 期末通关讲义</a></h1>
+<nav aria-label="主要导航" class="reading-links">
+<a href="#papers">往年题</a>
+</nav>
+<details class="reading-menu">
+<summary>目录</summary>
+<div class="reading-panel"><a class="review-home" href="/">全部课程</a>
+<input aria-label="搜索章节" id="navSearch" placeholder="搜索章节" type="search"/>
+<nav aria-label="讲义目录" class="toc" id="toc">
+<a href="#map">考前地图</a>
+<a href="#schema">示例数据库</a>
+<a href="#foundation">SQL 总框架</a>
+<a href="#ddl">数据定义 DDL</a>
+<a href="#single">单表查询</a>
+<a href="#join">连接查询</a>
+<a href="#nested">嵌套查询</a>
+<a href="#set">集合与派生表</a>
+<a href="#dml">增删改 DML</a>
+<a href="#view">视图</a>
+<a href="#security">权限控制</a>
+<a href="#integrity">完整性与触发器</a>
+<a href="#null">空值专题</a>
+<a href="#ra">关系代数</a>
+<a href="#er">ER 转关系</a>
+<a href="#normal">范式分解</a>
+<a href="#templates">万能答题模板</a>
+<a href="#papers">往年题实战</a>
+<a href="#final">考前清单</a>
+</nav>
+<div class="sidebar-actions">
+<button class="side-btn" id="openAll" type="button">展开答案</button>
+<button class="side-btn" id="closeAll" type="button">收起答案</button>
+<button class="side-btn" id="resetProgress" type="button">重置进度</button>
+<button class="side-btn" id="printGuide" type="button">打印讲义</button>
+</div>
+</div>
+</details>
+</div></header>
+<main class="main" id="main" tabindex="-1">
+<div class="content">
+<section id="map">
+<div class="section-head">
+<div>
+<h2>考点分布</h2>
+</div>
+</div>
+<div class="exam-map">
+<div><b>SQL 综合 15—25 分</b><span>多表查询、GROUP BY / HAVING、建表、视图、更新；常与关系代数同题出现。</span></div>
+<div><b>关系代数 10—15 分</b><span>投影、选择、连接、集合运算；高难题常用除法表达“全部”。</span></div>
+<div><b>ER 与关系模式 10—15 分</b><span>画图、转换、标主码与外码；注意联系属性和 M:N 联系。</span></div>
+<div><b>范式 10—15 分</b><span>求函数依赖、候选码、判断 2NF/3NF、逐步分解。</span></div>
+</div>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead>
+<tr><th>考点</th><th>近年出现方式</th><th>必须掌握的产物</th></tr>
+</thead>
+<tbody>
+<tr><td>SELECT 查询</td><td>学生选课、部门员工项目、中文业务表</td><td>能独立写出连接、分组、子查询</td></tr>
+<tr><td>CREATE TABLE</td><td>指定类型、主键、外键、CHECK</td><td>表级/列级约束不混用</td></tr>
+<tr><td>CREATE VIEW</td><td>工作量视图、专业学生视图</td><td>会定义、查询、说明可更新性</td></tr>
+<tr><td>GROUP BY / HAVING</td><td>人数、平均分、总工时、预算筛选</td><td>分清“筛行”与“筛组”</td></tr>
+<tr><td>嵌套 / EXISTS</td><td>至少、所有、没有、同一人</td><td>能写相关子查询与全称量词</td></tr>
+<tr><td>GRANT / REVOKE</td><td>选择、简答</td><td>权限、对象、用户、传播完整</td></tr>
+<tr><td>ER / 范式</td><td>综合题固定搭配</td><td>1:1、1:N、M:N 转换与 3NF 分解</td></tr>
+<tr><td>触发器 / 断言</td><td>2024 年大题、简答</td><td>看懂事件—条件—动作结构</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout exam">
+<b class="title">从往年卷看命题规律</b>
+<p>
+              2025 秋两版回忆均出现：查询、建表、创建视图、更新、GROUP BY / HAVING、范式分解、ER 转换。
+              2024 卷还出现触发器、断言、建表。结论很明确：<strong>不要只背 SELECT，DDL 与约束同样是送分题。</strong>
+</p>
+</div>
+</section>
+<section id="schema">
+<div class="section-head">
+<div>
+<h2>统一示例数据库：先记住这张“地图”</h2>
+<p>后面绝大多数查询都围绕 Student、Course、SC 三张表展开。</p>
+</div>
+</div>
+<div class="cards three">
+<div class="card">
+<h4>Student</h4>
+<p><code>Sno</code> 学号、<code>Sname</code> 姓名、<code>Ssex</code> 性别、<code>Sage</code> 年龄、<code>Sdept</code> 系名。</p>
+<p><strong>主码：</strong>Sno</p>
+</div>
+<div class="card">
+<h4>Course</h4>
+<p><code>Cno</code> 课程号、<code>Cname</code> 课程名、<code>Teacher</code> 任课教师。</p>
+<p><strong>主码：</strong>Cno</p>
+</div>
+<div class="card">
+<span class="tag">M:N 联系</span>
+<h4>SC</h4>
+<p><code>Sno</code> 学号、<code>Cno</code> 课程号、<code>Grade</code> 成绩。</p>
+<p><strong>主码：</strong>(Sno, Cno)</p>
+</div>
+</div>
+<div class="two-col">
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>Student</th><th>Sno</th><th>Sname</th><th>Ssex</th><th>Sage</th><th>Sdept</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>S01</td><td>张三</td><td>男</td><td>19</td><td>计算机</td></tr>
+<tr><td>2</td><td>S02</td><td>李四</td><td>女</td><td>20</td><td>计算机</td></tr>
+<tr><td>3</td><td>S03</td><td>王五</td><td>男</td><td>21</td><td>软件</td></tr>
+<tr><td>4</td><td>S04</td><td>赵六</td><td>女</td><td>19</td><td>软件</td></tr>
+<tr><td>5</td><td>S05</td><td>孙七</td><td>男</td><td>22</td><td>信息安全</td></tr>
+</tbody>
+</table>
+</div>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>Course</th><th>Cno</th><th>Cname</th><th>Teacher</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>C01</td><td>数据库</td><td>王老师</td></tr>
+<tr><td>2</td><td>C02</td><td>操作系统</td><td>李老师</td></tr>
+<tr><td>3</td><td>C03</td><td>软件工程</td><td>赵老师</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>SC</th><th>Sno</th><th>Cno</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>S01</td><td>C01</td><td>92</td></tr>
+<tr><td>2</td><td>S01</td><td>C02</td><td>88</td></tr>
+<tr><td>3</td><td>S02</td><td>C01</td><td>95</td></tr>
+<tr><td>4</td><td>S02</td><td>C03</td><td>91</td></tr>
+<tr><td>5</td><td>S03</td><td>C02</td><td>76</td></tr>
+<tr><td>6</td><td>S03</td><td>C03</td><td>84</td></tr>
+<tr><td>7</td><td>S05</td><td>C01</td><td>55</td></tr>
+<tr><td>8</td><td>S05</td><td>C02</td><td>60</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout core">
+<b class="title">看查询题时先画这条“路径”</b>
+<p><code>Student.Sno = SC.Sno</code>，再通过 <code>SC.Cno = Course.Cno</code>。只要输出里同时需要“学生属性”和“课程属性”，通常就要经过 <code>SC</code> 这张连接表。</p>
+</div>
+</section>
+<section id="foundation">
+<div class="section-head">
+<div>
+<h2>SQL 总框架：九个动词包打全场</h2>
+<p>先建立分类意识，考试才不会把查询、定义、更新、授权混在一起。</p>
+</div>
+</div>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>类别</th><th>动词</th><th>功能</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td>DDL 数据定义</td><td>CREATE / ALTER / DROP</td><td>定义模式、表、视图、索引</td><td>创建 SC 表</td></tr>
+<tr><td>DQL 数据查询</td><td>SELECT</td><td>检索数据</td><td>查询高级工程师所在部门</td></tr>
+<tr><td>DML 数据操纵</td><td>INSERT / UPDATE / DELETE</td><td>增、改、删元组</td><td>项目工时加 50</td></tr>
+<tr><td>DCL 数据控制</td><td>GRANT / REVOKE</td><td>授权与收回权限</td><td>把 SELECT 权限授给 U1</td></tr>
+</tbody>
+</table>
+</div>
+<h3>一条 SELECT 的真实加工顺序</h3>
+<div class="formula">FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</div>
+<p>
+            写作顺序是 <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...</code>，
+            但理解结果时应按上面的加工顺序。尤其记住：<strong>WHERE 看不到 SELECT 中刚起的别名，也先于分组执行。</strong>
+</p>
+<div class="callout trap">
+<b class="title">最容易混的两个“筛选”</b>
+<p><strong>WHERE 筛行：</strong>在分组前，对一条条学生/选课记录判断。不能用聚合函数。<br/>
+<strong>HAVING 筛组：</strong>在分组后，对每组判断，专用于 <code>COUNT / AVG / SUM / MAX / MIN</code> 等条件。</p>
+</div>
+<h3>SQL 的标准写法约定</h3>
+<ul>
+<li>字符串常量使用单引号：<code>'计算机'</code>。</li>
+<li>SQL 关键字通常大小写不敏感，考试建议大写关键字、普通列名原样书写。</li>
+<li>语句末尾写分号，尤其是多条语句连续出现时。</li>
+<li>NULL 不是 0，也不是空字符串；判断用 <code>IS NULL</code>，不能用 <code>= NULL</code>。</li>
+<li>多表查询若列名相同，要写表名前缀：<code>Student.Sno</code>、<code>SC.Sno</code>。</li>
+</ul>
+</section>
+<section id="ddl">
+<div class="section-head">
+<div>
+<h2>数据定义 DDL：建表是必须拿满分的大题</h2>
+<p>步骤固定：写表名 → 逐个列与类型 → 单列约束 → 表级复合约束 → 外键引用。</p>
+</div>
+</div>
+<h3>1. 模式 Schema</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 模式</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE SCHEMA</span> "S-C-SC" <span class="kw">AUTHORIZATION</span> WANG;
+
+<span class="kw">DROP SCHEMA</span> Test <span class="kw">CASCADE</span>;
+<span class="comment">-- CASCADE：连同模式中的对象一起删除</span>
+<span class="comment">-- RESTRICT：模式中有对象时拒绝删除</span></code></pre>
+</div>
+<h3>2. CREATE TABLE 完整骨架</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 建表模板</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE TABLE</span> 表名 (
+  列名 数据类型 [<span class="kw">NOT NULL</span> | <span class="kw">UNIQUE</span> | <span class="kw">CHECK</span> (...)] ,
+  ...,
+  [<span class="kw">PRIMARY KEY</span> (列名[, 列名...])],
+  [<span class="kw">FOREIGN KEY</span> (外码列) <span class="kw">REFERENCES</span> 被参照表(主码列)
+      [<span class="kw">ON DELETE</span> CASCADE | SET NULL | NO ACTION]
+      [<span class="kw">ON UPDATE</span> CASCADE | SET NULL | NO ACTION]]
+);</code></pre>
+</div>
+<div class="example">
+<div class="example-label">核心例题 · 往年高频</div>
+<h4>创建选课表 SC：Sno 定长 6、Cno 定长 8、Grade 短整数；定义主键和外键。</h4>
+<details class="answer">
+<summary>展开完整答案与逐句解释</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE TABLE</span> SC (
+    Sno   <span class="kw">CHAR</span>(6) <span class="kw">NOT NULL</span>,
+    Cno   <span class="kw">CHAR</span>(8) <span class="kw">NOT NULL</span>,
+    Grade <span class="kw">SMALLINT</span>,
+    <span class="kw">PRIMARY KEY</span> (Sno, Cno),
+    <span class="kw">FOREIGN KEY</span> (Sno) <span class="kw">REFERENCES</span> Student(Sno),
+    <span class="kw">FOREIGN KEY</span> (Cno) <span class="kw">REFERENCES</span> Course(Cno)
+);</code></pre>
+</div>
+<ul>
+<li>复合主键涉及两列，必须写成表级约束 <code>PRIMARY KEY (Sno, Cno)</code>。</li>
+<li>主键属性自动隐含非空；显式写 <code>NOT NULL</code> 不算错，语义更清楚。</li>
+<li>两个外键分别指向 Student 与 Course 的主码。</li>
+<li>若题目要求成绩 0—100，可在 Grade 后加 <code>CHECK (Grade BETWEEN 0 AND 100)</code>。</li>
+</ul>
+</div>
+</details>
+</div>
+<h3>3. 完整性约束速查</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>约束</th><th>保证什么</th><th>示例</th><th>列级/表级</th></tr></thead>
+<tbody>
+<tr><td><code>PRIMARY KEY</code></td><td>唯一且非空，标识元组</td><td><code>PRIMARY KEY (Sno)</code></td><td>单列可列级；复合必须表级</td></tr>
+<tr><td><code>FOREIGN KEY</code></td><td>外码值须出现在被参照表主码中</td><td><code>FOREIGN KEY (Sno) REFERENCES Student(Sno)</code></td><td>通常表级</td></tr>
+<tr><td><code>NOT NULL</code></td><td>该列禁止空值</td><td><code>Sname VARCHAR(20) NOT NULL</code></td><td>列级</td></tr>
+<tr><td><code>UNIQUE</code></td><td>列值不能重复</td><td><code>Sname VARCHAR(20) UNIQUE</code></td><td>列级或表级</td></tr>
+<tr><td><code>CHECK</code></td><td>满足业务条件</td><td><code>CHECK (Grade BETWEEN 0 AND 100)</code></td><td>均可</td></tr>
+<tr><td><code>DEFAULT</code></td><td>未给值时采用默认值</td><td><code>DEFAULT 0</code></td><td>列级</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+<b class="title">UNIQUE 与 PRIMARY KEY 的区别</b>
+<p>两者都要求唯一；PRIMARY KEY 还要求非空，并且一个表只能有一个主键。UNIQUE 可以有多个，且标准 SQL 下空值规则受具体系统实现影响。</p>
+</div>
+<h3>4. 外键违约处理</h3>
+<div class="cards three">
+<div class="card"><span class="tag">安全优先</span><h4>NO ACTION / RESTRICT</h4><p>被参照记录仍被引用时，拒绝删除或更新。通常是默认行为。</p></div>
+<div class="card"><span class="tag">连带操作</span><h4>CASCADE</h4><p>删除学生时，自动删除其所有选课记录；更新学号时同步更新 SC。</p></div>
+<div class="card"><span class="tag">解除引用</span><h4>SET NULL</h4><p>被参照记录删除后，把外码设为空；要求外码列允许 NULL。</p></div>
+</div>
+<h3>5. ALTER TABLE 与 DROP TABLE</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 修改表</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> Semail <span class="kw">VARCHAR</span>(30);
+<span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> <span class="kw">UNIQUE</span>(Sname);
+<span class="kw">ALTER TABLE</span> Student <span class="kw">DROP COLUMN</span> Semail;
+<span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> <span class="kw">CONSTRAINT</span> C_age <span class="kw">CHECK</span> (Sage &gt;= 0);
+<span class="kw">ALTER TABLE</span> Student <span class="kw">DROP CONSTRAINT</span> C_age;
+
+<span class="kw">DROP TABLE</span> SC;                 <span class="comment">-- 删除表结构和数据</span></code></pre>
+</div>
+<h3>6. 索引</h3>
+<p>索引用于加快查询，不改变二维表的逻辑结构。考试通常考查能否补全 <code>CREATE INDEX</code>。</p>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 索引</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE</span> [<span class="kw">UNIQUE</span>] <span class="kw">INDEX</span> idx_sc
+<span class="kw">ON</span> SC(Sno <span class="kw">ASC</span>, Cno <span class="kw">DESC</span>);
+
+<span class="kw">DROP INDEX</span> idx_sc;</code></pre>
+</div>
+<div class="callout core">
+<b class="title">建表题 30 秒检查法</b>
+<p>① 表名是否写；② 每列是否都有类型；③ 多列主键是否放到表级；④ 外键列是否都引用正确主码；⑤ 字符串长度、SMALLINT/INT 是否按题意；⑥ 逗号与分号是否遗漏。</p>
+</div>
+</section>
+<section id="single">
+<div class="section-head">
+<div>
+<h2>单表查询：把问题拆成“列、行、顺序”</h2>
+<p>任何复杂查询都由这一层的基本动作叠加而成。</p>
+</div>
+</div>
+<h3>1. 选择列与去重</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 查询列</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 查询全体学生的学号和姓名</span>
+<span class="kw">SELECT</span> Sno, Sname
+<span class="kw">FROM</span> Student;
+
+<span class="comment">-- 查询所有列</span>
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> Student;
+
+<span class="comment">-- 查询选过课的学生学号，去掉重复</span>
+<span class="kw">SELECT DISTINCT</span> Sno
+<span class="kw">FROM</span> SC;</code></pre>
+</div>
+<p><code>*</code> 适合“查询完整记录”，若题目点名要哪些列，应明确列出。关系代数中的投影天然去重；SQL 的 <code>SELECT</code> 默认保留重复，只有写 <code>DISTINCT</code> 才去重。</p>
+<h3>2. WHERE：筛选满足条件的行</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>需求</th><th>SQL 条件</th><th>示例</th></tr></thead>
+<tbody>
+<tr><td>等于、不等</td><td><code>=</code>, <code>&lt;&gt;</code> 或 <code>!=</code></td><td><code>Sdept = '软件'</code></td></tr>
+<tr><td>范围</td><td><code>BETWEEN ... AND ...</code></td><td><code>Sage BETWEEN 19 AND 21</code></td></tr>
+<tr><td>枚举</td><td><code>IN (...)</code></td><td><code>Sdept IN ('软件','计算机')</code></td></tr>
+<tr><td>模糊匹配</td><td><code>LIKE</code></td><td><code>Sname LIKE '张%'</code></td></tr>
+<tr><td>空值</td><td><code>IS NULL</code></td><td><code>Grade IS NULL</code></td></tr>
+<tr><td>复合条件</td><td><code>AND / OR / NOT</code></td><td><code>Ssex='女' AND Sage=19</code></td></tr>
+</tbody>
+</table>
+</div>
+<div class="example">
+<div class="example-label">例 4.1 · 基础筛选</div>
+<h4>查询 19 岁女同学的学号和姓名。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sno, Sname
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Ssex = '女' <span class="kw">AND</span> Sage = 19;</code></pre>
+</div>
+<p><strong>对应关系代数：</strong>π<sub>Sno,Sname</sub>(σ<sub>Ssex='女' ∧ Sage=19</sub>(Student))。</p>
+</div>
+<h3>3. LIKE 模糊查询</h3>
+<ul>
+<li><code>%</code> 匹配任意长度字符串，包括 0 个字符。</li>
+<li><code>_</code> 匹配恰好一个字符。</li>
+<li>例：姓刘 → <code>Sname LIKE '刘%'</code>。</li>
+<li>例：课程号 81 开头且共 5 位 → <code>Cno LIKE '81___'</code>。</li>
+<li>要查包含真正的下划线字符，使用转义：<code>Cname LIKE 'DB\_%' ESCAPE '\'</code>。</li>
+</ul>
+<div class="callout trap">
+<b class="title">字符型字段的标准写法</b>
+<p>学号、课程号即使看起来全是数字，只要是 <code>CHAR/VARCHAR</code>，条件就应加单引号，如 <code>Sno = '20230001'</code>。考试中漏引号可能被判不规范。</p>
+</div>
+<h3>4. 排序与限制行数</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · ORDER BY 与 LIMIT</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 先按课程号升序，同课程内按成绩降序</span>
+<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> SC
+<span class="kw">ORDER BY</span> Cno <span class="kw">ASC</span>, Grade <span class="kw">DESC</span>;
+
+<span class="comment">-- 数据库课程成绩前 3 名</span>
+<span class="kw">SELECT</span> S.Sno, Sname, Grade
+<span class="kw">FROM</span> Student S
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno
+<span class="kw">JOIN</span> Course C <span class="kw">ON</span> SC.Cno = C.Cno
+<span class="kw">WHERE</span> C.Cname = '数据库'
+<span class="kw">ORDER BY</span> Grade <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 3;</code></pre>
+</div>
+<p><code>ORDER BY</code> 只影响展示顺序，不改变集合语义。<code>LIMIT n OFFSET m</code> 表示跳过前 m 行，再取 n 行；这是 PostgreSQL/MySQL 常见写法，部分 DBMS 使用其他语法。</p>
+<h3>5. 聚集函数</h3>
+<div class="cards">
+<div class="card"><span class="tag">COUNT</span><h4>计数</h4><p><code>COUNT(*)</code> 数行；<code>COUNT(Grade)</code> 不计 NULL；<code>COUNT(DISTINCT Sno)</code> 数不同学生。</p></div>
+<div class="card"><span class="tag">AVG / SUM</span><h4>平均 / 求和</h4><p><code>AVG</code> 默认忽略 NULL；<code>SUM</code> 用于数值列。</p></div>
+<div class="card"><span class="tag">MAX / MIN</span><h4>最大 / 最小</h4><p>用于数值、字符、日期等可比较类型。</p></div>
+<div class="card"><span class="tag">整体与分组</span><h4>作用范围</h4><p>未分组时作用于整个结果；分组后对每一组分别计算。</p></div>
+</div>
+<h3>6. GROUP BY 与 HAVING</h3>
+<p>分组题的思考顺序：<strong>“每组是谁 → 每组算什么 → 哪些组保留 → 输出什么”</strong>。</p>
+<div class="example">
+<div class="example-label">例 4.2 · 固定期末模板</div>
+<h4>查询选课人数多于 20 人的课程名和选课人数。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> C.Cno, C.Cname, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> 选课人数
+<span class="kw">FROM</span> Course C
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> C.Cno = SC.Cno
+<span class="kw">GROUP BY</span> C.Cno, C.Cname
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt; 20;</code></pre>
+</div>
+<p>
+              这里按课程分组，<code>COUNT(*)</code> 是每组中的 SC 记录数。
+              标准 SQL 要求 SELECT 中非聚合列出现在 GROUP BY 中；把 Cno 与 Cname 都放进 GROUP BY 最稳妥。
+            </p>
+</div>
+<div class="example">
+<div class="example-label">例 4.3 · 平均成绩</div>
+<h4>查询平均成绩不低于 90 分的学生学号和平均成绩。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sno, <span class="kw">AVG</span>(Grade) <span class="kw">AS</span> 平均成绩
+<span class="kw">FROM</span> SC
+<span class="kw">GROUP BY</span> Sno
+<span class="kw">HAVING</span> <span class="kw">AVG</span>(Grade) &gt;= 90;</code></pre>
+</div>
+<div class="callout danger">
+<b class="title">错误写法</b>
+<p><code>WHERE AVG(Grade) &gt;= 90</code> 不合法，因为 WHERE 在分组前执行，还没有“每组平均值”这个东西。</p>
+</div>
+</div>
+<div class="callout exam">
+<b class="title">识别词与写法</b>
+<p>
+              “每门课 / 每个学生 / 每个部门” → 想到 <code>GROUP BY</code>；
+              “人数超过 / 平均分高于 / 总工时至少” → 想到 <code>HAVING</code>；
+              “成绩大于 60 的学生” → 通常是 <code>WHERE</code>。
+            </p>
+</div>
+</section>
+<section id="join">
+<div class="section-head">
+<div>
+<h2>连接查询：把分散在几张表中的事实拼起来</h2>
+<p>连接条件是“行如何配对”，筛选条件是“配对后保留哪些行”。</p>
+</div>
+</div>
+<h3>1. 最常用的等值连接</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 两种等价写法</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 写法 A：传统逗号 + WHERE</span>
+<span class="kw">SELECT</span> Student.Sno, Sname, Cno, Grade
+<span class="kw">FROM</span> Student, SC
+<span class="kw">WHERE</span> Student.Sno = SC.Sno;
+
+<span class="comment">-- 写法 B：显式 JOIN，推荐</span>
+<span class="kw">SELECT</span> Student.Sno, Sname, SC.Cno, Grade
+<span class="kw">FROM</span> Student
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> Student.Sno = SC.Sno;</code></pre>
+</div>
+<div class="callout trap">
+<b class="title">忘记连接条件会怎样？</b>
+<p>两个表会做笛卡尔积。例如 Student 有 100 行、SC 有 300 行，忘记写 <code>Sno</code> 相等条件就可能出现 30000 行错误结果。凡是多表查询，都先圈出连接键。</p>
+</div>
+<h3>2. 多表连接</h3>
+<div class="example">
+<div class="example-label">例 5.1 · 三表查询</div>
+<h4>查询每个学生的学号、姓名、课程名和成绩。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> S.Sno, S.Sname, C.Cname, SC.Grade
+<span class="kw">FROM</span> Student S
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno
+<span class="kw">JOIN</span> Course C <span class="kw">ON</span> SC.Cno = C.Cno;</code></pre>
+</div>
+<p><strong>路径：</strong>Student → Sno → SC → Cno → Course。</p>
+<p><strong>对应关系代数：</strong>π<sub>Sno,Sname,Cname,Grade</sub>(Student ⋈ SC ⋈ Course)，自然连接应在同名属性 Sno、Cno 上完成。</p>
+</div>
+<h3>3. 自身连接</h3>
+<p>一张表要扮演两个角色时，必须起两个不同别名。例如查“和某同学同系的人”，外层是待筛选学生 S1，内层是用于确定专业的 S2。</p>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 自身连接</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> S1.*
+<span class="kw">FROM</span> Student S1
+<span class="kw">JOIN</span> Student S2 <span class="kw">ON</span> S1.Sdept = S2.Sdept
+<span class="kw">WHERE</span> S2.Sname = '张三';</code></pre>
+</div>
+<h3>4. 外连接</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>连接</th><th>保留谁</th><th>典型问题</th></tr></thead>
+<tbody>
+<tr><td><code>INNER JOIN</code></td><td>只保留两表都能配上的行</td><td>有选课记录的学生及课程</td></tr>
+<tr><td><code>LEFT OUTER JOIN</code></td><td>保留左表全部行，右表配不上填 NULL</td><td>所有学生，包括没有选课的学生</td></tr>
+<tr><td><code>RIGHT OUTER JOIN</code></td><td>保留右表全部行</td><td>所有课程，包括没人选的课程</td></tr>
+<tr><td><code>FULL OUTER JOIN</code></td><td>两边都保留</td><td>两侧都可能有未匹配项</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 左外连接</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> S.Sno, S.Sname, SC.Cno, SC.Grade
+<span class="kw">FROM</span> Student S
+<span class="kw">LEFT OUTER JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno;</code></pre>
+</div>
+<p>没有选课的学生也会出现一次，其 Cno 与 Grade 为 NULL。若题目明确说“没选过课也要列出”，不要写成普通 JOIN。</p>
+<div class="callout core">
+<b class="title">连接题速判</b>
+<p>输出列来自哪些实体，就沿着主码—外码一路连过去。常见连接键：<code>Student.Sno=SC.Sno</code>、<code>Course.Cno=SC.Cno</code>、<code>Employee.DeptNo=Dept.DeptNo</code>、<code>Construction.EmpNo=Employee.EmpNo</code>。</p>
+</div>
+</section>
+<section id="nested">
+<div class="section-head">
+<div>
+<h2>嵌套查询：期末难题的分水岭</h2>
+<p>先判断“子查询返回一个值、一列值还是只回答真/假”，再选 IN、比较符或 EXISTS。</p>
+</div>
+</div>
+<h3>1. 子查询分类</h3>
+<div class="cards three">
+<div class="card">
+<span class="tag">标量子查询</span>
+<h4>返回一个值</h4>
+<p>可配 <code>=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;</code>。</p>
+<p>例：与张三同系。</p>
+</div>
+<div class="card">
+<span class="tag">列子查询</span>
+<h4>返回一列多行</h4>
+<p>用 <code>IN</code>、<code>ANY</code>、<code>ALL</code> 或 <code>EXISTS</code>。</p>
+<p>例：学过 C01 的学生。</p>
+</div>
+<div class="card">
+<span class="tag">相关子查询</span>
+<h4>依赖外层当前行</h4>
+<p>内层引用外层别名，外层每取一行，就重新算一次内层。</p>
+<p>例：超过自己平均成绩。</p>
+</div>
+</div>
+<h3>2. IN：判断是否属于某个集合</h3>
+<div class="example">
+<div class="example-label">例 6.1 · 同系学生</div>
+<h4>查询与“张三”同系的所有学生信息。</h4>
+<details class="answer">
+<summary>展开答案与思路</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> *
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Sdept <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> Sdept
+    <span class="kw">FROM</span> Student
+    <span class="kw">WHERE</span> Sname = '张三'
+);</code></pre>
+</div>
+<p>若已知姓名唯一，也可把 <code>IN</code> 换成 <code>=</code>。使用 <code>IN</code> 更稳妥，能容纳同名或内层返回多行的情况。</p>
+</div>
+</details>
+</div>
+<h3>3. 相关子查询：每行都有自己的比较基准</h3>
+<div class="example">
+<div class="example-label">例 6.2 · 高于自己的平均分</div>
+<h4>查询每个学生高于本人平均成绩的课程号。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> x.Sno, x.Cno
+<span class="kw">FROM</span> SC x
+<span class="kw">WHERE</span> x.Grade &gt;= (
+    <span class="kw">SELECT</span> <span class="kw">AVG</span>(y.Grade)
+    <span class="kw">FROM</span> SC y
+    <span class="kw">WHERE</span> y.Sno = x.Sno
+);</code></pre>
+</div>
+<p>关键语句是 <code>y.Sno = x.Sno</code>：它让内层平均分只针对外层当前学生计算。若去掉它，就变成“超过全体学生总平均分”，语义完全不同。</p>
+</div>
+</details>
+</div>
+<h3>4. EXISTS：只关心“有没有”</h3>
+<p><code>EXISTS (子查询)</code> 不返回具体数据，只判断子查询结果是否非空。因为不关心列值，常写 <code>SELECT *</code> 或 <code>SELECT 1</code>。</p>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 有 / 没有</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 选修了 C01 的学生姓名</span>
+<span class="kw">SELECT</span> Sname
+<span class="kw">FROM</span> Student S
+<span class="kw">WHERE EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> SC
+    <span class="kw">WHERE</span> Sno = S.Sno <span class="kw">AND</span> Cno = 'C01'
+);
+
+<span class="comment">-- 没有选修 C01 的学生姓名</span>
+<span class="kw">SELECT</span> Sname
+<span class="kw">FROM</span> Student S
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> SC
+    <span class="kw">WHERE</span> Sno = S.Sno <span class="kw">AND</span> Cno = 'C01'
+);</code></pre>
+</div>
+<div class="callout trap">
+<b class="title">NOT IN + NULL 是隐藏陷阱</b>
+<p>若子查询结果含 NULL，<code>NOT IN</code> 可能整体无法得到期望答案。题面不保证无空值时，优先用 <code>NOT EXISTS</code> 表达“没有”。</p>
+</div>
+<h3>5. 至少共享一门课：用 EXISTS 最清楚</h3>
+<div class="example">
+<div class="example-label">往年高频改写</div>
+<h4>查询至少和张燕选了一门相同课程的其他学生的学号、课程号和成绩。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> x.Sno, x.Cno, x.Grade
+<span class="kw">FROM</span> SC x
+<span class="kw">JOIN</span> Student sx <span class="kw">ON</span> sx.Sno = x.Sno
+<span class="kw">WHERE</span> sx.Sname &lt;&gt; '张燕'
+  <span class="kw">AND EXISTS</span> (
+      <span class="kw">SELECT</span> 1
+      <span class="kw">FROM</span> SC zy
+      <span class="kw">JOIN</span> Student sz <span class="kw">ON</span> sz.Sno = zy.Sno
+      <span class="kw">WHERE</span> sz.Sname = '张燕'
+        <span class="kw">AND</span> zy.Cno = x.Cno
+  );</code></pre>
+</div>
+<p>外层每次取一条选课记录 x，内层检查“张燕是否也学过 x 的课程”。如果题目只要求学号，则可省去 Cno、Grade，并只选择 <code>x.Sno</code>。</p>
+</div>
+</details>
+</div>
+<h3>6. 所有 / 全部：SQL 没有全称量词</h3>
+<div class="callout core">
+<b class="title">统一翻译</b>
+<p>“选了全部课程” ⇔ “不存在一门课程是这个人没选的”。结构固定为 <strong>外层 NOT EXISTS + 内层 NOT EXISTS</strong>。</p>
+</div>
+<div class="example">
+<div class="example-label">例 6.3 · 全称量词</div>
+<h4>查询选修了全部课程的学生姓名。</h4>
+<details class="answer">
+<summary>展开双重 NOT EXISTS 答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 标准全称写法</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sname
+<span class="kw">FROM</span> Student S
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> Course C
+    <span class="kw">WHERE NOT EXISTS</span> (
+        <span class="kw">SELECT</span> 1
+        <span class="kw">FROM</span> SC
+        <span class="kw">WHERE</span> SC.Sno = S.Sno
+          <span class="kw">AND</span> SC.Cno = C.Cno
+    )
+);</code></pre>
+</div>
+<p><strong>逐层读法：</strong>对每个学生 S，检查是否存在一门课 C，使“S 没有选 C”为真。若不存在这种课，S 就选了全部课程。</p>
+<h4>另一种计数写法</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · GROUP BY + COUNT</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> S.Sno, S.Sname
+<span class="kw">FROM</span> Student S
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno
+<span class="kw">GROUP BY</span> S.Sno, S.Sname
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> SC.Cno) = (
+    <span class="kw">SELECT</span> <span class="kw">COUNT</span>(*)
+    <span class="kw">FROM</span> Course
+);</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div class="example">
+<div class="example-label">例 6.4 · 覆盖某人选过的全部课程</div>
+<h4>查询至少选修了“张燕所选全部课程”的学生学号。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> x.Sno
+<span class="kw">FROM</span> SC x
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> SC zy
+    <span class="kw">JOIN</span> Student sz <span class="kw">ON</span> sz.Sno = zy.Sno
+    <span class="kw">WHERE</span> sz.Sname = '张燕'
+      <span class="kw">AND NOT EXISTS</span> (
+          <span class="kw">SELECT</span> 1
+          <span class="kw">FROM</span> SC xy
+          <span class="kw">WHERE</span> xy.Sno = x.Sno
+            <span class="kw">AND</span> xy.Cno = zy.Cno
+      )
+);</code></pre>
+</div>
+<p>如果要求“严格多于张燕且覆盖她的全部课程”，还应排除张燕本人；题目没有说时不要擅自加分条件。</p>
+</div>
+</details>
+</div>
+<h3>7. ANY 与 ALL</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>形式</th><th>意思</th><th>等价直觉</th></tr></thead>
+<tbody>
+<tr><td><code>&gt; ANY (子查询)</code></td><td>大于其中某一个值</td><td>大于最小值</td></tr>
+<tr><td><code>&gt; ALL (子查询)</code></td><td>大于其中所有值</td><td>大于最大值</td></tr>
+<tr><td><code>&lt; ANY (子查询)</code></td><td>小于其中某一个值</td><td>小于最大值</td></tr>
+<tr><td><code>&lt; ALL (子查询)</code></td><td>小于其中所有值</td><td>小于最小值</td></tr>
+<tr><td><code>= ANY</code></td><td>等于某个值</td><td>相当于 IN</td></tr>
+<tr><td><code>&lt;&gt; ALL</code></td><td>不等于所有值</td><td>不在该集合中</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout exam">
+<b class="title">期末写哪种？</b>
+<p>能写 <code>EXISTS</code> 的题，优先 <code>EXISTS</code>；求“每组最大/平均”的相关子查询更稳；当题目明确要求 ANY/ALL 或计数更直观时，采用对应写法。答案应表达相同语义，不必死守一种句式。</p>
+</div>
+</section>
+<section id="set">
+<div class="section-head">
+<div>
+<h2>集合查询与派生表：让复杂查询分层</h2>
+<p>集合运算处理“或、且、差”，派生表处理“先算出中间结果再查询”。</p>
+</div>
+</div>
+<h3>1. UNION / INTERSECT / EXCEPT</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 集合运算</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 并：学过 C01 或 C02 的学生</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C01'
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C02';
+
+<span class="comment">-- 交：同时学过 C01 和 C02 的学生</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C01'
+<span class="kw">INTERSECT</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C02';
+
+<span class="comment">-- 差：学过 C01 但没学 C02 的学生</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C01'
+<span class="kw">EXCEPT</span>
+<span class="kw">SELECT</span> Sno <span class="kw">FROM</span> SC <span class="kw">WHERE</span> Cno = 'C02';</code></pre>
+</div>
+<ul>
+<li>参与集合运算的查询必须有相同列数，对应列类型兼容。</li>
+<li><code>UNION</code> 自动去重；<code>UNION ALL</code> 保留重复。</li>
+<li>标准 SQL 使用 <code>EXCEPT</code>；Oracle 常见 <code>MINUS</code>，旧版 MySQL 不支持 INTERSECT/EXCEPT，考试按课程标准写。</li>
+<li>交集与“两个 EXISTS”等价，差集与 <code>NOT EXISTS</code> 等价。</li>
+</ul>
+<div class="example">
+<div class="example-label">例 7.1 · 不用 INTERSECT 也能写</div>
+<h4>查询同时选修 C01 和 C02 的学生学号。</h4>
+<details class="answer">
+<summary>展开两种答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><span>SQL · EXISTS</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> x.Sno
+<span class="kw">FROM</span> SC x
+<span class="kw">WHERE</span> x.Cno = 'C01'
+  <span class="kw">AND EXISTS</span> (
+      <span class="kw">SELECT</span> 1
+      <span class="kw">FROM</span> SC y
+      <span class="kw">WHERE</span> y.Sno = x.Sno <span class="kw">AND</span> y.Cno = 'C02'
+  );</code></pre>
+</div>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 分组计数</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sno
+<span class="kw">FROM</span> SC
+<span class="kw">WHERE</span> Cno <span class="kw">IN</span> ('C01','C02')
+<span class="kw">GROUP BY</span> Sno
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> Cno) = 2;</code></pre>
+</div>
+</div>
+</details>
+</div>
+<h3>2. 派生表：FROM 中的子查询</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 派生表</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> S.Sno, S.Sname, A.avg_grade
+<span class="kw">FROM</span> Student S
+<span class="kw">JOIN</span> (
+    <span class="kw">SELECT</span> Sno, <span class="kw">AVG</span>(Grade) <span class="kw">AS</span> avg_grade
+    <span class="kw">FROM</span> SC
+    <span class="kw">GROUP BY</span> Sno
+) <span class="kw">AS</span> A <span class="kw">ON</span> S.Sno = A.Sno
+<span class="kw">WHERE</span> A.avg_grade &gt;= 90;</code></pre>
+</div>
+<p>派生表是语句执行期间的临时中间结果，必须给别名。它特别适合“先分组算出平均值，再和原表比较”的题。</p>
+<details class="answer">
+<summary>扩展：WITH 公共表表达式（部分 DBMS 支持）</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><span>SQL · CTE</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">WITH</span> AvgSC(Sno, avg_grade) <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> Sno, <span class="kw">AVG</span>(Grade)
+    <span class="kw">FROM</span> SC
+    <span class="kw">GROUP BY</span> Sno
+)
+<span class="kw">SELECT</span> Student.Sno, Sname, avg_grade
+<span class="kw">FROM</span> Student <span class="kw">JOIN</span> AvgSC <span class="kw">ON</span> Student.Sno = AvgSC.Sno;</code></pre>
+</div>
+<p>讲义主路线是派生表；CTE 是更易读的现代扩展。考试未要求时可不用，但理解它能减少重复子查询。</p>
+</div>
+</details>
+</section>
+<section id="dml">
+<div class="section-head">
+<div>
+<h2>增删改 DML：条件决定影响范围</h2>
+<p>写 UPDATE / DELETE 时先圈出“动哪张表”，再写“动哪些行”，最后检查是否漏 WHERE。</p>
+</div>
+</div>
+<h3>1. INSERT</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 插入</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 指定列插入，未出现列按默认值或 NULL 处理</span>
+<span class="kw">INSERT INTO</span> Student(Sno, Sname, Ssex, Sage, Sdept)
+<span class="kw">VALUES</span> ('S06', '周八', '女', 20, '软件');
+
+<span class="comment">-- 不写列名：必须按表定义顺序给全部列赋值</span>
+<span class="kw">INSERT INTO</span> Student
+<span class="kw">VALUES</span> ('S07', '吴九', '男', 21, '信息安全');</code></pre>
+</div>
+<div class="callout trap">
+<b class="title">VALUES 的个数与类型必须匹配</b>
+<p>若写了列清单，VALUES 按列清单顺序对应；若不写列清单，就按 CREATE TABLE 中全部列的原顺序对应。字符串、日期要加引号。</p>
+</div>
+<h4>插入查询结果</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · INSERT ... SELECT</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE TABLE</span> DeptAvg (
+    Sdept   <span class="kw">VARCHAR</span>(20),
+    AvgAge  <span class="kw">NUMERIC</span>(4,1)
+);
+
+<span class="kw">INSERT INTO</span> DeptAvg(Sdept, AvgAge)
+<span class="kw">SELECT</span> Sdept, <span class="kw">AVG</span>(Sage)
+<span class="kw">FROM</span> Student
+<span class="kw">GROUP BY</span> Sdept;</code></pre>
+</div>
+<h3>2. UPDATE</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 修改</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 某一位学生改专业</span>
+<span class="kw">UPDATE</span> Student
+<span class="kw">SET</span> Sdept = '软件'
+<span class="kw">WHERE</span> Sno = 'S01';
+
+<span class="comment">-- 所有数据库课程成绩加 2 分</span>
+<span class="kw">UPDATE</span> SC
+<span class="kw">SET</span> Grade = Grade + 2
+<span class="kw">WHERE</span> Cno <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> Cno
+    <span class="kw">FROM</span> Course
+    <span class="kw">WHERE</span> Cname = '数据库'
+);</code></pre>
+</div>
+<div class="callout danger">
+<b class="title">漏写 WHERE = 改全表</b>
+<p><code>UPDATE Student SET Sdept='软件';</code> 会把所有学生都改成软件系。考试即使不扣语法分，也会因语义错误扣分。</p>
+</div>
+<h3>3. DELETE</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 删除</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 删除某位学生</span>
+<span class="kw">DELETE FROM</span> Student
+<span class="kw">WHERE</span> Sno = 'S07';
+
+<span class="comment">-- 删除计算机系学生的全部选课记录</span>
+<span class="kw">DELETE FROM</span> SC
+<span class="kw">WHERE</span> Sno <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> Sno
+    <span class="kw">FROM</span> Student
+    <span class="kw">WHERE</span> Sdept = '计算机'
+);</code></pre>
+</div>
+<p><code>DELETE FROM SC;</code> 清空所有行，但表结构仍在；它与 <code>DROP TABLE SC;</code> 不同，后者连表定义一起删除。</p>
+<div class="example">
+<div class="example-label">往年原题模板</div>
+<h4>将所有项目名称为“高新产业项目”的施工工时增加 50 小时。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">UPDATE</span> 施工
+<span class="kw">SET</span> 工时 = 工时 + 50
+<span class="kw">WHERE</span> 项目编号 <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> 项目编号
+    <span class="kw">FROM</span> 项目
+    <span class="kw">WHERE</span> 项目名称 = '高新产业项目'
+);</code></pre>
+</div>
+<p>更新的是“施工”表中的工时，不是“项目”表；项目名称只是用于筛出目标项目编号。</p>
+</div>
+</details>
+</div>
+</section>
+<section id="view">
+<div class="section-head">
+<div>
+<h2>视图：只存定义，不存实际数据的“虚表”</h2>
+<p>视图是期末必考大题，也是简答“定义 + 五个作用”的固定来源。</p>
+</div>
+</div>
+<div class="callout core">
+<b class="title">一句话定义</b>
+<p>视图是从一个或多个基本表或其他视图导出的虚表；数据库中只保存视图定义，不保存视图对应的数据。基表变化后，通过视图查询到的结果随之变化。</p>
+</div>
+<h3>1. 创建视图</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 视图定义模板</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> 视图名 [(列名1, 列名2, ...)]
+<span class="kw">AS</span>
+&lt;子查询&gt;
+[<span class="kw">WITH CHECK OPTION</span>];</code></pre>
+</div>
+<div class="example">
+<div class="example-label">例 9.1 · 行列子集视图</div>
+<h4>建立计算机系学生视图 CS_Student，并要求通过视图增删改时仍满足“计算机系”条件。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> CS_Student
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> Sno, Sname, Ssex, Sage, Sdept
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Sdept = '计算机'
+<span class="kw">WITH CHECK OPTION</span>;</code></pre>
+</div>
+<p>若通过该视图插入“软件系”学生，WITH CHECK OPTION 会拒绝，因为插入后的行不再满足视图条件。</p>
+</div>
+</details>
+</div>
+<div class="example">
+<div class="example-label">例 9.2 · 多表视图</div>
+<h4>建立计算机系学生数据库课程成绩视图。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> CS_DB_Grade(Sno, Sname, Grade)
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> S.Sno, S.Sname, SC.Grade
+<span class="kw">FROM</span> Student S
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno
+<span class="kw">JOIN</span> Course C <span class="kw">ON</span> SC.Cno = C.Cno
+<span class="kw">WHERE</span> S.Sdept = '计算机'
+  <span class="kw">AND</span> C.Cname = '数据库';</code></pre>
+</div>
+<p>当 SELECT 目标含连接、表达式或同名列时，显式列出视图列名更稳妥。</p>
+</div>
+</details>
+</div>
+<div class="example">
+<div class="example-label">例 9.3 · 分组视图</div>
+<h4>建立“每个学生平均成绩”视图。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> S_Avg(Sno, AvgGrade)
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> Sno, <span class="kw">AVG</span>(Grade)
+<span class="kw">FROM</span> SC
+<span class="kw">GROUP BY</span> Sno;</code></pre>
+</div>
+<p>该视图通常不可更新：无法直接决定“把平均成绩改为 90”应对 SC 中哪些课程成绩分别做何修改。</p>
+</div>
+<h3>2. 查询、修改、删除视图</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 视图操作</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> *
+<span class="kw">FROM</span> CS_Student
+<span class="kw">WHERE</span> Sage = 19;
+
+<span class="kw">UPDATE</span> CS_Student
+<span class="kw">SET</span> Sname = '张三丰'
+<span class="kw">WHERE</span> Sno = 'S01';
+
+<span class="kw">DROP VIEW</span> CS_Student;
+<span class="kw">DROP VIEW</span> Base_View <span class="kw">CASCADE</span>; <span class="comment">-- 同时删除依赖它的视图</span></code></pre>
+</div>
+<h3>3. 视图是否可更新</h3>
+<div class="two-col">
+<div class="card">
+<span class="tag">通常可更新</span>
+<h4>行列子集视图</h4>
+<p>来自单个基本表，只删掉某些行或列，并保留主码。系统通常可以把视图更新明确映射回基表。</p>
+</div>
+<div class="card">
+<span class="tag">通常不可更新</span>
+<h4>聚合 / 分组 / 计算列</h4>
+<p>含 AVG、SUM、COUNT、GROUP BY、DISTINCT、表达式等，常无法唯一还原对基表的修改。</p>
+</div>
+</div>
+<p>注意区分：理论上不可更新与某 DBMS 不支持更新是两件事；考试若未特指系统，通常用“行列子集视图一般可更新，聚合视图一般不可更新”作答。</p>
+<h3>4. 视图的五个作用（简答必背）</h3>
+<ol>
+<li><strong>简化用户操作：</strong>把多表连接、复杂嵌套或计算封装成一个视图。</li>
+<li><strong>使用户从多角度看待同一数据：</strong>不同部门可定义不同的局部视图。</li>
+<li><strong>提供安全保护：</strong>只向用户开放需要的行与列，隐藏机密字段。</li>
+<li><strong>提供一定逻辑独立性：</strong>基表拆分/重构后，可用视图维持原外模式，减少应用修改。</li>
+<li><strong>更清晰表达查询：</strong>重复使用的高频中间结果可先定义成视图。</li>
+</ol>
+<div class="example">
+<div class="example-label">往年题 · 工作量视图</div>
+<h4>定义工作总量视图，查询每名员工的姓名和总工时。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> 员工工作量(员工编号, 姓名, 总工时)
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> E.员工编号, E.姓名, <span class="kw">SUM</span>(S.工时)
+<span class="kw">FROM</span> 员工 E
+<span class="kw">LEFT JOIN</span> 施工 S <span class="kw">ON</span> E.员工编号 = S.员工编号
+<span class="kw">GROUP BY</span> E.员工编号, E.姓名;</code></pre>
+</div>
+<p>使用 LEFT JOIN 可让没有施工记录的员工也出现；SUM 对全空的组返回 NULL，可用 <code>COALESCE(SUM(S.工时), 0)</code> 显示为 0。若题目只要求列出逐条工时而非总量，可去掉 SUM 与 GROUP BY。</p>
+</div>
+</details>
+</div>
+</section>
+<section id="security">
+<div class="section-head">
+<div>
+<h2>SQL 权限控制：GRANT 与 REVOKE</h2>
+<p>一句完整授权必须说清“什么权限、在哪个对象、给谁、能否继续授权”。</p>
+</div>
+</div>
+<div class="formula">
+GRANT 权限 [, 权限...]
+ON 对象类型 对象名 [, 对象...]
+TO 用户 [, 用户...]
+[WITH GRANT OPTION];
+          </div>
+<div class="formula">
+REVOKE 权限 [, 权限...]
+ON 对象类型 对象名 [, 对象...]
+FROM 用户 [, 用户...]
+[CASCADE | RESTRICT];
+          </div>
+<div class="example">
+<div class="example-label">例 10.1 · 授权</div>
+<h4>把 Student 表的查询权限授予 U1。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">GRANT SELECT</span>
+<span class="kw">ON TABLE</span> Student
+<span class="kw">TO</span> U1;</code></pre>
+</div>
+</div>
+<div class="example">
+<div class="example-label">例 10.2 · 授权并允许传播</div>
+<h4>把 SC 表的 INSERT 权限授予 U5，并允许 U5 再授权给其他用户。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">GRANT INSERT</span>
+<span class="kw">ON TABLE</span> SC
+<span class="kw">TO</span> U5
+<span class="kw">WITH GRANT OPTION</span>;</code></pre>
+</div>
+</div>
+<div class="example">
+<div class="example-label">例 10.3 · 收回与级联</div>
+<h4>收回 U5 对 SC 表的 INSERT 权限，并收回由 U5 继续传播出去的同一权限。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">REVOKE INSERT</span>
+<span class="kw">ON TABLE</span> SC
+<span class="kw">FROM</span> U5 <span class="kw">CASCADE</span>;</code></pre>
+</div>
+<p><code>CASCADE</code> 级联收回授权链；<code>RESTRICT</code> 表示若有转授权则拒绝收回，通常是默认策略。</p>
+</div>
+<h3>对列授权</h3>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="comment">-- 允许 U4 查询 Student，并只允许修改 Sno 列</span>
+<span class="kw">GRANT SELECT</span>, <span class="kw">UPDATE</span>(Sno)
+<span class="kw">ON TABLE</span> Student
+<span class="kw">TO</span> U4;</code></pre>
+</div>
+<h3>角色：权限的集合</h3>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 角色</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE ROLE</span> 教务员;
+
+<span class="kw">GRANT SELECT</span>, <span class="kw">INSERT</span>, <span class="kw">UPDATE</span>
+<span class="kw">ON TABLE</span> Student
+<span class="kw">TO</span> 教务员;
+
+<span class="kw">GRANT</span> 教务员 <span class="kw">TO</span> 王平, 张明;
+
+<span class="kw">REVOKE</span> 教务员 <span class="kw">FROM</span> 王平;</code></pre>
+</div>
+<div class="callout exam">
+<b class="title">选择题常见判定</b>
+<p>
+<code>TO PUBLIC</code> 表示授予全体用户；<code>WITH GRANT OPTION</code> 表示可继续授权；
+              回收 <code>CASCADE</code> 会沿授权链收回；对列授权必须写 <code>UPDATE(列名)</code>。
+            </p>
+</div>
+<h3>自主存取控制 DAC 与强制存取控制 MAC</h3>
+<div class="two-col">
+<div class="card">
+<span class="tag">DAC</span>
+<h4>自主存取控制</h4>
+<p>根据用户被授予的对象权限决定访问；用户可转授权限。SQL 的 GRANT / REVOKE 属于 DAC。</p>
+<p><strong>缺点：</strong>合法用户可能把敏感数据传给无权用户，造成无意识泄露。</p>
+</div>
+<div class="card">
+<span class="tag">MAC</span>
+<h4>强制存取控制</h4>
+<p>给主体发许可证、给客体加密级，按系统固定规则判断，用户不能自行决定。</p>
+<p><strong>常见规则：</strong>读要求主体级别 ≥ 客体级别；写要求主体级别 = 客体级别。</p>
+</div>
+</div>
+</section>
+<section id="integrity">
+<div class="section-head">
+<div>
+<h2>完整性、断言与触发器</h2>
+<p>先区分“数据必须满足什么”，再考虑用列约束、表约束、断言还是触发器实现。</p>
+</div>
+</div>
+<h3>1. 三类完整性</h3>
+<div class="cards three">
+<div class="card">
+<span class="tag">实体完整性</span>
+<h4>主码唯一且非空</h4>
+<p>选课表中的 <code>(Sno, Cno)</code> 不能重复，任何一个主属性都不能为 NULL。</p>
+</div>
+<div class="card">
+<span class="tag">参照完整性</span>
+<h4>外码必须能对应</h4>
+<p>SC.Sno 必须能在 Student.Sno 中找到；否则会引用一个不存在的学生。</p>
+</div>
+<div class="card">
+<span class="tag">用户定义完整性</span>
+<h4>业务规则</h4>
+<p>性别只能男/女；成绩 0—100；教授工资不得低于 4000。</p>
+</div>
+</div>
+<h3>2. 断言 ASSERTION</h3>
+<p>断言可以表达涉及多表或聚合函数的复杂条件。任何使断言为假的操作都会被拒绝。</p>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 断言</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE ASSERTION</span> 每课最多60人
+<span class="kw">CHECK</span> (
+    60 &gt;= <span class="kw">ALL</span> (
+        <span class="kw">SELECT</span> <span class="kw">COUNT</span>(*)
+        <span class="kw">FROM</span> SC
+        <span class="kw">GROUP BY</span> Cno
+    )
+);
+
+<span class="kw">DROP ASSERTION</span> 每课最多60人;</code></pre>
+</div>
+<div class="callout exam">
+<b class="title">“限制每门课最多 60 人”模板</b>
+<p>核心是 <code>60 &gt;= ALL (SELECT COUNT(*) ... GROUP BY Cno)</code>。LIMIT 不能唯一恢复这种全局业务约束，断言适合集中维护。</p>
+</div>
+<h3>3. 触发器 TRIGGER</h3>
+<p>触发器遵循 ECA 模型：<strong>Event 事件 → Condition 条件 → Action 动作</strong>。不同 DBMS 语法有差异，课程重点是读懂结构。</p>
+<div class="formula">
+CREATE TRIGGER 触发器名
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE} ON 表名
+REFERENCING NEW/OLD AS 变量
+FOR EACH {ROW | STATEMENT}
+[WHEN 条件]
+触发动作体;
+          </div>
+<div class="example">
+<div class="example-label">例 11.1 · 记录大幅提分</div>
+<h4>修改 SC 成绩后，若新成绩至少是旧成绩的 1.1 倍，则写入日志表 SC_U。</h4>
+<details class="answer">
+<summary>展开触发器与逐行解释</summary>
+<div class="answer-body">
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 课程标准语法</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE TRIGGER</span> SC_T
+<span class="kw">AFTER UPDATE ON</span> SC
+<span class="kw">REFERENCING</span>
+    OLD <span class="kw">AS</span> OldTuple,
+    NEW <span class="kw">AS</span> NewTuple
+<span class="kw">FOR EACH ROW</span>
+<span class="kw">WHEN</span> (NewTuple.Grade &gt;= 1.1 * OldTuple.Grade)
+<span class="kw">BEGIN</span>
+    <span class="kw">INSERT INTO</span> SC_U(Sno, Cno, OldGrade, NewGrade)
+    <span class="kw">VALUES</span> (
+        OldTuple.Sno, OldTuple.Cno,
+        OldTuple.Grade, NewTuple.Grade
+    );
+<span class="kw">END</span>;</code></pre>
+</div>
+<ul>
+<li><code>AFTER UPDATE</code>：更新完成后触发。</li>
+<li><code>FOR EACH ROW</code>：每更新一行，触发一次。</li>
+<li><code>OLD / NEW</code>：分别访问修改前后值。</li>
+<li><code>WHEN</code>：条件不满足时不执行动作体。</li>
+</ul>
+</div>
+</details>
+</div>
+<h3>4. 行级与语句级</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>类型</th><th>触发次数</th><th>能否用 OLD/NEW 行值</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td><code>FOR EACH ROW</code></td><td>每影响一行触发一次</td><td>可以</td><td>逐行校正工资、逐行记日志</td></tr>
+<tr><td><code>FOR EACH STATEMENT</code></td><td>一条 SQL 触发一次</td><td>通常不能直接取单行新旧值</td><td>记录本次语句影响总数</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+<b class="title">触发器只能建在基本表上</b>
+<p>课程：表的拥有者可在基本表上建触发器；触发器一般不能定义在视图上。一个表可定义多个触发器，常见执行顺序是 BEFORE 触发器 → 原始 SQL 事件 → AFTER 触发器。</p>
+</div>
+</section>
+<section id="null">
+<div class="section-head">
+<div>
+<h2>空值专题：不是 0，也不是空字符串</h2>
+<p>空值表示“不知道、不存在或无意义”，会使条件产生 UNKNOWN。</p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><span class="tag">判断</span><h4>IS NULL</h4><p><code>Grade IS NULL</code> 正确；<code>Grade = NULL</code> 错误。</p></div>
+<div class="card"><span class="tag">算术</span><h4>NULL + 数值</h4><p>结果为 NULL，如 <code>NULL + 5</code> 是 NULL。</p></div>
+<div class="card"><span class="tag">比较</span><h4>NULL 与任何值</h4><p>结果为 UNKNOWN，而不是 TRUE。</p></div>
+<div class="card"><span class="tag">查询结果</span><h4>只有 TRUE 才保留</h4><p>WHERE 对 FALSE 和 UNKNOWN 都不保留行。</p></div>
+</div>
+<div class="callout core">
+<b class="title">三值逻辑必记表</b>
+<p>
+<code>TRUE OR UNKNOWN = TRUE</code>；<code>FALSE OR UNKNOWN = UNKNOWN</code>；<br/>
+<code>FALSE AND UNKNOWN = FALSE</code>；<code>TRUE AND UNKNOWN = UNKNOWN</code>；<br/>
+<code>NOT UNKNOWN = UNKNOWN</code>。
+            </p>
+</div>
+<div class="example">
+<div class="example-label">例 12.1 · 缺考与不及格分开</div>
+<h4>查询 C01 中不及格或缺考的学生。</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sno
+<span class="kw">FROM</span> SC
+<span class="kw">WHERE</span> Cno = 'C01'
+  <span class="kw">AND</span> (Grade &lt; 60 <span class="kw">OR</span> Grade <span class="kw">IS NULL</span>);</code></pre>
+</div>
+<p>若只写 <code>Grade &lt; 60</code>，缺考记录得到 UNKNOWN，不会被选出。</p>
+</div>
+<h3>聚合函数与 NULL</h3>
+<ul>
+<li><code>COUNT(*)</code> 统计行数，包括含 NULL 的行。</li>
+<li><code>COUNT(Grade)</code> 只统计 Grade 非空的行。</li>
+<li><code>AVG / SUM / MAX / MIN</code> 通常忽略 NULL。</li>
+<li>如果一组全是 NULL，<code>COUNT(列)</code> 为 0，<code>AVG/SUM</code> 可能返回 NULL。</li>
+</ul>
+</section>
+<section id="ra">
+<div class="section-head">
+<div>
+<h2>关系代数：与 SQL 同题出现，符号必须会写</h2>
+<p>关系代数每一步都得到一个关系；先拆步骤，再把符号串起来。</p>
+</div>
+</div>
+<h3>1. 运算符总表</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>符号</th><th>名称</th><th>作用</th><th>SQL 对应</th></tr></thead>
+<tbody>
+<tr><td>σ<sub>条件</sub>(R)</td><td>选择 Selection</td><td>筛符合条件的行</td><td><code>WHERE</code></td></tr>
+<tr><td>π<sub>列集合</sub>(R)</td><td>投影 Projection</td><td>取列并去重</td><td><code>SELECT DISTINCT</code></td></tr>
+<tr><td>R × S</td><td>笛卡尔积</td><td>所有行两两拼接</td><td>无连接条件的 FROM</td></tr>
+<tr><td>R ⋈ S</td><td>自然连接</td><td>同名属性相等并去掉重复列</td><td><code>JOIN ... ON</code></td></tr>
+<tr><td>R ⋈<sub>θ</sub> S</td><td>Theta 连接</td><td>按任意条件连接</td><td><code>JOIN ... ON θ</code></td></tr>
+<tr><td>R ∪ S</td><td>并</td><td>属于 R 或 S</td><td><code>UNION</code></td></tr>
+<tr><td>R ∩ S</td><td>交</td><td>同时属于 R 和 S</td><td><code>INTERSECT</code></td></tr>
+<tr><td>R − S</td><td>差</td><td>属于 R 但不属于 S</td><td><code>EXCEPT</code></td></tr>
+<tr><td>R ÷ S</td><td>除</td><td>“对 S 中每个值都满足”</td><td>双重 NOT EXISTS / 计数</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+<b class="title">并、交、差的前提</b>
+<p>参加 ∪、∩、− 的两个关系必须“同元”：列数相同，对应列域相同，且列顺序能够对应。考试给的 R1、R2 通常已满足。</p>
+</div>
+<h3>2. 选择与投影：最容易混淆</h3>
+<div class="cards">
+<div class="card">
+<span class="tag">σ 选择</span>
+<h4>横着选：保留整行</h4>
+<p>查询 19 岁女生：σ<sub>Ssex='女' ∧ Sage=19</sub>(Student)。</p>
+</div>
+<div class="card">
+<span class="tag">π 投影</span>
+<h4>竖着选：只保留指定列</h4>
+<p>查学号姓名：π<sub>Sno,Sname</sub>(Student)。关系代数投影自动去重。</p>
+</div>
+</div>
+<h3>3. 自然连接与一般连接</h3>
+<ul>
+<li><strong>自然连接 R ⋈ S：</strong>在全部同名属性上取相等，同名属性只保留一次。</li>
+<li><strong>等值连接 R ⋈<sub>R.B=S.B</sub> S：</strong>只按指定条件连接，结果通常保留两份 B 列。</li>
+<li>有连接条件却直接写 R × S 再投影，逻辑上可能近似，但考试应优先写清晰的连接。</li>
+</ul>
+<div class="example">
+<div class="example-label">例 13.1 · 往年固定问法</div>
+<h4>用关系代数检索学生的学号、姓名、系名、课程名和成绩。</h4>
+<details class="answer">
+<summary>展开答案</summary>
+<div class="answer-body">
+<div class="formula">π<sub>Sno,Sname,Sdept,Cname,Grade</sub>(
+  Student ⋈ SC ⋈ Course
+)</div>
+<p>自然连接先在 Student 与 SC 的 Sno 上匹配，再在 SC 与 Course 的 Cno 上匹配。若教材习惯普通连接，也可显式写出两个连接条件。</p>
+</div>
+</details>
+</div>
+<div class="example">
+<div class="example-label">例 13.2 · 关系代数+SQL</div>
+<h4>查询姓名为“王三”的员工的职务和部门编号。</h4>
+<div class="formula">π<sub>职务,部门编号</sub>(σ<sub>姓名='王三'</sub>(员工))</div>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> 职务, 部门编号
+<span class="kw">FROM</span> 员工
+<span class="kw">WHERE</span> 姓名 = '王三';</code></pre>
+</div>
+</div>
+<h3>4. 除法：表达“对所有”</h3>
+<div class="formula">
+R(A, B) ÷ S(B) = 一个 A 值集合，
+其中每个 A 都与 S 中所有 B 值配对。
+          </div>
+<p>例：SC(Sno, Cno) 中，要查“选修了全部课程”的学生：</p>
+<div class="formula">π<sub>Sno,Cno</sub>(SC) ÷ π<sub>Cno</sub>(Course)</div>
+<p>要查“至少覆盖张燕所选全部课程”的学生：</p>
+<div class="formula">
+π<sub>Sno,Cno</sub>(SC)
+÷
+π<sub>Cno</sub>(
+  σ<sub>Sname='张燕'</sub>(Student) ⋈ SC
+)
+          </div>
+<div class="callout exam">
+<b class="title">除法的文字翻译</b>
+<p>“A 的 B 值集合包含目标集合 S” → 用除法。“至少和张燕选修相同课程”若只要求“至少一门”则不用除法，用普通连接/EXISTS；“张燕选过的每一门都要选”才用除法。</p>
+</div>
+<h3>5. RA 与 SQL 的语义差异</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>关系代数</th><th>SQL 默认行为</th><th>写成 SQL 时</th></tr></thead>
+<tbody>
+<tr><td>π 自动去重</td><td>SELECT 默认保留重复</td><td>需要去重时加 <code>DISTINCT</code></td></tr>
+<tr><td>集合无序</td><td>结果通常无序</td><td>题目要求顺序时加 <code>ORDER BY</code></td></tr>
+<tr><td>自然连接去同名重复列</td><td>SELECT * 可能保留连接表列</td><td>明确列出目标列</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="er">
+<div class="section-head">
+<div>
+<h2>ER 模型转关系模式：先判断联系类型</h2>
+<p>期末综合题通常两步：画 ER 图，转换关系并标出主码、外码。联系属性绝不能丢。</p>
+</div>
+</div>
+<h3>1. 转换规则</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>结构</th><th>转成关系的方法</th><th>关键点</th></tr></thead>
+<tbody>
+<tr><td>强实体</td><td>每个实体型转一张表</td><td>实体主码成为表主码</td></tr>
+<tr><td>1:1 联系</td><td>可把外码放在任一方，通常放在参与度更满的一方</td><td>外码需加 UNIQUE，联系属性随之放入</td></tr>
+<tr><td>1:N 联系</td><td>把“1”端主码放到“N”端作外码</td><td>联系属性也放到 N 端表中</td></tr>
+<tr><td>M:N 联系</td><td>单独建联系表</td><td>两端主码组成复合主码，联系属性作普通列</td></tr>
+<tr><td>多值属性</td><td>单独建表</td><td>实体主码 + 多值属性组成主码或复合键</td></tr>
+<tr><td>弱实体</td><td>单独建表，包含所属强实体主码</td><td>主码通常是“强实体主码 + 弱实体部分键”</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout core">
+<b class="title">最实用的判断句</b>
+<p>“一个 A 对应多个 B，但一个 B 只对应一个 A”是 1:N，在 B 表加 A 的主码；“A 和 B 互相都可以对应多个”是 M:N，必须建第三张表。</p>
+</div>
+<h3>2. 往年题完整演练：商店—职工—商品</h3>
+<div class="example">
+<div class="example-label">2024 卷同类题</div>
+<h4>
+              商店有商店号、地点、商店名；职工有职工号、职工名、年龄、性别；商品有商品号、商品名、种类。
+              每个职工只被一个商店聘用，聘用有聘用时间和月薪；商店经营商品，每个商店经营的商品不完全相同，有销量。
+            </h4>
+<details class="answer">
+<summary>展开 ER 结构分析与关系模式答案</summary>
+<div class="answer-body">
+<h4>ER 图应包含</h4>
+<ul>
+<li><strong>实体：</strong>商店（商店号、地点、商店名）、职工（职工号、职工名、年龄、性别）、商品（商品号、商品名、种类）。</li>
+<li><strong>商店—职工：1:N。</strong>一个商店聘用多名职工，一个职工只被一个商店聘用；联系属性为聘用时间、月薪。</li>
+<li><strong>商店—商品：M:N。</strong>一个商店经营多种商品，一种商品也可由多个商店经营；联系属性为销量。</li>
+</ul>
+<h4>关系模式</h4>
+<div class="sql-block">
+<div class="sql-head"><span>关系模式（下划线在考试中表示主码）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>商店(<u>商店号</u>, 地点, 商店名)
+
+职工(<u>职工号</u>, 职工名, 年龄, 性别,
+     商店号, 聘用时间, 月薪)
+    外码：商店号 → 商店(商店号)
+
+商品(<u>商品号</u>, 商品名, 种类)
+
+商店经营商品(<u>商店号, 商品号</u>, 销量)
+    外码：商店号 → 商店(商店号)
+         商品号 → 商品(商品号)</code></pre>
+</div>
+<p>为什么“聘用时间、月薪”放进职工表？因为这是 1:N 联系，且每个职工只有一个聘用关系。若一个职工可同时被多个商店聘用，联系就变成 M:N，需要单独建“聘用”表。</p>
+</div>
+</details>
+</div>
+<h3>3. 往年题完整演练：工厂—工人—零件</h3>
+<details class="answer">
+<summary>展开“工厂生产零件”标准转换</summary>
+<div class="answer-body">
+<p>设工厂与零件是 M:N，联系“生产”有数量；工厂与工人是 1:N，联系“聘用”有聘期、工资。</p>
+<div class="sql-block">
+<div class="sql-head"><span>关系模式</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>工厂(<u>工厂编号</u>, 工厂名, 地址)
+
+零件(<u>零件编号</u>, 零件名, 品级)
+
+生产(<u>工厂编号, 零件编号</u>, 数量)
+    外码：工厂编号 → 工厂(工厂编号)
+         零件编号 → 零件(零件编号)
+
+工人(<u>工人编号</u>, 姓名, 工厂编号, 聘期, 工资)
+    外码：工厂编号 → 工厂(工厂编号)</code></pre>
+</div>
+<p>若题目规定“工人直接参与生产，并记录某工人生产某零件的数量”，则工人—零件可能是另一个 M:N 联系，需要“工人生产零件(工人编号, 零件编号, 数量)”表。</p>
+</div>
+</details>
+<h3>4. 画 ER 图的考试规范</h3>
+<ul>
+<li>实体用矩形，联系用菱形，属性用椭圆；主码属性加下划线。</li>
+<li>在联系连线上标 <code>1</code>、<code>N</code>、<code>M</code>，不要只靠文字解释。</li>
+<li>联系自身的属性（数量、工时、日期、成绩）必须画在菱形旁，不能在转换时丢掉。</li>
+<li>关系表答案同时写“主码”和“外码”，不要只在表上画个箭头就结束。</li>
+</ul>
+</section>
+<section id="normal">
+<div class="section-head">
+<div>
+<h2>函数依赖与范式：按固定步骤就不会乱</h2>
+<p>先由业务句抽 FD，再求候选码，再判断范式，最后按“部分依赖、传递依赖”逐步分解。</p>
+</div>
+</div>
+<h3>1. 先把业务句翻译成函数依赖</h3>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>业务描述</th><th>函数依赖</th></tr></thead>
+<tbody>
+<tr><td>每个学生只有一个专业</td><td>Sno → Sdept</td></tr>
+<tr><td>每个部门只有一个经理</td><td>DeptName → Manager</td></tr>
+<tr><td>一个员工在某一天产生确定的零件数</td><td>(EmpNo, Date) → PartCount</td></tr>
+<tr><td>每个学生对每门课只有一个成绩</td><td>(Sno, Cno) → Grade</td></tr>
+</tbody>
+</table>
+</div>
+<h3>2. 候选码：属性闭包法</h3>
+<ol>
+<li>把只出现在 FD 左部的属性列为“必须包含”候选。</li>
+<li>从这些属性开始求闭包：不断把可由已有属性推出的属性加入集合。</li>
+<li>当闭包包含全部属性时，该起始集合是超码。</li>
+<li>若去掉其中任一属性后闭包不再包含全部属性，则它是候选码，不是多余超码。</li>
+</ol>
+<div class="example">
+<div class="example-label">闭包小例</div>
+<h4>R(A,B,C,D)，F = {A→B, B→C, (A,D)→? }，先看 A 的闭包。</h4>
+<details class="answer">
+<summary>展开计算</summary>
+<div class="answer-body">
+<p>A<sup>+</sup> = {A} → 由 A→B 得 {A,B} → 由 B→C 得 {A,B,C}。如果没有其他规则可推出 D，则 A 不是候选码；A 与 D 组合后再求闭包才可能成为候选码。</p>
+<p>判候选码时不要只会“看能不能唯一识别”，应写出闭包过程，避免漏掉复合码。</p>
+</div>
+</details>
+</div>
+<h3>3. 范式判断标准</h3>
+<div class="cards">
+<div class="card">
+<span class="tag">1NF</span>
+<h4>属性不可再分</h4>
+<p>每个单元格是原子值，不能“表中套表”。关系数据库的普通表默认已满足。</p>
+</div>
+<div class="card">
+<span class="tag">2NF</span>
+<h4>消除非主属性对码的部分依赖</h4>
+<p>若候选码是单属性，通常自动满足 2NF；复合码才要重点检查部分依赖。</p>
+</div>
+<div class="card">
+<span class="tag">3NF</span>
+<h4>消除非主属性对码的传递依赖</h4>
+<p>典型链：EmpNo → DeptName → Manager，Manager 通过 DeptName 间接依赖 EmpNo。</p>
+</div>
+<div class="card">
+<span class="tag">BCNF</span>
+<h4>每个决定因素都是超码</h4>
+<p>比 3NF 更严格；课程综合题常做到 3NF 即可。</p>
+</div>
+</div>
+<h3>4. 往年固定题完整答案</h3>
+<div class="example">
+<div class="example-label">2024 / 2025 高频原题</div>
+<h4>
+              R(员工编号, 日期, 零件数, 部门名称, 部门经理)。每个员工每天产生确定数量的零件；
+              每个员工只在一个部门；每个部门只有一个经理。
+            </h4>
+<details class="answer">
+<summary>展开函数依赖、候选码、2NF 与 3NF 分解</summary>
+<div class="answer-body">
+<h4>(1) 函数依赖与候选码</h4>
+<div class="formula">
+(员工编号, 日期) → 零件数<br/>
+员工编号 → 部门名称<br/>
+部门名称 → 部门经理
+                </div>
+<p>
+                  由后两条可推出传递依赖 <code>员工编号 → 部门经理</code>。
+                  一个员工在多天有记录，因此员工编号单独不能确定日期，候选码是 <strong>(员工编号, 日期)</strong>。
+                </p>
+<h4>(2) 是否符合 2NF？</h4>
+<p>
+                  不符合。候选码为 (员工编号, 日期)，而“部门名称”“部门经理”只依赖候选码的真子集“员工编号”，
+                  属于部分函数依赖。因此 R 不是 2NF。
+                </p>
+<p><strong>2NF 分解：</strong>去掉部分依赖，但暂不处理传递依赖：</p>
+<div class="formula">
+R1(员工编号, 日期, 零件数)<br/>
+候选码：(员工编号, 日期)<br/><br/>
+R2(员工编号, 部门名称, 部门经理)<br/>
+候选码：员工编号
+                </div>
+<h4>(3) 进一步分解为 3NF</h4>
+<p>R2 中存在 <code>员工编号 → 部门名称 → 部门经理</code>，经理传递依赖于员工编号，违反 3NF。继续拆分：</p>
+<div class="formula">
+R11(员工编号, 日期, 零件数)<br/>
+R12(员工编号, 部门名称)<br/>
+R13(部门名称, 部门经理)
+                </div>
+<ul>
+<li>R11 主码：(员工编号, 日期)。</li>
+<li>R12 主码：员工编号；外码：部门名称 → R13。</li>
+<li>R13 主码：部门名称。</li>
+<li>该分解保持函数依赖，并通过公共属性连接，满足无损连接。</li>
+</ul>
+</div>
+</details>
+</div>
+<h3>5. 分解题答题顺序</h3>
+<div class="flow">
+<div><b>01</b>写原始 FD</div>
+<div><b>02</b>求所有候选码</div>
+<div><b>03</b>标主属性/非主属性</div>
+<div><b>04</b>查部分/传递依赖</div>
+<div><b>05</b>分解并说明码</div>
+</div>
+<div class="callout exam">
+<b class="title">水平分解与垂直分解（简答）</b>
+<p><strong>水平分解：</strong>按行把大表拆成若干子表，通常按时间、地区、类别划分，适合访问具有明显局部性的场景；可降低单表规模，但跨子表查询更复杂。<br/>
+<strong>垂直分解：</strong>按列把常用列与不常用/大字段拆开，减少 I/O 和宽表开销；但需要基于主码重新连接。</p>
+</div>
+</section>
+<section id="templates">
+<div class="section-head">
+<div>
+<h2>万能答题模板：看到关键词就想到结构</h2>
+<p>考试时先识别语义，再套结构。不要从第一张表开始盲目拼接。</p>
+</div>
+</div>
+<div aria-label="表格" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th>题面关键词</th><th>正确思路</th><th>SQL 骨架</th></tr></thead>
+<tbody>
+<tr>
+<td>“至少一个 / 存在 / 参加过”</td>
+<td>EXISTS 或 IN 子查询</td>
+<td><code>WHERE EXISTS (SELECT 1 ...)</code></td>
+</tr>
+<tr>
+<td>“没有 / 从未 / 不存在”</td>
+<td>NOT EXISTS</td>
+<td><code>WHERE NOT EXISTS (...)</code></td>
+</tr>
+<tr>
+<td>“全部 / 所有课程 / 每一门都”</td>
+<td>双重 NOT EXISTS 或计数相等</td>
+<td>不存在一门课是此人没选的</td>
+</tr>
+<tr>
+<td>“同时选了 A 和 B”</td>
+<td>交集 / EXISTS / COUNT DISTINCT</td>
+<td><code>GROUP BY Sno HAVING COUNT(DISTINCT Cno)=2</code></td>
+</tr>
+<tr>
+<td>“选 A 或选 B”</td>
+<td>UNION 或 OR</td>
+<td><code>WHERE Cno IN ('A','B')</code> 时注意去重</td>
+</tr>
+<tr>
+<td>“每门课 / 每位员工”</td>
+<td>GROUP BY</td>
+<td><code>GROUP BY 分组列</code></td>
+</tr>
+<tr>
+<td>“人数超过 / 平均分高于”</td>
+<td>HAVING</td>
+<td><code>HAVING COUNT(*) &gt; n</code></td>
+</tr>
+<tr>
+<td>“高于自己的平均 / 所在组平均”</td>
+<td>相关子查询</td>
+<td>内层用 <code>y.Sno=x.Sno</code> 绑定当前行</td>
+</tr>
+<tr>
+<td>“最大值的课程号”</td>
+<td>子查询/派生表求 MAX，再与原表等值连接</td>
+<td><code>Grade=(SELECT MAX(...))</code></td>
+</tr>
+<tr>
+<td>“未选课学生也要出现”</td>
+<td>左外连接</td>
+<td><code>Student LEFT JOIN SC</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>写一道综合查询的六步法</h3>
+<div class="flow">
+<div><b>1</b>标出输出列，确定最终 SELECT</div>
+<div><b>2</b>从输出列追到实体的主外键路径</div>
+<div><b>3</b>写 FROM / JOIN 链路</div>
+<div><b>4</b>放单行筛选到 WHERE</div>
+<div><b>5</b>按组统计再写 GROUP / HAVING</div>
+<div><b>6</b>检查是否需要 DISTINCT</div>
+</div>
+<h3>七种高频查询的完整骨架</h3>
+<h4>① 分组后筛组</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> 分组列, <span class="kw">COUNT</span>(*) / <span class="kw">AVG</span>(数值列)
+<span class="kw">FROM</span> 表
+<span class="kw">WHERE</span> 分组前的行条件
+<span class="kw">GROUP BY</span> 分组列
+<span class="kw">HAVING</span> 组条件;</code></pre>
+</div>
+<h4>② 至少存在一条相关记录</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> ...
+<span class="kw">FROM</span> 主表 M
+<span class="kw">WHERE</span> <span class="kw">EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> 从表 D
+    <span class="kw">WHERE</span> D.外码 = M.主码
+      <span class="kw">AND</span> 业务条件
+);</code></pre>
+</div>
+<h4>③ 不存在任何相关记录</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> ...
+<span class="kw">FROM</span> 主表 M
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> 从表 D
+    <span class="kw">WHERE</span> D.外码 = M.主码
+);</code></pre>
+</div>
+<h4>④ 满足全部目标值</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 双重 NOT EXISTS</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> ...
+<span class="kw">FROM</span> 主体 M
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> 目标 T
+    <span class="kw">WHERE NOT EXISTS</span> (
+        <span class="kw">SELECT</span> 1
+        <span class="kw">FROM</span> 事实 F
+        <span class="kw">WHERE</span> F.主码 = M.主码
+          <span class="kw">AND</span> F.目标码 = T.目标码
+    )
+);</code></pre>
+</div>
+<h4>⑤ 每组的最大值</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> x.分组列, x.值
+<span class="kw">FROM</span> 表 x
+<span class="kw">WHERE</span> x.值 = (
+    <span class="kw">SELECT</span> <span class="kw">MAX</span>(y.值)
+    <span class="kw">FROM</span> 表 y
+    <span class="kw">WHERE</span> y.分组列 = x.分组列
+);</code></pre>
+</div>
+<h4>⑥ 先算中间结果再查询</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 派生表</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> ...
+<span class="kw">FROM</span> (
+    <span class="kw">SELECT</span> 分组列, <span class="kw">AVG</span>(值) <span class="kw">AS</span> avg_v
+    <span class="kw">FROM</span> 表
+    <span class="kw">GROUP BY</span> 分组列
+) <span class="kw">AS</span> A
+<span class="kw">WHERE</span> A.avg_v &gt; ...;</code></pre>
+</div>
+<h4>⑦ 定义视图</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> 视图名(列1, 列2, ...)
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> ...
+<span class="kw">FROM</span> ...
+<span class="kw">WHERE</span> ...;</code></pre>
+</div>
+<div class="callout success">
+<b class="title">答案自检 6 问</b>
+<p>① 是否漏了连接条件？② 是否该用 DISTINCT？③ WHERE 与 HAVING 是否放反？④ 子查询是否与外层建立了关联？⑤ 字符串是否加单引号？⑥ SELECT 中非聚合列是否都在 GROUP BY 中？</p>
+</div>
+</section>
+<section id="papers">
+<div class="section-head">
+<div>
+<h2>往年卷实战：遮住答案，按考试语言作答</h2>
+<p>以下题目根据 2019—2025 年回忆卷重组，保留真实考法，并补上完整解析。</p>
+</div>
+</div>
+<div class="accordion-tools">
+<button class="tool-btn" data-open-group="practice-1" type="button">展开本组答案</button>
+<button class="tool-btn" data-close-group="practice-1" type="button">收起本组答案</button>
+</div>
+<div class="example" data-answer-group="practice-1">
+<div class="example-label">大题 1 · 学生选课</div>
+<h4>
+              设 S(Sno, Sname, Ssex, Sage, Sdept)、C(Cno, Cname, Teacher)、
+              SC(Sno, Cno, Grade)。完成 1—5 题。
+            </h4>
+<p><strong>1.</strong> 用关系代数查询 19 岁女同学的学号和姓名。</p>
+<p><strong>2.</strong> 用关系代数查询学生的学号、姓名、系名、课程名和成绩。</p>
+<p><strong>3.</strong> 用 SQL 查询和“张三”同一个系的所有学生情况。</p>
+<p><strong>4.</strong> 用 SQL 查询修读 C001 课程的学号、姓名和成绩，并按成绩降序。</p>
+<p><strong>5.</strong> 创建 SC 表：Sno 为 CHAR(6)，Cno 为 CHAR(8)，Grade 为 SMALLINT，并定义主键、外键。</p>
+<details class="answer">
+<summary>展开 1—5 题标准答案</summary>
+<div class="answer-body">
+<h4>1. 关系代数</h4>
+<div class="formula">π<sub>Sno,Sname</sub>(σ<sub>Ssex='女' ∧ Sage=19</sub>(S))</div>
+<h4>2. 关系代数</h4>
+<div class="formula">π<sub>Sno,Sname,Sdept,Cname,Grade</sub>(S ⋈ SC ⋈ C)</div>
+<h4>3. SQL</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> *
+<span class="kw">FROM</span> S
+<span class="kw">WHERE</span> Sdept <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> Sdept
+    <span class="kw">FROM</span> S
+    <span class="kw">WHERE</span> Sname = '张三'
+);</code></pre>
+</div>
+<h4>4. SQL</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> S.Sno, S.Sname, SC.Grade
+<span class="kw">FROM</span> S
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> S.Sno = SC.Sno
+<span class="kw">WHERE</span> SC.Cno = 'C001'
+<span class="kw">ORDER BY</span> SC.Grade <span class="kw">DESC</span>;</code></pre>
+</div>
+<h4>5. CREATE TABLE</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE TABLE</span> SC (
+    Sno <span class="kw">CHAR</span>(6) <span class="kw">NOT NULL</span>,
+    Cno <span class="kw">CHAR</span>(8) <span class="kw">NOT NULL</span>,
+    Grade <span class="kw">SMALLINT</span>,
+    <span class="kw">PRIMARY KEY</span> (Sno, Cno),
+    <span class="kw">FOREIGN KEY</span> (Sno) <span class="kw">REFERENCES</span> S(Sno),
+    <span class="kw">FOREIGN KEY</span> (Cno) <span class="kw">REFERENCES</span> C(Cno)
+);</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div class="accordion-tools">
+<button class="tool-btn" data-open-group="practice-2" type="button">展开本组答案</button>
+<button class="tool-btn" data-close-group="practice-2" type="button">收起本组答案</button>
+</div>
+<div class="example" data-answer-group="practice-2">
+<div class="example-label">大题 2 · 部门员工项目</div>
+<h4>
+              部门(部门编号, 部门名称)；员工(员工编号, 姓名, 性别, 部门编号, 职务)；
+              项目(项目编号, 项目名称, 预算)；施工(项目编号, 员工编号, 工时)。
+            </h4>
+<p><strong>1.</strong> 关系代数：查询姓名为“王三”的员工的职务和部门编号。</p>
+<p><strong>2.</strong> 关系代数：查询工时大于 50 小时的项目名称和员工姓名。</p>
+<p><strong>3.</strong> SQL：查询职务为“高级工程师”，且至少参加了一个预算大于 100 万元的项目的员工所在部门名称。</p>
+<p><strong>4.</strong> SQL：创建员工工作量视图，列出每名员工的姓名和总工时。</p>
+<p><strong>5.</strong> SQL：将项目名称为“高新产业项目”的施工工时增加 50 小时。</p>
+<details class="answer">
+<summary>展开 1—5 题标准答案</summary>
+<div class="answer-body">
+<h4>1.</h4>
+<div class="formula">π<sub>职务,部门编号</sub>(σ<sub>姓名='王三'</sub>(员工))</div>
+<h4>2.</h4>
+<div class="formula">π<sub>项目名称,姓名</sub>(项目 ⋈ σ<sub>工时&gt;50</sub>(施工) ⋈ 员工)</div>
+<h4>3.</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> D.部门名称
+<span class="kw">FROM</span> 部门 D
+<span class="kw">JOIN</span> 员工 E <span class="kw">ON</span> D.部门编号 = E.部门编号
+<span class="kw">WHERE</span> E.职务 = '高级工程师'
+  <span class="kw">AND EXISTS</span> (
+      <span class="kw">SELECT</span> 1
+      <span class="kw">FROM</span> 施工 S
+      <span class="kw">JOIN</span> 项目 P <span class="kw">ON</span> S.项目编号 = P.项目编号
+      <span class="kw">WHERE</span> S.员工编号 = E.员工编号
+        <span class="kw">AND</span> P.预算 &gt; 1000000
+  );</code></pre>
+</div>
+<p>若题中预算字段的单位直接是“万元”，则条件应写 <code>P.预算 &gt; 100</code>。答案需要忠于题目单位。</p>
+<h4>4.</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">CREATE VIEW</span> 员工工作量(员工编号, 姓名, 总工时)
+<span class="kw">AS</span>
+<span class="kw">SELECT</span> E.员工编号, E.姓名,
+       <span class="kw">COALESCE</span>(<span class="kw">SUM</span>(S.工时), 0)
+<span class="kw">FROM</span> 员工 E
+<span class="kw">LEFT JOIN</span> 施工 S <span class="kw">ON</span> E.员工编号 = S.员工编号
+<span class="kw">GROUP BY</span> E.员工编号, E.姓名;</code></pre>
+</div>
+<h4>5.</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">UPDATE</span> 施工
+<span class="kw">SET</span> 工时 = 工时 + 50
+<span class="kw">WHERE</span> 项目编号 <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> 项目编号
+    <span class="kw">FROM</span> 项目
+    <span class="kw">WHERE</span> 项目名称 = '高新产业项目'
+);</code></pre>
+</div>
+</div>
+</details>
+</div>
+<div class="accordion-tools">
+<button class="tool-btn" data-open-group="practice-3" type="button">展开本组答案</button>
+<button class="tool-btn" data-close-group="practice-3" type="button">收起本组答案</button>
+</div>
+<div class="example" data-answer-group="practice-3">
+<div class="example-label">大题 3 · 难题加练</div>
+<h4>仍使用 S、C、SC，完成以下四题。</h4>
+<p><strong>1.</strong> 查询选课人数多于 20 的课程名和人数。</p>
+<p><strong>2.</strong> 查询至少和张燕选了一门相同课程的其他学生学号。</p>
+<p><strong>3.</strong> 查询选修了全部课程的学生姓名。</p>
+<p><strong>4.</strong> 查询每名学生成绩最高的一门课的课程号。</p>
+<details class="answer">
+<summary>展开 1—4 题答案</summary>
+<div class="answer-body">
+<h4>1.</h4>
+<div class="sql-block">
+<div class="sql-head"><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> C.Cno, C.Cname, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> 选课人数
+<span class="kw">FROM</span> C
+<span class="kw">JOIN</span> SC <span class="kw">ON</span> C.Cno = SC.Cno
+<span class="kw">GROUP BY</span> C.Cno, C.Cname
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt; 20;</code></pre>
+</div>
+<h4>2.</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 至少一门</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT DISTINCT</span> SC1.Sno
+<span class="kw">FROM</span> SC SC1
+<span class="kw">WHERE</span> SC1.Sno &lt;&gt; (
+    <span class="kw">SELECT</span> Sno <span class="kw">FROM</span> S <span class="kw">WHERE</span> Sname = '张燕'
+)
+  <span class="kw">AND EXISTS</span> (
+      <span class="kw">SELECT</span> 1
+      <span class="kw">FROM</span> SC SC2
+      <span class="kw">WHERE</span> SC2.Sno = (
+          <span class="kw">SELECT</span> Sno <span class="kw">FROM</span> S <span class="kw">WHERE</span> Sname = '张燕'
+      )
+        <span class="kw">AND</span> SC2.Cno = SC1.Cno
+  );</code></pre>
+</div>
+<p>这段写法假定姓名唯一。更稳健是先查出张燕的 Sno 再关联；考试里若已知姓名唯一，可直接用标量子查询。</p>
+<h4>3.</h4>
+<div class="formula">π<sub>Sno,Cno</sub>(SC) ÷ π<sub>Cno</sub>(C)</div>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 双重 NOT EXISTS</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> Sname
+<span class="kw">FROM</span> S
+<span class="kw">WHERE NOT EXISTS</span> (
+    <span class="kw">SELECT</span> 1
+    <span class="kw">FROM</span> C
+    <span class="kw">WHERE NOT EXISTS</span> (
+        <span class="kw">SELECT</span> 1
+        <span class="kw">FROM</span> SC
+        <span class="kw">WHERE</span> SC.Sno = S.Sno
+          <span class="kw">AND</span> SC.Cno = C.Cno
+    )
+);</code></pre>
+</div>
+<h4>4.</h4>
+<div class="sql-block">
+<div class="sql-head"><span>SQL · 每组最大值</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code><span class="kw">SELECT</span> x.Sno, x.Cno
+<span class="kw">FROM</span> SC x
+<span class="kw">WHERE</span> x.Grade = (
+    <span class="kw">SELECT</span> <span class="kw">MAX</span>(y.Grade)
+    <span class="kw">FROM</span> SC y
+    <span class="kw">WHERE</span> y.Sno = x.Sno
+);</code></pre>
+</div>
+<p>若同一学生有多门并列最高分，该写法会把并列课程都列出，通常更符合“最高成绩的课程号”这一语义。</p>
+</div>
+</details>
+</div>
+<h3>限时模拟建议</h3>
+<div class="cards three">
+<div class="card"><span class="tag">15 分钟</span><h4>关系代数 4 小题</h4><p>只写符号，不看答案；重点检查 σ 与 π 方向。</p></div>
+<div class="card"><span class="tag">25 分钟</span><h4>SQL 综合 5 小题</h4><p>至少覆盖 JOIN、GROUP/HAVING、EXISTS、CREATE TABLE、VIEW。</p></div>
+<div class="card"><span class="tag">15 分钟</span><h4>范式与 ER</h4><p>写出候选码、判断依据、主外码，不只给最终结论。</p></div>
+</div>
+</section>
+<section id="final">
+<div class="section-head">
+<div>
+<h2>考前一天清单：能全部独立完成就算过关</h2>
+<p>勾选状态会保存在当前浏览器，可用来反复自测。</p>
+</div>
+</div>
+<div class="checklist">
+<label class="check-item"><input type="checkbox"/><span>我能解释 SELECT 的书写顺序与真实执行顺序。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能不看资料写出 CREATE TABLE，正确放置主键、外键、UNIQUE、CHECK、NOT NULL。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能区分 WHERE 与 HAVING，并独立写 GROUP BY 统计题。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能根据主外键路径写出三表连接，不漏连接条件。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我会写自身连接、左外连接和 DISTINCT。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能区分 IN、标量子查询、相关子查询、EXISTS、NOT EXISTS。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能把“全部/所有”写成双重 NOT EXISTS 或计数相等。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能用 UNION、INTERSECT、EXCEPT 表达或、且、差。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我会写 INSERT、INSERT…SELECT、UPDATE、DELETE，并检查 WHERE。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能写出单表视图、多表视图、分组视图，并解释 WITH CHECK OPTION。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能准确说出视图定义与五个作用。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我会写 GRANT / REVOKE、WITH GRANT OPTION、CASCADE。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能举例说明实体完整性、参照完整性、用户定义完整性。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能解释 NULL、IS NULL 和三值逻辑，不把 NULL 当成 0。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我会 σ、π、连接、集合运算、除法，并能与 SQL 互译。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能把 1:1、1:N、M:N 联系转换为关系模式，并标出主外码。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能由业务句写 FD、求候选码、判断 2NF/3NF 并逐步分解。</span></label>
+<label class="check-item"><input type="checkbox"/><span>我能在 15—20 分钟内独立完成一套“关系代数 + SQL”综合题。</span></label>
+</div>
+<div class="callout success">
+<b class="title">最终复习优先级</b>
+<p>
+<strong>第一梯队：</strong>CREATE TABLE、多表查询、GROUP BY/HAVING、CREATE VIEW、UPDATE、ER 转换、3NF。<br/>
+<strong>第二梯队：</strong>EXISTS/全称、关系代数除法、GRANT/REVOKE、三类完整性。<br/>
+<strong>第三梯队：</strong>触发器、断言、外连接、索引、角色与 NULL 细节。
+            </p>
+</div>
+<div class="callout core">
+<b class="title">考试写 SQL 的最后 20 秒</b>
+<p>逐项扫一遍：表连接、单引号、逗号、括号、GROUP BY、HAVING、ORDER BY、分号。SQL 大题往往不是不会，而是“少了一个连接条件”或“WHERE/HAVING 放反”。</p>
+</div>
+</section>
+<footer class="footer">
+<p>依据课程期末复习讲义与 2019—2025 年期末回忆卷整理。语法以课程所授 SQL 标准为主；不同 DBMS 的实现细节可能略有差异。</p><p><a href="index.html#practice">历年题与 SQL 实验</a></p>
+<p><a href="index.html#integrated-drills">数据库综合解题</a></p></footer>
+</div>
+</main>
+<script src="sql-1.js"></script>
+</body>
+</html>

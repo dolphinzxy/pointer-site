@@ -1,0 +1,221 @@
+/* 站点页头沿用主站配色，各课程保留自己的正文版式与导航。 */
+:where(.fr-index, .fr-course) {
+  --fr-paper: #eaece3;
+  --fr-ink: #171914;
+  --fr-red: #df3926;
+  --fr-acid: #d9ff43;
+  --fr-rule: #b7bdb1;
+  --fr-reading-paper: #fcfbf7;
+  --fr-sans: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.fr-site-nav {
+  display: block;
+  background: var(--fr-paper);
+  color: var(--fr-ink);
+  border-block-end: 1px solid var(--fr-ink);
+  font: 600 1rem/1.4 var(--fr-sans);
+}
+
+.fr-site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(72rem, calc(100% - 3rem));
+  min-height: 4rem;
+  margin-inline: auto;
+}
+
+.fr-site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fr-site-nav a:focus-visible {
+  outline: 2px solid var(--fr-red);
+  outline-offset: 4px;
+}
+
+.fr-site-nav .fr-wordmark {
+  flex: none;
+  padding-block: .3rem;
+  font: 900 1.85rem/.95 Arial, sans-serif;
+  letter-spacing: -.08em;
+}
+
+.fr-wordmark span {
+  color: var(--fr-red);
+  margin-inline: .08em;
+}
+
+.fr-site-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(.9rem, 2.6vw, 2rem);
+}
+
+.fr-site-links a {
+  padding-block: .45rem;
+  border-block-end: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.fr-site-links a:hover,
+.fr-site-links a[aria-current] {
+  border-block-end-color: var(--fr-red);
+}
+
+.fr-index {
+  margin: 0;
+  background: var(--fr-paper);
+  color: var(--fr-ink);
+  font: 1rem/1.45 var(--fr-sans);
+}
+
+.fr-index * { box-sizing: border-box; }
+
+.fr-index a { color: inherit; }
+
+.fr-skip {
+  position: fixed;
+  z-index: 30;
+  top: .6rem;
+  left: 1rem;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  background: var(--fr-acid);
+}
+
+.fr-skip:focus { transform: none; }
+
+.fr-index-main {
+  width: min(57rem, calc(100% - 3rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4.7vw, 3.65rem) clamp(2.3rem, 7vw, 6rem);
+}
+
+.fr-index-main:focus { outline: none; }
+
+.fr-index-main h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 7.25vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  font-weight: 900;
+}
+
+.fr-index-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-block-end: 1.45rem;
+}
+
+.fr-index .fr-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 2.75rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--fr-ink);
+  background: var(--fr-ink);
+  color: var(--fr-paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fr-download span {
+  color: var(--fr-acid);
+  font: 700 1.25em/1 Consolas, monospace;
+}
+
+.fr-index .fr-download:hover {
+  background: var(--fr-acid);
+  color: var(--fr-ink);
+}
+
+.fr-download:hover span { color: inherit; }
+
+.fr-download:focus-visible {
+  outline: 2px solid var(--fr-red);
+  outline-offset: 3px;
+}
+
+.fr-course-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--fr-ink);
+}
+
+.fr-course-list li {
+  border-block-end: 1px solid var(--fr-rule);
+}
+
+.fr-course-list > li > a {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(.8rem, 1.35vw, 1.05rem) .15rem;
+  font-size: clamp(1.23rem, 2.4vw, 1.85rem);
+  font-weight: 780;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.fr-course-list > li > a::after {
+  content: "↗" / "";
+  display: grid;
+  place-items: center;
+  width: 1.48em;
+  aspect-ratio: 1;
+  background: var(--fr-acid);
+  font: 700 1.08em/1 Consolas, monospace;
+}
+
+.fr-course-list > li > a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.fr-course-list a:focus-visible {
+  outline: 2px solid var(--fr-red);
+  outline-offset: 2px;
+}
+
+.fr-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.35rem;
+  padding: 0 .15rem .8rem;
+}
+
+.fr-specialties a {
+  padding-block: .25rem;
+  text-underline-offset: .2em;
+}
+
+.fr-specialties a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.fr-course {
+  --paper: var(--fr-reading-paper);
+  --ink: var(--fr-ink);
+}
+
+@media (max-width: 38rem) {
+  .fr-index-main, .fr-site-nav-inner { width: calc(100% - 2rem); }
+  .fr-site-nav-inner { min-height: 3.45rem; }
+  .fr-site-nav .fr-wordmark { font-size: 1.63rem; }
+}
+
+@media print {
+  .fr-site-nav, .fr-skip, .fr-index .fr-download { display: none; }
+  .fr-index { background: white; }
+}

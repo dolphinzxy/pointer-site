@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>软件工程与计算二·期末复习</title>
+<link href="../review.css" rel="stylesheet"/>
+<style>tbody th[scope="row"] { min-inline-size: 5em; }</style>
+<link href="../reading.css" rel="stylesheet"/><link href="/courses/site-integration.css" rel="stylesheet"/></head>
+<body class="fr-course review-reader">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+<div class="mast-inner"><h1>软件工程与计算二</h1><div class="mast-actions"><a class="course-archive-link" href="/courses/software-engineering/exams/">往年试卷</a><nav aria-label="阅读方式"><a data-review-route="" href="#learn">讲义</a><a data-review-route="" href="#questions">题目</a></nav><details class="review-contents"><summary>目录</summary><nav aria-label="目录" class="review-directory"><ul class="review-return"><li><a class="review-home" href="/">全部课程</a></li></ul><ul data-review-list="learn"><li><a href="#software-start">从一次排课开始</a></li><li><a href="#foundation">第 1 章　软件工程基础</a><ul><li><a href="#se-flow-scope">1.1　从工作流程划出一个增量</a></li><li><a href="#se-chapter-team">1.3　团队结构与配置审计</a></li></ul></li><li><a href="#requirements">第 2 章　需求获取、分析与规格说明</a><ul><li><a href="#se-flow-requirement">2.1　把一句话落成可检验的需求</a></li><li><a href="#se-audit-requirements">2.6　从题干到可评审的需求</a></li><li><a href="#se-flow-model">2.7　同一场景的三个模型</a></li></ul></li><li><a href="#architecture">第 3 章　体系结构与 Spring Boot 分层</a><ul><li><a href="#se-flow-layers">3.1　一条请求怎样穿过三层</a></li><li><a href="#se-audit-architecture">3.6　体系结构三讲：设计、选择、验证</a></li><li><a href="#se-flow-concurrency">3.7　两次同时通过检查时由谁裁决</a></li></ul></li><li><a href="#design">第 4 章　对象协作、模块化与设计模式</a><ul><li><a href="#se-flow-collaboration">4.1　从时序中看出职责该由谁承担</a></li><li><a href="#se-audit-detail-design">4.8　详细设计三讲与原课件</a></li><li><a href="#se-flow-change">4.9　沿一项新增规则检查耦合</a></li></ul></li><li><a href="#construction">第 5 章　代码设计与人机交互</a><ul><li><a href="#se-flow-refactor">5.1　先固定行为，再改嵌套和判断</a></li><li><a href="#se-audit-construction">5.5　契约与诊断</a></li></ul></li><li><a href="#testing">第 6 章　软件测试</a><ul><li><a href="#se-chapter-testing">6.4　回归与验收</a></li><li><a href="#se-flow-coverage">6.5　从同一个布尔条件推出覆盖用例</a></li></ul></li><li><a href="#web">第 7 章　Web 前后端与交互</a><ul><li><a href="#se-chapter-web">7.2　前端状态与持久化边界</a></li><li><a href="#se-flow-ui">7.3　把失败回传给能解决它的人</a></li></ul></li><li><a href="#project">第 8 章　课程实践：裁判文书论证标注</a><ul><li><a href="#se-audit-annotation">8.1　裁判文书论证的规则升版</a></li><li><a href="#se-flow-transfer">8.2　迁移到论证标注项目</a></li></ul></li></ul><ul data-review-list="software-years"><li><a href="#exams">历年试题与题型</a><ul><li><a href="#software-paper-2025">2025 年 · 教师排课</a></li><li><a href="#software-paper-2022">2022 年 · 校园卡自助</a></li><li><a href="#software-paper-2020">2020 年 · 企业进销存</a></li><li><a href="#software-paper-2016">2016 年 · 支付与积分</a></li><li><a href="#software-paper-2014">2014 年 · A 卷</a></li><li><a href="#software-paper-2013">2013 年 · A 卷与 B 卷</a></li><li><a href="#software-paper-2012">2012 年 · 超市销售</a></li><li><a href="#software-paper-collection">历年汇编</a></li></ul></li><li><a href="#software-audit">资料索引</a><ul><li><a href="#se-audit-lecture-sources">课件与项目资料</a></li></ul></li></ul><ul data-review-list="software-topics"><li><a href="#software-topic-1">基础</a></li><li><a href="#software-topic-2">需求</a></li><li><a href="#software-topic-3">架构</a></li><li><a href="#software-topic-4">详细设计</a></li><li><a href="#software-topic-5">构造</a></li><li><a href="#software-topic-6">测试</a></li><li><a href="#software-topic-7">交互</a></li></ul></nav></details></div></div>
+</header>
+<main id="main" tabindex="-1"><section aria-label="讲义" data-review-panel="learn" id="learn"><span class="retired-anchor" id="review"></span><section id="software-start">
+<h2>从一次排课开始</h2>
+<p>2025 年回忆卷把若干题目放在教师排课系统中。下面沿着同一个排课请求，依次写需求、设计、实现与验收。表里的教学班、教师、时段和选课数据是讲义中的自编例子。</p>
+<div aria-label="排课贯穿案例的初始数据与请求" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">记录</th><th scope="col">教学班</th><th scope="col">教师</th><th scope="col">教室</th><th scope="col">时段</th><th scope="col">学生</th></tr></thead>
+<tbody>
+<tr><th scope="row">已排</th><td>C1</td><td>T1</td><td>R1</td><td>周一第 1 节</td><td>S1、S2</td></tr>
+<tr><th scope="row">待排</th><td>C2</td><td>T2</td><td>R1</td><td>周一第 1 节</td><td>S3</td></tr>
+</tbody>
+</table>
+</div>
+<p>在约定时段彼此不重叠的前提下，待排请求的时间和教室与已排记录相同，教师不同，学生集合也没有交集。系统应该拒绝并指出 R1 被 C1 占用。之后把 C2 改到同一时段的 R2 就能保存。每一章都回到这两次请求，检查做出的决定怎样影响结果。</p>
+</section><section id="foundation">
+<h2>第 1 章　软件工程基础</h2>
+<p><strong>软件工程。</strong>把系统化、规范化、可度量的方法用于软件的开发、运行和维护，并研究这些方法。软件生命周期描述软件从构想到退役的过程，生命周期模型规定这些活动如何组织、反馈和重复。</p><section id="se-flow-scope">
+<h3>1.1　从工作流程划出一个增量</h3>
+<p>教务员需要在发布课表前发现冲突。若第一轮尝试把教师申报、学生选课、自动调度和结果发布一起做，开发者很难定位第一次试用遇到的问题。第一轮只交付“在给定候选时段中手工提交排课并看到冲突原因”，也能从真实操作判断所建规则够不够。第二轮可以接入选课名单，再考虑自动推荐空教室。</p>
+<p>设计第一轮时，先问哪件事还没有共识。这里假定教务处已认可“同一时段独占教室”，但不确定跨教学班学生冲突怎样显示。前一项可作为已知规则实现，后一项先做可点的反馈原型给教务员确认。若试用后发现部分课程跨时段，需求就从“时段相等”改为“区间重叠”，可在后续迭代演化。</p>
+<p>将第一轮的验收条件写成可检查的状态，C2 占用 R1 时应收到冲突，已有 C1 仍是唯一记录。改成 R2 再提交，应多出 C2 这一条。用同一条件核对需求、实现和测试，能区分规则没谈清、代码没实现、测试没覆盖三种失败。</p>
+</section>
+<div aria-label="生命周期模型" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">模型</th><th scope="col">活动如何安排</th><th scope="col">适用条件和代价</th></tr></thead>
+<tbody>
+<tr><th scope="row">瀑布</th><td>需求、设计、实现、测试等按阶段推进，阶段之间有交付物和评审。</td><td>需求较稳定、阶段验收明确时易于管理，后期反馈和返工的成本较高。</td></tr>
+<tr><th scope="row">增量迭代</th><td>按功能或价值划分增量，在每次迭代中完成分析、设计、实现和测试，逐步交付。</td><td>能提前交付高价值功能，需要尽早安排增量间依赖和集成。</td></tr>
+<tr><th scope="row">演化</th><td>先建立核心系统，后续迭代依据使用反馈调整需求和后续开发方向。</td><td>适合需求不确定或变化频繁的项目，范围、计划和成本较难提前承诺。</td></tr>
+<tr><th scope="row">螺旋</th><td>每轮确定目标和备选方案，分析并处理主要风险，开展开发验证，再规划下一轮。</td><td>适合风险高、可以分轮降险的项目，需要持续投入风险分析。</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>再工程。</strong>分析和改造已有软件，使其以新的形式实现。逆向工程从现有制品恢复更高层次的表示，正向工程将需求和设计落实到实现。迁移语言或平台时，可先恢复设计，再重构和迁移，并以既有行为用例核验结果。</p>
+<p><strong>配置管理。</strong>先标识配置项、建立基线。发生变更时，提交并记录请求，评估需求、设计、代码和测试的影响，审批后实施与验证，更新基线及变更状态。持续集成把提交接入自动构建和测试，使集成问题及时暴露。</p>
+<h3 id="software-chapter-1-2">1.2　过程、质量与配置管理</h3>
+<p>过程模型描述如何组织项目活动，软件过程中的里程碑应给出能评审的成果。增量交付强调每次交付增加可用功能，迭代强调反复修订，演化开发允许后续需求随使用反馈重新确定。三者会出现在同一个项目。比较时写清最初能确定哪些需求、每轮交付什么，以及反馈如何影响下一轮计划。</p>
+<ul>
+<li><strong>验证与确认。</strong>验证问制品是否符合规定要求，例如代码与接口契约一致。确认问交付物是否支持用户的实际任务，例如教务员能从冲突提示判断怎样调课。评审、静态分析、测试相互补充。</li>
+<li><strong>变更影响分析。</strong>例如排课规则从“同一时段”变为“任意时间区间重叠”，沿需求、领域时段模型、查询接口、冲突策略、返回信息和边界用例逐项追踪。通过基线标识确定哪些版本受影响，用变更请求记录审批、实施和验证状态。</li>
+<li><strong>风险与团队。</strong>风险用可能性和影响评价，给出责任人、触发信号、预防行动和应急措施。团队按可验收任务分工，接口与决策留档，通过评审和持续集成尽早暴露分歧。持续集成的流水线从提交触发，构建和测试失败时定位具体变更。</li>
+</ul>
+<section id="se-chapter-team"><h3>1.3　团队结构与配置审计</h3><ul><li><strong>团队结构与质量。</strong>集中式团队中任务分配和冲突决策较快，但负责人会成为瓶颈；民主式团队有更多平行反馈，但共识成本较高。可用分工明确、接口跨组评审的混合方式。质量模型把可靠性、可维护性等要求转换为场景。配置审计核对实际制品与已批准基线，状态报告让未结变更和责任可追踪。</li></ul></section></section><section id="requirements">
+<h2>第 2 章　需求获取、分析与规格说明</h2><section id="se-flow-requirement">
+<h3>2.1　把一句话落成可检验的需求</h3>
+<p>访谈记录写成“排课冲突时提醒我”。先找这句话要服务的工作，再把提醒变成能观察到的输入和结果。</p>
+<div aria-label="排课需求从目标到验收的推导" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">工件</th><th scope="col">确认后的说法</th><th scope="col">怎样验证</th></tr></thead>
+<tbody>
+<tr><th scope="row">业务目标</th><td>减少课表发布后的人工撤回和调课。</td><td>核对发布后因重复占用同一教室产生的调课次数。</td></tr>
+<tr><th scope="row">用户需求</th><td>教务员提交排课，得到保存结果，发生冲突时知道怎样改。</td><td>让教务员分别完成一次正常提交和一次冲突改排。</td></tr>
+<tr><th scope="row">系统行为</th><td>提交 C2 到周一第 1 节 R1 时，拒绝保存并给出教室 R1、时段和占用的教学班 C1。</td><td>检查返回信息，同时查询数据库确认 C2 未落库而 C1 未变。</td></tr>
+<tr><th scope="row">性能要求</th><td>在约定数据规模、100 个并发请求下，95% 的冲突查询在 1 秒内返回。</td><td>用同一规模的数据和固定并发脚本测量，从请求发出到收到结果计时。</td></tr>
+</tbody>
+</table>
+</div>
+<p>系统行为与性能要求可以同时存在。同样的冲突提示若返回很慢，功能断言仍通过，性能断言失败。还需补确认“共享教师如何算”“学生名单以哪一版本为准”“管理员是否能强行覆盖”等边界，本例先假设全部冲突均禁止提交。</p>
+</section>
+<p>需求的层次表示抽象程度，需求的类型表示规定的内容。一个系统级需求可以描述具体功能、性能、质量、数据、对外接口或构造约束。</p>
+<h3 id="software-chapter-2-2">2.2　从获取到需求基线</h3>
+<div aria-label="需求获取方法" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">方法</th><th scope="col">适用场景</th><th scope="col">结果怎样核对</th></tr></thead>
+<tbody>
+<tr><th scope="row">访谈</th><td>理解目标、规则和冲突。先开放地问“遇到冲突如何处理”，再用封闭问题核实谁有权限、何时例外。</td><td>把发现整理为任务、术语与未决事项，请涉众复核。避免把暗示性的提问当成事实。</td></tr>
+<tr><th scope="row">观察</th><td>发现操作人员习以为常而漏说的步骤，例如跨表核对教室、记录临时调课。</td><td>核对多次、有代表性的实际行为，再与访谈比对，区分制度和临时绕行。</td></tr>
+<tr><th scope="row">原型</th><td>界面与流程尚不清楚时，用可操作模型确认信息、动作和反馈。</td><td>指定代表性任务并记录反馈。把技术试验、未来版本设想和已确认需求分别记录。</td></tr>
+<tr><th scope="row">问卷与文档</th><td>问卷覆盖大量涉众，现有表格、规章、接口文档补齐数据及外部限制。</td><td>检查样本偏差与文档版本，再用访谈或现场案例澄清冲突。</td></tr>
+</tbody>
+</table>
+</div>
+<p>用“角色、目标、现状、证据、约束”组织获得的信息，形成系统边界与范围。用例描述典型目标和分支，单个场景是其中一条具体执行路径。把模型里发现的遗漏带回需求获取，经共同评审后写入基线。</p>
+<div aria-label="需求层次与排课示例" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">层次</th><th scope="col">要回答的问题</th><th scope="col">教师排课示例</th></tr></thead>
+<tbody>
+<tr><th scope="row">业务需求</th><td>组织希望达成什么目标？</td><td>减少开学前的人工调课和冲突处理。</td></tr>
+<tr><th scope="row">用户需求</th><td>某个角色要完成什么任务？</td><td>教务员可以为教学班安排上课时段和教室。</td></tr>
+<tr><th scope="row">系统需求</th><td>在特定条件下，系统要做什么？</td><td>教务员提交排课申请时，如果教师同一时段已有其他课程，系统拒绝保存并返回冲突的教学班和时段。</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>功能与数据。</strong>“收到无效时段时提示错误”规定系统响应，属于功能需求。“时段编号需符合固定格式”规定数据格式，属于数据需求。若题目着眼于与其他系统交换消息的格式，则按对外接口解释。</li>
+<li><strong>性能与质量属性。</strong>“在 100 个并发请求下，95% 的冲突检查在 1 秒内完成”规定响应时间与负载，属于性能需求。“一次保存失败时不会留下部分排课记录”体现可靠性，也可拆出具体的恢复行为。</li>
+<li><strong>对外接口与约束。</strong>“通过约定的 API 向学籍系统查询选课名单”规定外部交互。“采用学校指定的数据库产品”限制实现选择。</li>
+</ul>
+<h3 id="software-chapter-2-3">2.3　用例与场景</h3>
+<p>先确定涉众、业务目标和系统边界，再寻找参与者要达成的目标。用例图呈现参与者、用例、关系和边界。用例描述写明前置条件、触发、主成功场景、扩展情形和后置条件。必经的共同行为可用 <code>&lt;&lt;include&gt;&gt;</code>，箭头从包含用例指向被包含用例。可选或条件触发的扩展可用 <code>&lt;&lt;extend&gt;&gt;</code>，箭头从扩展用例指向基础用例。</p>
+<details>
+<summary>练习：从“安排一节课”写到可验证的系统需求</summary>
+<ol>
+<li>访谈教务员确认排课权限、冲突处理方式和可选时段，观察现有排课过程，收集冲突实例。用界面原型核对冲突发生后应显示的信息。</li>
+<li>写主场景。教务员选择教学班、教师、教室和时段并提交，系统验证数据、检查冲突、保存并返回结果。</li>
+<li>在冲突检查的场景步骤加入扩展。若该教师同一时段已授课，系统保留表单输入，显示冲突教学班及上课时段，并保持原排课记录。</li>
+<li>从场景提取系统行为、数据和业务规则，把每条系统需求关联到用例和验收用例，再让涉众复核术语、遗漏和边界。</li>
+</ol>
+</details>
+<h3 id="software-chapter-2-4">2.4　分析模型</h3>
+<ul>
+<li><strong>概念类图。</strong>先从名词中找候选类，再结合业务场景确定哪些概念需要独立建模。教师、教室、教学班和排课记录是领域概念，时间可以是属性，也可在具有统一编码和独立规则时建模为时段。写清关联两端的多重性和角色。一般与特殊的关系用泛化，空心三角箭头指向一般类。整体与部分有强所有权和生命周期约束时用组合，实心菱形靠整体端。一般业务联系用关联。</li>
+<li><strong>顺序图。</strong>先划定抽象层次。系统顺序图将整个系统画为一个黑盒，画出参与者发出的系统事件与可见响应。设计顺序图展开内部对象的调用。时间自上而下，互斥分支用 <code>alt</code>，可选分支用 <code>opt</code>，重复用 <code>loop</code>。</li>
+<li><strong>状态图。</strong>围绕单个对象追踪生命周期。排课记录可以从“待提交”经“校验成功”进入“已排课”。事件触发转换，守卫说明转换成立的条件。</li>
+<li><strong>数据流图。</strong>结构化分析描述外部实体、加工、数据流和数据存储。先画系统边界与外界的输入输出，再分解加工。父图进入和流出该加工的外部数据，应与子图整体的相应数据流平衡。</li>
+</ul>
+<details>
+<summary>排课记录的概念关系</summary>
+<p>下例假设每条排课记录对应一位教师、一间教室和一个教学班。一个教学班每周可以有多条记录，每位教师和每间教室也可以对应多条记录。</p>
+<pre>教师   1 ───────── 0..* 排课记录
+教室   1 ───────── 0..* 排课记录
+教学班 1 ───────── 0..* 排课记录</pre>
+<p>每条记录保存上课时段。教师与时段、教室与时段各自存在排课唯一性规则。多重性表达实体间关系，时段冲突应另写为业务约束。</p>
+</details>
+<p><strong>规格说明。</strong>需求陈述应当明确、一致、可行、可验证、可追踪。系统需求规格说明关注软件、硬件与人协作的整体效果和接口，软件需求规格说明细化软件产品承担的功能及各类要求。</p>
+<h3 id="software-chapter-2-5">2.5　同一排课需求的两种分析</h3>
+<ol>
+<li><strong>OOA。</strong>从“教务员为教学班提交排课”识别教学班、时段、教师、教室、排课记录。把角色“教务员”放在用例或系统顺序图外侧。若需保存经办人，再在领域模型中引入账号及经办关联。把“排课表单”“数据库”留在设计层。将静态结构、排课状态转换、提交时的消息分别放进类图、状态图、顺序图。</li>
+<li><strong>结构化分析。</strong>在上下文图中用一个加工表达系统，输入排课申请，输出排课结果。下一级拆成“校验申请”“检查时段冲突”“保存排课”。例如“排课记录”经“检查冲突”读取，“保存排课”写入数据存储。涉众和存储间的数据交换经过加工。数据字典定义申请字段与时段表示，加工规约用结构化语言或决策表描述拒绝与保存条件。</li>
+<li><strong>规格化。</strong>将“撞课时提醒”写成可验收行为。若教师或教室在请求时段已有安排，系统拒绝提交并返回冲突类型，原排课记录保持。标明该行为属于哪个用例步骤、涉及哪些数据项，并为教师冲突、教室冲突和同时冲突各配一个验收用例。</li>
+</ol>
+<p>检查 SRS 时，每条需求先问是否可单独验证，再看与术语、其他需求和系统边界是否一致。用“不超过两次操作即可回到冲突列表”替换“容易操作”一类形容词时，应请实际用户验证评价标准。软件 SRS 描述软件功能、数据、对外接口、性能和质量属性。系统规格还要覆盖设备和人员之间的责任与约定。</p>
+<section id="se-audit-requirements">
+<h3>2.6　从题干到可评审的需求</h3>
+<p><strong>访谈与验证。</strong>先以开放问题询问“怎样发现冲突”，再以探究提问补全来源、时间、责任人和解决办法，最后用封闭问题核实许可。观察往往能发现教务员私下对照导出表；这只是实际习惯，是否留下功能由业务目标决定。原型试一次“选择时段、显示冲突、回退”，它能验证界面假设。问卷用于覆盖更多人，样本不足时不能把比例视为业务定论。</p>
+<p><strong>用例与活动。</strong>预约图书的前置条件是用户已获认证，要预约的标题有效。主场景选择书名、提出预约、系统创建队列项并显示信息。若该书已有可借副本，给出办理借阅或继续预约的业务选择。活动图可以用借书人、系统和管理员泳道表示谁负责每段动作。并行用 fork/join，互斥用分支与合并。状态图则追踪一个预约从待满足、可领取到完成、取消或过期，守卫可写 <code>[到期且未领取]</code>，与跨对象操作顺序图配合。</p>
+<p><strong>结构化分析。</strong>自动补货的上下文图可画“库管员 → 排程申请 → 补货系统 → 询价单编号与结果 → 库管员”。分层后加工作业校验、读库存、算缺口、生成询价单，父层对外输入输出在子图保持。同一个“库存”名称需在数据字典定义 <code>库存记录=商品号+可用量+仓库号</code>，加工规约用决策表说明未满足需求、最低库存、规则阈值的优先次序。不要把“提交按钮”当数据流，也不要让外部实体直接连内部存储。</p>
+<p><strong>规格说明。</strong>“排课系统快速返回”无法验收。改成“指定 100 个并发请求和固定的候选数据规模，95% 的冲突查询在一秒内返回”，再写明测量环境、边界与失败标准。系统规格包含设备、人员和软件协作；软件规格细写功能、数据、接口、质量、约束。评审用术语表、场景、流程与验收表相互回查。例如冲突名单少了教室时，从验收断言定位到需求项和门槛规则。</p>
+</section><section id="se-flow-model">
+<h3>2.7　同一场景的三个模型</h3>
+<p>先写正常链条。已有权限的教务员选择教学班、教师、教室和时段并提交；系统确认输入、查找已有记录、无冲突则保存并返回编号。第 3 步发现冲突时进入扩展场景，系统保留输入并给出冲突情况。用例图里教务员在系统边界外，“提交排课”是一个目标。系统顺序图也只画教务员和系统，依次沿时间标出请求与两种结果。</p>
+<p>概念类图聚焦记住哪些业务事实。一条排课记录指向一个教学班、一个教师、一个教室和一个时段。一个教学班可以有多条排课记录。学生和教学班经“选课”形成多对多，所以发现学生冲突时比较两个教学班的名单交集。<code>R1</code> 可以在不同节次出现许多次，“不能同时安排”是 <code>(教室,时段)</code> 的约束，不能用教室到排课记录的最大基数 1 表示。</p>
+<p>如果需要描述现状和数据进出，可另画数据流图。教务员把申请送到加工“检查冲突”，该加工从“排课记录”读取该时段的数据，生成结果。只有成功的申请进入加工“保存排课”写回存储。上下文图显示的申请和结果，在分层展开后仍是相同的外部输入输出。流程上的箭头带数据名称，顺序图箭头则表示消息。</p>
+</section></section><section id="architecture">
+<h2>第 3 章　体系结构与 Spring Boot 分层</h2><section id="se-flow-layers">
+<h3>3.1　一条请求怎样穿过三层</h3>
+<p>浏览器从表单读到 C2、T2、R1 和时段，把它们组成一条 HTTP 请求送到服务器。Controller 把 JSON 转为请求对象，挡住缺课程号和非法时段格式。它把业务请求交给 <code>ScheduleService</code>。Service 读取该时段的安排、判冲突。Repository 接受查询条件并返回已有安排，或者保存已经通过判断的申请。最后 Controller 把业务结果映射成客户端看到的状态码和响应体。</p>
+<pre><code>浏览器
+  └─ POST /schedules ──&gt; 排课 Controller
+                           └─ create(request) ──&gt; 排课 Service
+                                                  ├─ findBySlotId(slot) ──&gt; Repository
+                                                  ├─ 比较教师、教室、名单
+                                                  └─ save(schedule) ──&gt; Repository
+     &lt;────────────────── 201 创建成功 / 409 排课冲突</code></pre>
+<p>当 C2 指定 R1，Service 在“比较教室”一步拿到冲突，保存分支不执行。当换 R2 时，它走完三项检查再申请保存。若改用另一种数据库，实现改在数据访问边界内，Controller 的 HTTP 契约和业务判断仍围绕课号、时段和冲突类型。</p>
+</section>
+<h3 id="software-chapter-3-2">3.2　体系结构风格</h3>
+<p>用部件、连接件和配置描述系统的整体结构。比较风格时，先写具体的质量场景，例如“更换持久化技术后，业务层用例保持稳定”，再判断哪些部件和接口会受到影响。</p>
+<ul>
+<li><strong>分层。</strong>按职责组织部件，并约束依赖方向。严格分层只调用相邻下层，放宽规则可减少转发，同时会让跨层变化更容易传播。</li>
+<li><strong>MVC。</strong>把模型、视图和控制器的职责拆开，便于同一模型服务多个视图。MVC 可以与分层配合使用。</li>
+<li><strong>管道与过滤器。</strong>各过滤器对数据做独立变换，以约定的数据格式串联。适合阶段清晰、可独立替换的数据处理过程。</li>
+<li><strong>仓库与微服务。</strong>仓库风格通过共享数据组织协作，数据模型变化可能波及多个部件。微服务按业务能力拆分可独立部署的服务，需额外处理跨服务通信、数据一致性和故障。</li>
+</ul>
+<h3 id="software-chapter-3-3">3.3　分层与部署</h3>
+<p>分层是代码职责和依赖的划分，部署是运行节点的划分。物理包图要标清题目要求的客户端、服务器、包和跨节点通信。典型 Web 场景中浏览器承载 HTML、CSS 与 JavaScript，通过 HTTP 调用服务器的 API。逐项核对题目所列功能，检查各功能对应的包是否都画在正确的节点上。</p>
+<div aria-label="Spring Boot 三层职责" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">层</th><th scope="col">职责</th><th scope="col">排课示例</th></tr></thead>
+<tbody>
+<tr><th scope="row">Controller</th><td>接收请求，映射参数和请求体，调用应用服务，返回 HTTP 响应。</td><td>接收提交的排课申请。</td></tr>
+<tr><th scope="row">Service</th><td>编排用例，执行业务规则，协调数据访问与事务。</td><td>查询时段占用，检查冲突，通过后保存。</td></tr>
+<tr><th scope="row">Repository / Mapper</th><td>封装查询和持久化操作，承担与数据库交互的职责。</td><td>查询指定时段的排课记录，保存新记录。</td></tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>练习：写出两条层间接口与构造器注入</summary>
+<p>下面分别给出三个包的声明片段。DTO 和实体定义省略。查询方法由 Spring Data 派生，实现类由容器注入。</p>
+<pre><code>package scheduling.service;
+
+public interface ScheduleService {
+    ScheduleResult create(ScheduleRequest request);
+}</code></pre>
+<pre><code>package scheduling.repository;
+
+public interface ScheduleRepository
+        extends JpaRepository&lt;Schedule, Long&gt; {
+    List&lt;Schedule&gt; findBySlotId(long slotId);
+}</code></pre>
+<pre><code>package scheduling.controller;
+
+@RestController
+@RequestMapping("/schedules")
+public class ScheduleController {
+    private final ScheduleService service;
+
+    public ScheduleController(ScheduleService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ScheduleResult create(@RequestBody @Valid ScheduleRequest request) {
+        return service.create(request);
+    }
+}</code></pre>
+<p>画设计顺序图时，标明四条生命线，再按下列顺序画消息。分支框覆盖 Service 与 Repository 等涉及的生命线。</p>
+<ol>
+<li>教务员 → Controller：提交排课申请。</li>
+<li>Controller → Service：<code>create(request)</code>。</li>
+<li>Service → Repository：<code>findBySlotId(slotId)</code>。Repository 返回已有记录。</li>
+<li><code>alt</code> 无冲突时 Service → Repository：<code>save(schedule)</code>，成功经 Controller 返回 HTTP 201。有冲突时 Service 抛出业务异常，由异常处理器返回 HTTP 409。</li>
+</ol>
+</details>
+<h3 id="software-chapter-3-4">3.4　从质量属性选风格</h3>
+<p>写出“刺激来源、刺激、环境、受影响制品、响应、度量”的具体场景。例如并发调课时，两位教务员为同一教室和时段提交，在服务正常运行的条件下，系统只接受一单，另一单返回冲突并给出修正所需信息。分层帮助定位应用规则和存储实现，但并发不变量还要靠事务约束或合适的锁保证。</p>
+<p><strong>主程序—子程序</strong>将流程集中在顶层分派，容易追踪步骤，主程序容易积累对各子模块的依赖。<strong>仓库</strong>围绕共享数据组织工具，数据模式变化时需协调多个部件。<strong>管道—过滤器</strong>显式传递格式化数据，可按阶段替换工具，跨阶段的共享状态和回溯会增加难度。<strong>MVC</strong>允许模型演变与视图呈现分离，界面状态和领域状态仍需保持一致。多个风格可以按作用范围组合。</p>
+<h3 id="software-chapter-3-5">3.5　视图、连接件与验证</h3>
+<ul>
+<li>逻辑视图解释主要功能和领域抽象，开发视图解释源代码及模块的组织，进程视图解释并发、同步与运行交互，物理视图解释部署节点和网络关系。用典型场景验证四个视图能否合起来解释同一次业务。</li>
+<li>C4 按系统上下文、容器、组件、代码逐层放大。先画教师、教务员、排课系统与学籍系统的连接，再展开 Web 前端、后端和数据存储。HTTP、事件通道、SQL 连接分别标出数据方向、协议和责任。上下文图保留外部依赖，组件图聚焦一个容器内部。</li>
+<li>用候选方案做一个最小验证。以“换掉排课时段存储”和“后端重启时保留已提交的安排”为变化场景，分别验证适配器边界、事务提交与失败响应。画出部署图后，用一次成功和一次失败请求检查通信链路。</li>
+</ul>
+<details>
+<summary>课件案例：KWIC 的模块边界</summary>
+<p>输入两行 <code>data flow</code> 与 <code>design</code>，循环位移得到 <code>data flow</code>、<code>flow data</code>、<code>design</code>，按字母序输出 <code>data flow</code>、<code>design</code>、<code>flow data</code>。按输入、移位、排序、输出拆分管道，每步约定数据格式。若排序或输出模块直接访问移位结果的二维数组，把移位改为“原行号和起始列”的索引就会迫使多处修改。用能枚举逻辑行的稳定接口封装“是否真正复制数据”，再次试做索引替换，调用端应仍能按原契约遍历。</p>
+</details>
+<section id="se-audit-architecture">
+<h3>3.6　体系结构三讲：设计、选择、验证</h3>
+<ol>
+<li><strong>03-01 软件设计基础与体系结构概念。</strong>架构从需求约束形成部件、连接件和配置；技术框架提供装配和控制反转能力，运行拓扑是部署视图，两者都不能代替职责设计。评审采用学校排课变化场景：替换第三方学籍数据源，服务不暴露其字段差异，适配器转换成业务学号与课程号；测试保留一份兼容契约及故障响应。</li>
+<li><strong>03-02 体系结构风格与 AI 系统架构选择。</strong>固定工作流适合步骤和错误条件清楚的导入或审核。发布—订阅允许发起者不直接依赖通知、审计等接收者，但须处理重复、时序和失效。主管委托与并行子任务适用于可以分拆的探索，给每个子任务明确预算、输出格式与合并规则。KWIC 同一功能可落成管道转换或共享仓库，比较替换表示与排序时影响范围，见 <a href="#architecture">KWIC 推演</a>。</li>
+<li><strong>03-03 体系结构实现、运行与验证。</strong>以退款之类异步工作为例，HTTP 请求进入应用服务，业务记录与待执行任务一起提交，工作进程读取持久任务。进程崩溃后另一实例从记录恢复。为调用端与执行端共同使用的任务 ID 规定幂等语义，遇到超时先查询确定结果，再决定重试。验证需要模拟任务写入后进程中断、第三方已成功但响应丢失、重复投递；仅完成正常调用不能证明运行架构可靠。</li>
+</ol>
+<p>实现与集成可按顶层向下先验证控制链并用桩代替底层，也可自底向上先验证数据和领域部件再接入界面。测试环境应区分运行进程、持久状态和外部服务故障域，关联请求 ID、任务 ID 与可查询的状态便于追因。</p>
+</section><section id="se-flow-concurrency">
+<h3>3.7　两次同时通过检查时由谁裁决</h3>
+<p>设两个教务员几乎同时把不同教学班安排进 R2 的同一时段。第一次读取可能都看到 R2 空闲。如果把“查到空闲”和“保存”交给各请求独立做，两边都可能通过检查。设计中让存储对已发布排课的 <code>(roomId,slotId)</code> 和 <code>(teacherId,slotId)</code> 各保持唯一；学生冲突也可以在同一事务内维护唯一的 <code>(studentId,slotId)</code> 占用记录。暂不占资源的草稿另存。事务提交冲突时，业务服务转为 409 并返回新的占用信息。</p>
+<p>部署图告诉我们两次请求可能由两个服务器实例处理，在实例内部加一把锁无法覆盖所有请求。运行时顺序图则写清两次读取、两个写入尝试和一次成功。验证条件是“最终一个时段的一间教室只出现一条已排记录”，而非“两个请求都得到了响应”。</p>
+</section></section><section id="design">
+<h2>第 4 章　对象协作、模块化与设计模式</h2><section id="se-flow-collaboration">
+<h3>4.1　从时序中看出职责该由谁承担</h3>
+<p>在系统设计上可让一个 <code>ScheduleService</code> 筛完所有冲突。现在教务处要求“同时报告教室冲突和学生冲突”，每新增一种规则都改服务中的一段判断。将服务保留为流程协调者，把各项检查委托给有相关信息的对象。服务拥有本次用例流程，教师规则只比较教师编号，学生规则比较两个名单，数据库访问仍由 Repository 完成。</p>
+<div aria-label="三次职责判断" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">发生的事</th><th scope="col">需要什么信息</th><th scope="col">谁执行</th></tr></thead>
+<tbody>
+<tr><td>找出与本次同一时段的安排</td><td>时段编号和存储访问方法</td><td>Service 调 Repository。</td></tr>
+<tr><td>判断 R1 是否冲突</td><td>申请和现有安排的教室号</td><td>教室规则比较后返回冲突详情。</td></tr>
+<tr><td>按 C1、C2 名单求交</td><td>两个教学班的学生编号集合</td><td>学生规则返回实际交集。</td></tr>
+<tr><td>冲突存在时避免保存</td><td>所有规则结果和用例目标</td><td>Service 决定拒绝或进入保存。</td></tr>
+</tbody>
+</table>
+</div>
+<p>这里的委托保留一个清晰的主控对象，规则的变化不需要把控制分散到各个对象自发调用。若题目只问“是否存在任一冲突”，短路执行即可；若题意要求列全冲突，就逐条执行并汇总。返回类型与遍历方式是从需求推出来的，而不是先知道用了策略模式就照写。</p>
+</section>
+<h3 id="software-chapter-4-2">4.2　控制策略与职责分配</h3>
+<ul>
+<li><strong>集中式。</strong>少数对象掌握主要判断并发出大部分调用，决策点容易定位。随着规则增加，控制器可能积累过多职责和依赖。</li>
+<li><strong>委托式。</strong>少数控制对象保留主要决策，把局部规则交给有相应信息的对象。排课可由应用服务协调流程，冲突检测交给规则对象。</li>
+<li><strong>分散式。</strong>行为广泛分布，各对象交互推进流程。局部判断较轻，完整控制流依赖许多消息，定位和理解的成本较高。</li>
+</ul>
+<h3 id="software-chapter-4-3">4.3　耦合、内聚与信息隐藏</h3>
+<p>分析两段代码时，分别追踪跨模块的依赖与模块内部的职责。指出一个具体变化，比如“新增一种冲突规则”，再列出两种实现分别会触及哪些模块。</p>
+<div aria-label="常见设计问题与修改" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">现象</th><th scope="col">分析</th><th scope="col">修改思路</th></tr></thead>
+<tbody>
+<tr><td>把整个用户对象传给只读取用户编号的方法</td><td>印记耦合，调用方和被调用方都受到完整结构影响。</td><td>传用户编号，或定义恰好容纳协作所需数据的值对象。</td></tr>
+<tr><td>传入模式标志，让一个方法承担多套业务</td><td>调用方知道被调方内部控制方式，形成控制耦合。多个业务混在一起也会降低内聚。</td><td>把有独立意图的操作拆成明确的入口，共用稳定的底层行为。</td></tr>
+<tr><td>一个类同时负责排课规则、SQL 和页面提示</td><td>不同变化原因集中在同一个类，三类职责之间联系较弱。</td><td>将规则、持久化和响应格式放在各自职责所在的模块。</td></tr>
+<tr><td>用户包与优惠券包相互依赖</td><td>包图形成依赖环，两个包难以独立修改和验证。</td><td>把跨包用例移到协调者，或提取稳定的接口并反转一条依赖，重画包图验证环已消除。</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="software-chapter-4-4">4.4　设计模式</h3>
+<ul>
+<li><strong>策略。</strong>定义可替换的算法族。Context 依赖策略接口，具体实现分别封装规则。增加规则通常只需要增加实现和接线，调用端仍需决定使用哪些策略。</li>
+<li><strong>抽象工厂。</strong>按一组有关联的产品建立工厂接口。替换具体工厂可更换整套实现。增加产品种类时，各工厂需共同调整。</li>
+<li><strong>单例。</strong>限制某个类的实例数量并提供访问点。实现时考虑并发初始化和共享状态，测试时关注全局依赖。</li>
+<li><strong>迭代器。</strong>在统一的接口下逐个访问聚合对象元素，封装遍历所依赖的内部表示。</li>
+</ul>
+<details>
+<summary>练习：用策略模式实现三种排课冲突检查</summary>
+<p>假设时段已离散化，并且只比较同一时段的两条排课记录。每个策略处理一种规则，Context 可以执行所有已注入的策略。</p>
+<pre><code>import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+record Lesson(long teacherId, long roomId, Set&lt;Long&gt; studentIds) {}
+
+interface ConflictRule {
+    boolean conflicts(Lesson candidate, Lesson scheduled);
+}
+
+class TeacherConflict implements ConflictRule {
+    public boolean conflicts(Lesson candidate, Lesson scheduled) {
+        return candidate.teacherId() == scheduled.teacherId();
+    }
+}
+
+class RoomConflict implements ConflictRule {
+    public boolean conflicts(Lesson candidate, Lesson scheduled) {
+        return candidate.roomId() == scheduled.roomId();
+    }
+}
+
+class StudentConflict implements ConflictRule {
+    public boolean conflicts(Lesson candidate, Lesson scheduled) {
+        return !Collections.disjoint(candidate.studentIds(), scheduled.studentIds());
+    }
+}
+
+class ConflictChecker {
+    private final List&lt;ConflictRule&gt; rules;
+
+    ConflictChecker(List&lt;ConflictRule&gt; rules) {
+        this.rules = List.copyOf(rules);
+    }
+
+    boolean hasConflict(Lesson candidate, Lesson scheduled) {
+        return rules.stream().anyMatch(rule -&gt; rule.conflicts(candidate, scheduled));
+    }
+}</code></pre>
+<p>类图中，三种具体检查都实现 <code>ConflictRule</code>，<code>ConflictChecker</code> 持有 <code>0..*</code> 个策略。新增设备冲突时可新增一个实现，由组装位置加入。若需展示所有冲突原因，应收集所有命中的规则，并让规则返回可定位的冲突信息。</p>
+</details>
+<h3 id="software-chapter-4-5">4.5　职责从消息推出来</h3>
+<p>先确定用例操作及必要信息，再给对象分配协作。GRASP 的信息专家让持有计算所需数据的对象完成计算。例如 SalesLineItem 拥有数量并可取得单价，计算小计。Sale 持有多个明细，汇总小计并管理成交过程。创建者规则优先交给拥有、记录、密切使用或具备初始化数据的对象，例如 Sale 创建并持有明细。应用控制器接收系统事件并协调领域对象。</p>
+<p>比较集中、委托、分散时，定位决策在哪里发生。一个编排服务可决定是否完成销售，并委托明细、支付和库存各自执行局部规则。只有一个顺序图并不足以证明职责安排可靠，再以“增加退款政策”“更换支付提供方”“取消已结束订单”检验消息和职责是否仍一致。</p>
+<h3 id="software-chapter-4-6">4.6　模块化、封装和可演化设计</h3>
+<p>模块化关心职责怎么拆和如何协作。信息隐藏关心易变决定泄露到哪里。访问控制是落实隐藏的手段。即使字段设为 <code>private</code>，返回可修改的内部列表仍会暴露表示和不变量。只读视图阻止直接改动但可能随内部变化，快照对调用者稳定但有复制成本，业务操作如 <code>order.addItem()</code> 可以在入口检查规则。</p>
+<ul>
+<li><strong>内聚。</strong>功能内聚围绕单一任务。顺序内聚前一步输出是后一步输入，时间内聚只是恰好同时发生，通信内聚共享数据，信息内聚围绕同一抽象提供完整操作。判断时指出方法为什么应一起变化。</li>
+<li><strong>耦合。</strong>内容耦合直接依赖对方实现，共用耦合依赖全局状态，控制耦合用标志操纵对方内部路径，印记耦合传递被调方并不需要的整个结构，数据耦合通过必要参数协作。改变共享字段或状态时，先列实际受影响的依赖。</li>
+<li><strong>SOLID。</strong>单一职责聚焦负责的一类变化。开闭原则在预计的变化维度上可扩展。里氏替换检验子类型是否保持调用方可观察的契约，尤其是前后置条件。接口隔离按调用者所需能力拆分。依赖倒置让业务和实现细节共同依赖稳定抽象。迪米特法则避免客户沿多层对象链挖取内部结构。</li>
+</ul>
+<details>
+<summary>由题面识别应隐藏的决定</summary>
+<p>用文件保存销售额时，持久化层隐藏文件名、记录格式与查询过程，服务层隐藏总额计算和范围规则，界面层隐藏控件及展示格式。若服务调用 <code>totalFromFile(id)</code>，文件这一决定进入了其契约。改由业务持有 <code>SalesRepository</code> 接口，以 <code>findTotal(SaleId)</code> 表达领域操作，文件与数据库实现都满足同一契约。实现由构造器注入，并独立测试文件实现、数据库实现和业务服务。</p>
+</details>
+<h3 id="software-chapter-4-7">4.7　判断可修改性的三个问题</h3>
+<p>修改现有策略时能否只改该实现？增加一种策略时能否只加实现和组装配置？应用运行时能否选择策略？依次对应可修改性、可扩展性和灵活性。回答模式题写出变化点、对象的对应角色、依赖方向及新增功能的改动位置。</p>
+<div aria-label="设计模式的使用条件" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">变化点</th><th scope="col">模式与参与者</th><th scope="col">边界</th></tr></thead>
+<tbody>
+<tr><td>积分规则、冲突算法</td><td>Context 依赖 Strategy 接口，各具体规则实现统一方法。</td><td>不同算法的返回约定要一致。每次只能选一条的规则与需同时执行的校验链不能混淆。</td></tr>
+<tr><td>整套数据访问或界面组件跟着平台切换</td><td>抽象工厂创建一组抽象产品，具体工厂保证同一产品族实例配套。</td><td>新增工厂方便。新增一种产品需要所有具体工厂提供该产品。仅按一个标签创建一种对象可用简单工厂，和成组创建场景不同。</td></tr>
+<tr><td>一个进程中仅有一个实例</td><td>单例用私有构造和统一访问点，静态初始化或枚举可保证 JVM 类初始化阶段的安全发布。</td><td>实例唯一仍需独立解决共享状态并发和跨进程竞争。</td></tr>
+<tr><td>有不同聚合表示，但调用方遍历操作一致</td><td>Aggregate 提供 Iterator，迭代器维护遍历位置并实现 <code>hasNext()</code>、<code>next()</code>。</td><td>调用方不依靠底层下标。遍历过程中发生修改时，明确快照、失效或允许修改的契约。</td></tr>
+</tbody>
+</table>
+</div>
+<section id="se-audit-detail-design">
+<h3>4.8　详细设计三讲与原课件</h3>
+<ol>
+<li><strong>04-01 详细设计全景及 09 详细设计。</strong>热水器等状态驱动对象的温度读取、加热与电源控制分配给有相应信息的对象。Monopoly 游戏中创建职责可由拥有棋盘或管理初始化的 Game 完成，移动与位置变化由棋手及棋盘规则协作。测试检验骰值、越界回绕和终止条件，而不只检查最终位置。经典销售小计见 <a href="#se-audit-2013b">2013 B 第三题</a>。</li>
+<li><strong>04-02 模块化及 10 模块化与信息隐藏、11 面向对象的模块化。</strong>把容易变化的存储类型和业务计算边界分别隐藏。以 Order 暴露明细为例，直接给出 List 引用会产生访问耦合，外部可绕过金额不变量。可按读取需求给不可变视图或快照，更新需求只能调用 <code>addItem</code>。若替换一种存储表示导致客户对象改字段，说明隐藏的只是访问权限，设计决定仍泄露。</li>
+<li><strong>04-03 可演化设计及 12 面向对象的信息隐藏。</strong>权限最小化体现在查询接口只暴露订单查询，退款接口才处理金额变化。重试时先用稳定业务键找已处理任务；如果上一回调用结果未知，查询并保留待核实而不是重复扣款。退款 Java 示例的核心是退款状态、契约与不同实现的验证，不以代码行数判断耦合。</li>
+</ol>
+<p><strong>深入验证模式。</strong>迭代器保存游标，调用者通过 <code>hasNext()/next()</code> 遍历，空集合、最后一项之后和遍历期间修改等情形都要有契约。若列表结构变化只改迭代器实现，说明遍历细节被隔离。依赖倒置约束方向，依赖注入负责装配，通过构造器接收实现可以独立验证；在方法内直接构造固定实现会重新绑定变化点。</p>
+<p>评价内聚指标时回到责任。两个只读取同一字段的方法可能服务完全不同的变化，一组围绕相同业务不变量的行为也可能使用不同字段。指标可帮助定位代码，不替代业务视角的判断。</p>
+</section><section id="se-flow-change">
+<h3>4.9　沿一项新增规则检查耦合</h3>
+<p>下轮增加“同类教室的设备不能重复预约”。按策略设计，可以新增设备规则、在装配处注入，以及补充设备数据接口和测试。已有的教师、教室和学生算法继续用原契约。若每条规则都直接收完整的请求表单和数据库连接，修改 HTTP 或存储接口时会牵动所有规则。应让规则接收比较所需的排课事实，业务服务负责在调用前收齐信息。</p>
+<p>还有一个设计选择是以数据而不是新子类配置房间要求。不同教室仅有“最大人数、设备类型”时，数据或规格对象就能表达同一算法。需要比较跨教学班名单或新的资源类型时，再新增行为实现。用变更范围说明内聚和耦合的得失，比只写“提高可维护性”更能说明理由。</p>
+</section></section><section id="construction">
+<h2>第 5 章　代码设计与人机交互</h2><section id="se-flow-refactor">
+<h3>5.1　先固定行为，再改嵌套和判断</h3>
+<p>考虑一段可能出现在 Service 的简化流程。权限失败时立即返回，权限通过后只问两个冲突条件，只要任一成立就拒绝。两个检查假设是纯判断。</p>
+<pre><code>if (allowed(request)) {
+    if (roomOccupied(request) || teacherBusy(request)) {
+        return conflict();
+    }
+    return createSchedule(request);
+}
+return forbidden();</code></pre>
+<p>把权限检查提成守卫子句，可减少缩进，仍保持“权限失败不查询资源”“教室冲突为真时不计算教师条件”的旧行为。</p>
+<pre><code>if (!allowed(request)) {
+    return forbidden();
+}
+if (roomOccupied(request) || teacherBusy(request)) {
+    return conflict();
+}
+return createSchedule(request);</code></pre>
+<p>而把两个检查都提前赋给变量会增加一次执行。如果教师检查更新指标、会抛异常或访问外部服务，重构就改变了可观察行为。需要改成“无论怎样都算出两个冲突”时，应记录那是需求变化并重写断言。使用 C2/R1 和 C2/R2 两个输入验证冲突分支和保存分支，再用无权限输入确保 Repository 不参与。</p>
+</section>
+<h3 id="software-chapter-5-2">5.2　读长条件与重构</h3>
+<p>先标出括号、短路求值和可能的副作用，再为业务判断命名。把判断搬到多个变量时，有可能提前求值并改变原逻辑。对于相同输入模式对应固定结果的多分支，可以考虑表驱动，同时明确未命中键的处理。</p>
+<details>
+<summary>练习：保留短路顺序地改写布尔表达式</summary>
+<pre><code>// 原式
+return hasEditPermission(user) &amp;&amp; (isDraft(plan) || canReopen(plan));
+
+// 改写
+if (!hasEditPermission(user)) {
+    return false;
+}
+return isDraft(plan) || canReopen(plan);</code></pre>
+<p>只有有权限时才检查计划。计划已经是草稿时无需求值 <code>canReopen</code>。可以分别测试无权限、有权限且为草稿、有权限且可重开、有权限但不可重开。</p>
+</details>
+<h3 id="software-chapter-5-3">5.3　界面分析</h3>
+<ul>
+<li><strong>状态反馈。</strong>提交后显示处理中、成功或失败，避免无法判断操作结果。冲突提示应给出可定位的时段与教学班。</li>
+<li><strong>一致性与用户语言。</strong>相同操作在各页面使用同一名称和交互方式。“教室已被占用”比展示内部状态码更容易理解。</li>
+<li><strong>预防与恢复。</strong>禁用已失效时段，危险操作提供确认或撤销，提交失败时保留输入。分析截图时写出具体控件、它造成的后果和改法。</li>
+<li><strong>识别与可访问性。</strong>让常用操作可见，状态同时有文字和颜色，键盘焦点明确，避免让用户依赖记忆或单一视觉信号。</li>
+</ul>
+<h3 id="software-chapter-5-4">5.4　契约式、防御式与可维护构造</h3>
+<p>接口写明前置条件、后置条件和不变量。调用端履行前置条件，被调用端保证结果。对不可信输入主动检查，对预期失败给出清楚的错误。比如退款金额必须为正并且不超过剩余可退款金额，成功后剩余金额相应减少，拒绝时保留原状态。业务不变量由领域对象维护，异常处理要么转换为清楚的边界响应，要么交给上层处理。</p>
+<p>重构时先用现有测试锁定公开行为，分离可独立解释的判断与计算。表驱动适合映射规则清楚的分支：把会员等级和倍率做成只读映射，把不存在的等级明确作为未知输入。涉及复合条件和短路副作用时，优先写出求值顺序。避免魔法数字、重复条件、过深嵌套、不一致的量纲，以及捕获异常后向调用方返回貌似正常的值。</p>
+<p><strong>人机交互题。</strong>沿目标分析一次完整操作。可用性可观察为有效性、效率与满意度，需说明任务和人群。对截图写出控件、用户可能如何误解及具体改进。声音、颜色、提示文字可以互补。密码修改表单还应检查失败信息是否帮助恢复、重复提交如何反馈、输入内容何时清空。</p>
+<section id="se-audit-construction">
+<h3>5.5　契约与诊断</h3>
+<ul>
+<li><strong>契约与诊断。</strong>Java <code>assert</code> 可用于内部假设，但默认可能关闭；外部输入和安全相关约束需显式校验。单元测试失败后先划分是否为判据、夹具、环境、业务逻辑错误，再缩小路径。像金额、配额这种带单位的值，把单位写进类型或契约，避免把分和元、数量与倍率混用。</li>
+</ul>
+</section></section><section id="testing">
+<h2>第 6 章　软件测试</h2>
+<h3 id="software-chapter-6-1">6.1　黑盒测试</h3>
+<ul>
+<li><strong>等价类与边界值。</strong>先分有效和无效输入域，再选择代表值。若允许 1–8 节，边界可检查 0、1、2、7、8、9，逐项写预期输出。</li>
+<li><strong>决策表。</strong>当多个条件组合决定一个结果时，将条件和动作列成表，合并产生同样行为的组合，并排除互相矛盾的条件组合。</li>
+<li><strong>状态转换。</strong>将合法、非法和重复转换写成测试，包含初始状态、事件及最终状态。</li>
+</ul>
+<h3 id="software-chapter-6-2">6.2　白盒覆盖与圈复杂度</h3>
+<div aria-label="白盒覆盖目标对照" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">覆盖目标</th><th scope="col">用例至少做到</th></tr></thead>
+<tbody>
+<tr><th scope="row">语句覆盖</th><td>每条可执行语句至少执行一次。</td></tr>
+<tr><th scope="row">分支覆盖</th><td>覆盖每个判定的结果。若题目把短路条件画为独立判定结点，还要覆盖每个结点的各条控制流分支。</td></tr>
+<tr><th scope="row">条件覆盖</th><td>每个基本条件在实际求值时都取到真和假。被短路跳过的条件不能计入。</td></tr>
+<tr><th scope="row">基路径覆盖</th><td>覆盖一组线性独立路径，新增路径应引入此前基路径没有的控制流边。</td></tr>
+</tbody>
+</table>
+</div>
+<p>单个连通控制流图的圈复杂度为 <var>E</var> − <var>N</var> + 2，其中 <var>E</var> 是边数，<var>N</var> 是结点数。若所有判定结点均有真、假两条出边，可用“判定结点数 + 1”复核。涉及 <code>&amp;&amp;</code> 和 <code>||</code> 时，先按题目约定画图，再按同一张图计数。</p>
+<details>
+<summary>练习：短路、分支覆盖与圈复杂度</summary>
+<pre><code>if (roomAvailable &amp;&amp; teacherAvailable) {
+    return ACCEPTED;
+}
+return CONFLICT;</code></pre>
+<p>若按实际短路画图，结点为两次判断、两条返回语句及一个公共出口，共 5 个。两次判断各有两条出边，两条返回各指向出口，共 6 条边，故圈复杂度为 3。</p>
+<div aria-label="短路覆盖用例" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">教室可用</th><th scope="col">教师可用</th><th scope="col">执行结果</th></tr></thead>
+<tbody>
+<tr><td>否</td><td>任意</td><td>跳过教师条件，返回冲突。</td></tr>
+<tr><td>是</td><td>否</td><td>教师条件为假，返回冲突。</td></tr>
+<tr><td>是</td><td>是</td><td>教师条件为真，返回接受。</td></tr>
+</tbody>
+</table>
+</div>
+<p>上面三条可覆盖两次判定的所有控制流分支及两个基本条件的真假。若题目只要求整个 <code>if</code> 的真假结果，一条成功和一条冲突就够。给答案时写清采用的分支粒度。</p>
+</details>
+<h3 id="software-chapter-6-3">6.3　测试层次和用例判据</h3>
+<p>单元测试验证一个规则或类的行为，借助测试替身隔离外部依赖。集成测试验证 Controller、Service、持久化层等真实接口契约与协作。系统测试覆盖部署后的完整功能和质量属性。验收测试从用户任务确认软件可交付。测试层次与黑盒、白盒正交，可以对一个方法做黑盒边界值测试，也可以针对一个集成流程检查分支。</p>
+<p>每个用例写初始数据、输入、操作、可独立得到的期望结果。以下是排课冲突的决策表，假设两类冲突要一并反馈。</p>
+<div aria-label="排课决策表" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">教师冲突</th><th scope="col">教室冲突</th><th scope="col">应返回</th><th scope="col">持久化</th></tr></thead>
+<tbody>
+<tr><td>否</td><td>否</td><td>创建成功</td><td>新增一条</td></tr>
+<tr><td>是</td><td>否</td><td>教师冲突</td><td>保持原记录</td></tr>
+<tr><td>否</td><td>是</td><td>教室冲突</td><td>保持原记录</td></tr>
+<tr><td>是</td><td>是</td><td>教师与教室各一条冲突</td><td>保持原记录</td></tr>
+</tbody>
+</table>
+</div>
+<p>题目如果只要求输出是否有冲突，三种拒绝可合成业务输出一类，仍应检查两条检测规则分别发挥作用。持续测试时区分覆盖指标与断言。执行到分支表示有执行证据，断言状态正确才检验业务规则。</p>
+<section id="se-chapter-testing"><h3>6.4　回归与验收</h3><ul><li><strong>动态用例的回归。</strong>用测试计划明确对象、环境、输入和退出条件。库管员读项目列表在单元测试中查筛选规则，在集成测试中查映射、事务和数据库排序，在系统测试中查账号权限与跨模块结果。修改备货上限的回归应覆盖相邻边界、不能回退的旧记录以及异常结果。覆盖率只是执行证据，报告还应列通过/失败、阻断缺陷与残余风险。</li></ul></section><section id="se-flow-coverage">
+<h3>6.5　从同一个布尔条件推出覆盖用例</h3>
+<p>取上章的守卫子句。节点 A 是允许访问，B 是教室被占，C 是教师冲突。A 为假、B 或 C 为真、二者均假分别去三个出口语句，再汇到公共退出节点。按短路拆开 B 和 C，有 7 个节点、9 条边，圈复杂度是 9−7+2=4。</p>
+<div aria-label="同一段排课逻辑的分支与条件覆盖" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">输入安排</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">应观察到</th></tr></thead>
+<tbody>
+<tr><td>无权限账号</td><td>假</td><td>跳过</td><td>跳过</td><td>拒绝权限，不查询或保存。</td></tr>
+<tr><td>C2、T2、R1、原时段</td><td>真</td><td>真</td><td>跳过</td><td>拒绝，C1 保留。</td></tr>
+<tr><td>C2、T1、R2、原时段</td><td>真</td><td>假</td><td>真</td><td>拒绝，C1 保留。</td></tr>
+<tr><td>C2、T2、R2、原时段</td><td>真</td><td>假</td><td>假</td><td>成功并新增 C2。</td></tr>
+</tbody>
+</table>
+</div>
+<p>逐列找出 A、B、C 真和假的实际求值，不能把“跳过”记为假。每行从同一份只有 C1 的数据开始，不能让前一条测试留下的 C2 干扰后续测试。这一段只检查权限、教室和教师。学生冲突应当另有规则测试，不要因为局部单元覆盖已满就认为整个排课系统得到了验证。</p>
+<p>另做一个真实集成测试，将两次读取用同步点对齐后同时尝试写同一 R2 时段。期待一次成功、一次冲突、库里只存在一个新占用。这个用例能发现两个各自正确的单元在并发配合时出现的问题。</p>
+</section></section><section id="web">
+<h2>第 7 章　Web 前后端与交互</h2>
+<h3 id="software-chapter-7-1">7.1　一次排课提交经过哪些边界</h3>
+<ol>
+<li>HTML 表达表单、标签和结果结构，CSS 管布局和响应式，JavaScript 或 Vue 处理提交和界面状态。使用 DOM 时从事件读取输入，再安全地更新页面文本。使用 Vue 时，让加载、结果、错误从响应式状态派生，列表使用稳定业务键。</li>
+<li>浏览器发送 <code>POST /schedules</code> 与 JSON 请求体，Controller 将请求反序列化为 DTO 并校验输入形状。Service 检查跨对象规则并在事务内提交保存，返回可序列化结果。Repository 或 MyBatis Mapper 负责查询与持久化。</li>
+<li>成功返回 HTTP 201 和记录标识，无效参数返回 400，已有安排冲突时返回 409，并用统一错误结构说明冲突类型。前端要区分网络异常、业务失败和成功。调用 <code>fetch()</code> 时检查 <code>response.ok</code>，HTTP 4xx 不会自动进入网络异常分支。</li>
+</ol>
+<p>资源式接口通常以名词为路径，读取用 GET，创建常用 POST，整体替换常用 PUT，局部更新可用 PATCH。重复点击提交会产生两次请求，禁用按钮只能改善操作反馈。后端仍需用约束、事务或约定的幂等键处理重复和并发。跨域由浏览器按源策略处理，允许来源需要明确配置。</p>
+<details>
+<summary>从请求定位失败并补上测试</summary>
+<p>用户报告“保存后列表没有记录”。先看 Network 中请求地址、方法、请求体和状态码。400 时检查 DTO 字段、请求体类型及校验，409 时核对冲突记录，201 时核对持久化结果以及列表请求是否刷新。对应补 Controller 输入校验、Service 冲突单测、Repository 持久化集成测试和浏览器端从提交到列表呈现的检查。若并发请求都返回成功，再做两条同时抢同一时段的集成用例。</p>
+</details>
+<section id="se-chapter-web"><h3>7.2　前端状态与持久化边界</h3><ul><li><strong>Vue 与原生界面。</strong>表单值、等待、成功和失败分别建模。一次请求发出后即显示等待，结束无论成败均清除加载状态。连续两次刷新可能后发先至，用请求 ID 或取消前一次请求避免旧响应覆盖新结果。DOM 插入作答文本用 <code>textContent</code> 等文本接口，避免将数据误当 HTML，形成页面安全边界。</li><li><strong>服务端与持久化。</strong>浏览器接收响应时关心 HTTP 状态和 JSON 契约；Servlet 理解请求分派，Spring MVC 把路由及参数转换交给框架。MyBatis 显式映射查询结果，JPA 用对象映射与持久化上下文管理状态。两者都需确定事务边界和失败回滚，不能让界面负责多次数据库修改的原子性。</li></ul></section><section id="se-flow-ui">
+<h3>7.3　把失败回传给能解决它的人</h3>
+<p>界面从静止、提交中到成功或冲突，只有四种状态。发送请求后禁用本次提交，保留填写数据并告知正在提交。接口返回 409 时把教室与时段标在表单旁，而不是清空整个表单。用户选择 R2，再提交成功后，界面确认 C2 已安排，并让课表显示更新的数据。</p>
+<p>用浏览器验证时先查请求体 C2、R1 和时段，再查 409 响应是否包含 C1。若后端已返回正确数据而界面没有提示，检查 HTTP 非 2xx 的处理分支与响应到 UI 状态的映射。若网络在成功后中断，界面表示“结果待核实”，通过列表或操作编号查结果，避免用户连续创建相同记录。</p>
+</section></section><section id="project">
+<h2>第 8 章　课程实践：裁判文书论证标注</h2>
+<p>课程项目用裁判理由片段练习从实际工作到软件要求的转换。首先问教师怎样组织案例、学生怎样标注和解释、复核人怎样审阅分歧。课件指南中的可提炼对象包括裁判文书、论证文本跨度、标注标签，以及节点间关系。源文本、标注方案和业务操作应有各自的版本。</p>
+<details>
+<summary>练习：把一条标注要求贯穿到验收</summary>
+<ol>
+<li><strong>目标与用例。</strong>教师希望复核学生对理由与结论的关系判断。学生选择源文书片段后建立节点及关系，复核人根据源文本定位证据并评价理由。范围外操作另记为待确认事项。</li>
+<li><strong>概念模型。</strong>文书版本持有稳定文本。标注节点记录该版本的起止位置与标签，关系指出起点、终点和关系类型。若替换文本，应明确已有偏移是否保留、迁移，或进入待复核状态。</li>
+<li><strong>设计。</strong>客户端处理文字选择、片段高亮和图形呈现。业务服务校验偏移范围、节点所属文书版本及允许的关系。数据访问层持久化文书版本和标注。将标签字典作为可修改决定封装并记录所用版本。</li>
+<li><strong>验收。</strong>分别验证合法关系保存、跨文书节点关系被拒绝、界面能定位原文、旧标签方案读取、并发修改时能识别版本冲突。检查闭环时从验收用例追溯到 SRS 和用户场景。</li>
+</ol>
+</details>
+<section id="se-audit-annotation">
+<h3>8.1　裁判文书论证的规则升版</h3>
+<p>指南把标注限制在裁判理由部分，按任务选取词、句或段作为标注单元，再使用论证节点及节点关系表达理由。复现一条标注时，记录源文书、文本版本、起止跨度、标签和关系方向。引文、事实、理由和结论是阅读时需要判定的角色，标签具体取值须以相应版本的定义为准。</p>
+<p>课堂练习：如果同一文本同时含对事实的描述及对理由的评价，先按规定跨度切分，再分别判定角色，明确哪一条边指向结论。界面显示前后文，不能靠颜色代替标签说明。两人同标一份材料后，逐项对照跨度、标签和边，有分歧就回到定义和例证；无法一致的情形记录为规则澄清。</p>
+<p>PDF 与修订 DOCX 都能说明标注规则，不能把 Word 的审阅状态混入最终标签库。用“规则版本号、替代条目、受影响文书、旧标签迁移办法、回归样例”描述升级。对旧提交应明确是冻结、提示复核，还是按有定义的映射迁移；每条历史标注仍能追溯所用规则。配合 <a href="#project">项目链路</a> 写可验收用例。</p>
+</section><section id="se-flow-transfer">
+<h3>8.2　迁移到论证标注项目</h3>
+<p>排课案例中记录引用固定的教学班和时段，改排后旧占用要么仍完整，要么完整释放。对应到论证标注，一个选区引用指定文书版本的偏移，修改文书后不应悄悄把旧偏移解释成新文本。先写系统行为：若学生提交的文书版本已经变更，本次标注拒绝或进入复核，并保留可追溯的源版本。</p>
+<p>用例从“提交排课”换成“提交标注”后，依次检查模型、存储版本、服务判断和前端反馈。验收可以先建立版本 V1 的一段标注，将文本在片段前插入一个新句形成 V2，再模拟 V1 请求抵达。确认系统没有把旧偏移写成 V2 的有效标注，并能告诉复核人这是哪个旧版本产生的请求。</p>
+</section></section></section><section aria-label="题目" class="problem-book" data-review-panel="questions" id="questions"><nav aria-label="题目索引" class="review-mode-tabs"><a data-review-route="" href="#software-years">按年份</a><a data-review-route="" href="#software-topics">按题型</a></nav><section aria-label="按年份" data-review-label="按年份" data-review-mode="software-years" id="software-years"><section id="exams">
+<h2>历年试题与题型</h2>
+<section id="se-audit-exam-sources">
+<details id="software-paper-2025" name="software-year-papers" open=""><summary>2025 年 · 教师排课</summary><details>
+<summary>2025 年回忆 · 教师排课</summary>
+<p>回忆题覆盖软件工程、再工程、增量与演化、需求层次及类型、概念类图和顺序图、Spring Boot 接口与依赖注入、三类控制方式、耦合与内聚、冲突策略、布尔重构、圈复杂度和分支覆盖、人机交互。回忆保留题型，缺失的原题数据从正文的独立练习补学。</p>
+<ol>
+<li>先画系统边界，列参与者和关键目标。以“为教学班排课”为用例，写触发、主流程、冲突扩展和成功后置状态。</li>
+<li>分别写业务目标、用户任务和可验证系统行为。把“提交时拒绝冲突”归为功能，把“一秒内给出结果”归为性能，把“从学籍服务获取学生名单”归为对外接口。</li>
+<li>概念关系写清教学班、教师、教室、时段的多重性。设计顺序图再展开 Controller、Service 与 Repository。Controller 可通过构造器获得 Service，Service 保留流程决策并委托具体冲突处理。</li>
+<li>为教师、教室、学生冲突定义同一规则契约并给出具体实现。写清 Context 如何获得并选择策略。代码评价要落到依赖、行为和变化范围。最后按题目给出的求值方式画控制流图，列输入、执行边和预期结果。</li>
+</ol>
+<p><a href="#requirements">需求分析</a> · <a href="#architecture">接口示例</a> · <a href="#design">冲突策略实现</a> · <a href="#testing">覆盖计算</a></p>
+</details><section id="se-audit-2025">
+<h3>2025 (3).md · 教师排课回忆</h3>
+<p>回忆中的名词、需求层次与类型、用例转换、概念类和顺序图、Spring Boot 三层接口、依赖注入、控制策略、坏代码、冲突策略、覆盖与界面分别对应 <a href="#foundation">工程基础</a>、<a href="#requirements">排课需求</a>、<a href="#architecture">接口和顺序</a>、<a href="#design">三类冲突策略</a>、<a href="#construction">短路改写</a>、<a href="#testing">分支覆盖</a>。题源未保留代码和截图，不能恢复原题数据或按记忆给出分数。</p>
+<nav aria-label="2025 年回忆题点"><ul class="topic-links"><li><a href="#software-2025-q1">题点 1</a></li><li><a href="#software-2025-q2">题点 2</a></li><li><a href="#software-2025-q3">题点 3</a></li><li><a href="#software-2025-q4">题点 4</a></li><li><a href="#software-2025-q5">题点 5</a></li><li><a href="#software-2025-q6">题点 6</a></li><li><a href="#software-2025-q7">题点 7</a></li><li><a href="#software-2025-q8">题点 8</a></li><li><a href="#software-2025-q9">题点 9</a></li><li><a href="#software-2025-q10">题点 10</a></li></ul></nav><section aria-labelledby="software-2025-q1-title" class="book-problem" id="software-2025-q1"><h4 id="software-2025-q1-title">题点 1　软件工程、再工程与开发模型</h4><p>回忆先考软件工程、再工程，并要求比较增量迭代和演化开发。</p><p>软件工程把可量化的工程方法用于开发、运行和维护。再工程以已有系统为对象，分析后改造，例如先恢复原排课规则、再迁移持久化。增量迭代对已知范围分批交付，演化开发允许使用反馈改变下一轮任务和范围。写差别时以“首次交付什么、反馈改变什么”作答。 <a href="#foundation">对应讲解</a></p></section><section aria-labelledby="software-2025-q2-title" class="book-problem" id="software-2025-q2"><h4 id="software-2025-q2-title">题点 2　需求层次、类型和推导</h4><p>回忆要求判断给定需求的层次与类型，并解释怎样从用户要求推出系统需求。</p><p>先把“减少人工调课”识别为业务目标，“教务员提交排课”识别为用户任务，再将“发现同教室同时段时拒绝”写为一个可验证行为。功能、数据和性能是另一分类轴，系统级条目可以属于其中任一类。系统需求要包括具体触发、行为、失败反馈和可检查的结果。 <a href="#se-flow-requirement">对应讲解</a></p></section><section aria-labelledby="software-2025-q3-title" class="book-problem" id="software-2025-q3"><h4 id="software-2025-q3-title">题点 3　概念类图和系统顺序图</h4><p>回忆要求由排课情境画概念类图及顺序图。</p><p>抽取教学班、教师、教室、时段、排课记录和学生。每条记录各关联一个班、教师、教室和时段，学生通过选课与教学班多对多。先按黑盒画教务员发出排课请求、系统返回成功或冲突，再判断题目是否要求展开内部对象。资产占用规则是带时段的约束，不能用教室到排课记录的全局一对一代替。 <a href="#se-flow-model">对应讲解</a></p></section><section aria-labelledby="software-2025-q4-title" class="book-problem" id="software-2025-q4"><h4 id="software-2025-q4-title">题点 4　Spring Boot 三层和接口</h4><p>回忆要求说明 Controller、Service、Repository，给出接口与依赖注入。</p><p>Controller 接收并校验格式，Service 执行业务规则和事务，Repository 暴露查询与保存契约。先列清 Service 所需的输入和输出，再在 Controller 构造函数接收 Service 接口，避免在业务代码中自行创建实现对象。 <a href="#se-flow-layers">对应讲解</a></p></section><section aria-labelledby="software-2025-q5-title" class="book-problem" id="software-2025-q5"><h4 id="software-2025-q5-title">题点 5　详细顺序图与三种控制形式</h4><p>回忆要求画三层详细顺序图，并比较集中、分散和委托。</p><p>先定用例控制者为 Service，Controller 发送创建请求，Service 查同一时段的记录并调用各规则。若有冲突走拒绝分支，检查通过才保存。集中式让一个对象完成判断，分散式靠多个对象下游互相推进，委托式保留单一协调者并把各项规则交给掌握该信息的对象。 <a href="#se-flow-collaboration">对应讲解</a></p></section><section aria-labelledby="software-2025-q6-title" class="book-problem" id="software-2025-q6"><h4 id="software-2025-q6-title">题点 6　代码评价中的耦合与内聚</h4><p>回忆考比较代码与说明耦合、内聚。未保存原代码。</p><p>给出一个可能变化来验证判断。例如“新增设备冲突”原来要改 HTTP 视图、查询和业务条件三处，拆为规则后，预期只新增设备规则和其必要的数据协作。说明字段或调用链怎样暴露表示，不以代码行数判断耦合。 <a href="#se-flow-change">对应讲解</a></p></section><section aria-labelledby="software-2025-q7-title" class="book-problem" id="software-2025-q7"><h4 id="software-2025-q7-title">题点 7　三种冲突采用策略</h4><p>回忆考设计教师、教室、学生冲突的规则与 Context。</p><p>从共有输入“申请、同一时段已有安排”设计冲突策略接口。教师和教室分别比较编号，学生比较集合交集。若题目要列明所有冲突，Context 汇总全部结果，不能在第一项为真时即返回。Service 决定是否保存。 <a href="#design">对应讲解</a></p></section><section aria-labelledby="software-2025-q8-title" class="book-problem" id="software-2025-q8"><h4 id="software-2025-q8-title">题点 8　布尔条件重构</h4><p>回忆题要求改写复杂布尔条件，具体表达式未保留。</p><p>先确认运算优先级、求值顺序、重复条件和检查中的副作用。可保留短路并用守卫子句降低缩进，再把纯业务判断提取为有意义的方法。验证权限失败、首条件为真、末条件不同结果的路径。 <a href="#se-flow-refactor">对应讲解</a></p></section><section aria-labelledby="software-2025-q9-title" class="book-problem" id="software-2025-q9"><h4 id="software-2025-q9-title">题点 9　圈复杂度和分支覆盖</h4><p>回忆考黑盒/白盒中的代码覆盖，原代码未保留。</p><p>先按题给计算口径画控制流，短路表达式决定实际是否求值。覆盖用例同时写输入、走过的边与实际副作用。若需要手算练习，使用讲义明确标为自编的 A、B、C 分支例。 <a href="#se-flow-coverage">对应讲解</a></p></section><section aria-labelledby="software-2025-q10-title" class="book-problem" id="software-2025-q10"><h4 id="software-2025-q10-title">题点 10　排课界面的人机交互</h4><p>回忆要求结合给定界面说原则，截图未保留。</p><p>按“控件、原则、对用户的影响”写。以自编排课流程为例，提交中显示反馈并防连击，冲突指出教室和占用的教学班，修改时保留原表单，成功后更新课表，令用户不靠记忆找回同一条记录。 <a href="#se-flow-ui">对应讲解</a></p></section></section></details><details id="software-paper-2022" name="software-year-papers"><summary>2022 年 · 校园卡自助</summary><details>
+<summary>2022 年试题 · 校园卡自助系统</summary>
+<p>题面包括充值用例与需求分层、提供 API 的需求类型、概念类识别、Web 物理包图与接口声明、优惠券和支付的详细设计、模块循环依赖、代码评价、交互和覆盖测试。比较两个变化维度时，可让优惠规则与支付通道各有抽象，避免为每种“优惠券 × 支付方式”组合建一个子类。</p>
+<p>第二个关键点是区分优惠券业务与发放编排。用户模块直接引用优惠券对象，同时优惠券模块为发放回查用户时会形成循环。可让应用服务通过两个接口分别拿到发放条件和优惠券操作，用户对象保持自己业务不变量，优惠券规则隐藏在对应模块。用图验证箭头都指向稳定契约。</p>
+<p>测试题的外层判定由四个条件短路相与，进入后还有独立的内层判定。若按实际短路将四个条件和内层判断都画成独立二元结点，圈复杂度是 6。覆盖外层各短路边需要让第 1、2、3、4 个条件分别成为第一个假，再使四个全真。全真路径还需让内层判定各取一次真、假。后两个用例的内层结果受既有数据或测试替身影响，不能假定只靠外层条件的期望值就能控制。</p>
+</details><section id="se-audit-2022">
+<h3>2022.pdf · 校园卡自助</h3>
+<nav aria-label="2022 年题号"><ul class="topic-links"><li><a href="#software-2022-q1">第 1 题</a></li><li><a href="#software-2022-q2">第 2 题</a></li><li><a href="#software-2022-q3">第 3 题</a></li><li><a href="#software-2022-q4">第 4 题</a></li><li><a href="#software-2022-q5">第 5 题</a></li><li><a href="#software-2022-q6">第 6 题</a></li><li><a href="#software-2022-q7">第 7 题</a></li><li><a href="#software-2022-q8">第 8 题</a></li><li><a href="#software-2022-q9">第 9 题</a></li><li><a href="#software-2022-q10">第 10 题</a></li></ul></nav><section aria-labelledby="software-2022-q1-title" class="book-problem" id="software-2022-q1"><h4 id="software-2022-q1-title">第 1 题　工程基础三问</h4><p>解释软件工程、配置管理的变更控制、迭代增量和演化模型差异。</p><p>软件工程、配置项的基线和变更控制、增量迭代与演化见 <a href="#foundation">软件工程基础</a>。</p></section><section aria-labelledby="software-2022-q2-title" class="book-problem" id="software-2022-q2"><h4 id="software-2022-q2-title">第 2 题　校园卡充值需求</h4><p>写充值和其他目标用例，列业务、用户和系统级需求，判断外部 API 的类型。</p><p>充值业务目标是减少柜台办理。用户任务是查询余额和完成充值，系统级行为为校验支付信息、收到确认后更新余额并生成记录。管理系统调用的 API 属于对外接口，与外部设备、支付或身份认证的接口同类。</p></section><section aria-labelledby="software-2022-q3-title" class="book-problem" id="software-2022-q3"><h4 id="software-2022-q3-title">第 3 题　校园卡概念模型</h4><p>从师生、充值、银行卡绑定、查询余额等描述提取候选类、关系和属性，画概念类图。</p><p>概念模型以 User、Card、BankCard、RechargeRecord 为主。校园卡关联用户，充值记录关联卡与支付结果，银行卡绑定关系与用户账号相关。</p></section><section aria-labelledby="software-2022-q4-title" class="book-problem" id="software-2022-q4"><h4 id="software-2022-q4-title">第 4 题　充值应用物理包图</h4><p>给客户端、展示、逻辑、数据的部署与依赖关系；写充值和查询记录的层间接口。</p><p>浏览器与 HTTP API 分布见 <a href="#architecture">部署和分层</a>。充值服务可定义 <code>recharge(cardId,paymentInfo)</code> 与 <code>listRecharges(cardId)</code>，数据层提供按卡号查找、写流水和更新余额的操作。</p></section><section aria-labelledby="software-2022-q5-title" class="book-problem" id="software-2022-q5"><h4 id="software-2022-q5-title">第 5 题　优惠券与支付详细设计</h4><p>建模用户、卡、优惠、支付和流水，支持新增折扣方式并给出充值顺序图。</p><p>优惠券与支付方式是两个变化维度。<code>DiscountRule</code> 支持固定面额、比例折扣；<code>PaymentChannel</code> 处理不同通道。顺序为计算折扣、发起支付、确认结果、据事务或补偿策略写记录和余额。</p></section><section aria-labelledby="software-2022-q6-title" class="book-problem" id="software-2022-q6"><h4 id="software-2022-q6-title">第 6 题　用户包与优惠券包</h4><p>识别两个包的循环依赖，以及发券调用中的耦合和重复。画修改后的职责关系。</p><p>赠券编排把“查资格”与“发券”通过两个接口配合，避免用户包和优惠券包互相依赖。<code>addCoupon(user, user.getType())</code> 既传完整对象又传内部控制参数，可改为以用户资格策略返回应发券项，再用用户域的一次 <code>grantCoupons()</code> 维护状态与约束。</p></section><section aria-labelledby="software-2022-q7-title" class="book-problem" id="software-2022-q7"><h4 id="software-2022-q7-title">第 7 题　接口隔离与支付方式</h4><p>原图让水、电、餐实现同一宽支付接口，说明设计问题；添加不同支付渠道时选择适合模式。</p><p>原图让水、电、餐三类 Transaction 都实现包含三类缴费操作的 Payment 接口，一个业务类被迫暴露无关操作，违反接口隔离。可按业务拆成窄接口，或统一共同的 <code>pay(PaymentRequest)</code> 契约并将费用类型留在业务侧。第二问把微信、支付宝放在支付策略的不同实现中，交易对象依赖协议而不依赖具体通道。</p></section><section aria-labelledby="software-2022-q8-title" class="book-problem" id="software-2022-q8"><h4 id="software-2022-q8-title">第 8 题　Servlet 参数与业务处理</h4><p>分析题给 doPost 的命名、未使用变量、布尔条件、响应处理和职责，再说明可怎样重构。</p><p>构造题的 Servlet 集中读取输入、校验、调用 DAO 和写响应。可先分离参数缺失检查、业务判断和响应映射，删去未使用的 flag，避免重复输出失败。两个互相包含的字符串在非空且按同一字符规则比较时实际是相等，按业务契约命名并化简。保留异常路径并用测试验证重构前后行为。</p></section><section aria-labelledby="software-2022-q9-title" class="book-problem" id="software-2022-q9"><h4 id="software-2022-q9-title">第 9 题　校园卡截图分析</h4><p>按图解释余额、充值额度、反馈和错误恢复等操作，给出可观察的改进。</p><p>校园卡截图可见余额、预设充值金额和成功反馈。分别分析状态可见、减少手工输入与操作反馈，再考虑无效额度预防、失败恢复或状态同步。</p></section><section aria-labelledby="software-2022-q10-title" class="book-problem" id="software-2022-q10"><h4 id="software-2022-q10-title">第 10 题　短路与圈复杂度</h4><p>画包含外层复合 AND 与内层判断的控制流，计算圈复杂度并给出覆盖方案。</p><p>四个基本条件构成短路 AND，外层内还有一个内层判定。按短路控制流，5 个二元判断给 V(G)=6。令外层逐一首次为假覆盖四条拒绝路径，另令全真使内层判定达到；对完整的内层条件覆盖须用账号状态或测试替身让结果各取一次。详见 <a href="#exams">2022 覆盖推演</a>。</p></section>
+</section></details><details id="software-paper-2020" name="software-year-papers"><summary>2020 年 · 企业进销存</summary><details>
+<summary>2020 年 A 卷 · 企业进销存</summary>
+<p>围绕采购补货写手工创建询价单和运行排程的用例，从人员、排程、规则、库存、单据抽取领域对象，再交出跨网络的物理包图与所需接口。题中的验证方法将类型标志从调用方传给被调方选择处理逻辑，可按控制耦合分析。数据库切换关联的数据访问对象可以用抽象封装，若需成组切换一组 DAO，则由具体工厂创建配套实现。</p>
+<p>订货题同时考代码构造和边界值。按上界包含、优先最短区间的解释，交货期 2、3、4 天对应备货 7、7、15 天，6、7、8 对应 15、15、20，9、10、11 对应 20、20、30。原题的区间文字重叠，16–19 天无规定；第八题给出的代码还把 3、7、10、15 用了排除式上界。答题先声明读法，指出遗漏并澄清，再为 14、15、16、19、20、21 写预期。不能把默认值 0 视为题目规则。</p>
+<p>2020 年另有手写批注参考。边界值结论以明确的规格为前提，批注有疑问的区间应保留为待澄清。</p>
+</details><section id="se-audit-2020">
+<h3>2020.pdf、2020-Ans.pdf · 进销存与批注版</h3>
+<nav aria-label="2020 年题号"><ul class="topic-links"><li><a href="#software-2020-q1">第 1 题</a></li><li><a href="#software-2020-q2">第 2 题</a></li><li><a href="#software-2020-q3">第 3 题</a></li><li><a href="#software-2020-q4">第 4 题</a></li><li><a href="#software-2020-q5">第 5 题</a></li><li><a href="#software-2020-q6">第 6 题</a></li><li><a href="#software-2020-q7">第 7 题</a></li><li><a href="#software-2020-q8">第 8 题</a></li><li><a href="#software-2020-q9">第 9 题</a></li><li><a href="#software-2020-q10">第 10 题</a></li></ul></nav><section aria-labelledby="software-2020-q1-title" class="book-problem" id="software-2020-q1"><h4 id="software-2020-q1-title">第 1 题　软件工程、CI 与生命周期</h4><p>解释软件工程、持续集成的价值与工具链、软件生命周期的含义。</p><p>软件工程和生命周期见 <a href="#foundation">概念与过程</a>。持续集成的工具链可写版本控制触发构建、单测与报告，及时发现接口合并问题。</p></section><section aria-labelledby="software-2020-q2-title" class="book-problem" id="software-2020-q2"><h4 id="software-2020-q2-title">第 2 题　采购补货用例与需求分类</h4><p>从手工询价和自动排程两条路径分离参与者目标。判断非数字时提示和金额只允许数字分别属于什么需求。</p><p>手工建询价单的参与者是采购人员，设置规则的是仓库经理，运行排程的是库管员。手工输入失败提示属于系统行为而为功能需求，金额字段字符限制是数据约束。</p></section><section aria-labelledby="software-2020-q3-title" class="book-problem" id="software-2020-q3"><h4 id="software-2020-q3-title">第 3 题　采购排程的概念类图</h4><p>抽取排程、库存、再订货规则、订单和询价单等，给属性和主要关系。</p><p>从排程上下文识别规则、商品、库存、销售订单、采购询价单和询价明细。排程使用规则和数据，询价单持有明细，每个明细关联商品，不把排程步骤当成表字段。</p></section><section aria-labelledby="software-2020-q4-title" class="book-problem" id="software-2020-q4"><h4 id="software-2020-q4-title">第 4 题　进销存物理包与接口</h4><p>给出浏览器、服务器、HTTP 和 REST 边界，写运行排程用例的两条层间接口及所属包。</p><p>客户端部署展示层，服务器部署 REST、逻辑和数据。展示到逻辑是 <code>runReplenishment()</code>，逻辑到数据调用库存、规则、未满足销售需求查询和询价单保存接口。标出采购、销售和仓库包的依赖。</p></section><section aria-labelledby="software-2020-q5-title" class="book-problem" id="software-2020-q5"><h4 id="software-2020-q5-title">第 5 题　订货规则变更</h4><p>比较修改区间阈值与新增按活动规模计算备货量。画规则、上下文和对象顺序。</p><p>改变天数和销量属于配置或参数变更，新增活动公式属于扩展新的算法。设 <code>StockRule.quantity(Context)</code>，区间规则读取阈值表，活动规则计算 <code>活动备货量×规模基数+基础备货量</code>。顺序为排程服务取上下文→策略计算→创建并保存询价单。</p></section><section aria-labelledby="software-2020-q6-title" class="book-problem" id="software-2020-q6"><h4 id="software-2020-q6-title">第 6 题　校验方法的耦合</h4><p>读用完整日期校验月份及按类型标志转发的代码，分别说明耦合类型和去除方法。</p><p>完整日期交给只判断月份的方法是印记耦合；传入 <code>STRING/DATE</code> 供统一校验函数切换处理路径是控制耦合。改为 <code>validName</code> 与 <code>validMonth</code>。</p></section><section aria-labelledby="software-2020-q7-title" class="book-problem" id="software-2020-q7"><h4 id="software-2020-q7-title">第 7 题　DAO 与数据库替换</h4><p>说明业务层如何适应更换数据库，画出 DAO 和工厂或装配点。</p><p>更换数据库时，以业务侧 DAO 接口隐藏具体 SQL。如果需要一组 DAO 同步切换，抽象工厂分别生产销售、采购、库存 DAO，由 MySQL 工厂或其他工厂统一装配。</p></section><section aria-labelledby="software-2020-q8-title" class="book-problem" id="software-2020-q8"><h4 id="software-2020-q8-title">第 8 题　订货构造和参数边界</h4><p>评价拼凑的 if 代码，对命名、控制流、未规定区间和上界语义给出改进。</p><p>原订货代码命名不清、默认 0 缺少语义、把“以内”编成排除上限。用有序配置和首条匹配确定区间，将没有定义的区间显式标为待澄清或错误，不补造业务规则。</p></section><section aria-labelledby="software-2020-q9-title" class="book-problem" id="software-2020-q9"><h4 id="software-2020-q9-title">第 9 题　采购单界面点评</h4><p>按给出的进销存截图解释至少三个界面原则，结合具体的状态和常用操作。</p><p>采购单截图的状态流程突出当前阶段，体现状态可见。页面的一组主要操作可集中找到，降低搜索成本。单据编号、日期和金额靠相关信息分组呈现，便于浏览。上一条、下一条等相邻单据导航应保持统一反馈，避免误以为跳转是在编辑当前记录。</p></section><section aria-labelledby="software-2020-q10-title" class="book-problem" id="software-2020-q10"><h4 id="software-2020-q10-title">第 10 题　交货日期的边界值</h4><p>根据题给区间给测试输入与备货天数，并说明互相重叠或缺项的规格。</p><p>按“包含上界，短区间优先”作一组边界测试：3→7，4→15，7→15，8→20，10→20，11→30，15→30；16–19 的预期缺定义。20 是否纳入随后区间以“以上”的明确约定为准。批注版保留人工推演，原题缺项不能当成确定答案。</p></section>
+</section></details><details id="software-paper-2016" name="software-year-papers"><summary>2016 年 · 支付与积分</summary><details>
+<summary>2016 年回忆与参考答案 · 支付和积分</summary>
+<p>题源为期末回忆及对应参考答案。题型包括软件工程、演化开发、正向与逆向工程、支付用例与概念建模、物理包与接口、对象协作、印记耦合、会员积分设计模式、表驱动、黑盒测试和人机交互。</p>
+<p>积分题先抽出 <code>PointRule</code> 和输入、返回约定。比如将等级 A 的“每元一积分”和 B 的“每两元一积分”留给各规则，若结果只允许整数，明确按次向下取整还是跨次累计金额。新增等级通过工厂或配置接入。无效等级应有明确处理行为。对支付用例则画出用户、商家或外部支付通道的边界，优惠券处理保持为独立职责。</p>
+<p>黑盒说明需要区分已知账号、旧密码不符、新密码不符合规则和连续失败状态。测试项写好前置数据、输入、错误类别及是否改变状态。界面题从语言名称本地化、字号预览与操作反馈说明各原则怎样帮助用户作判断。</p>
+</details><section id="se-audit-2016">
+<h3>2016.rtf、2016-Ans.pdf · 支付回忆和参考解答</h3>
+<nav aria-label="2016 年回忆题号"><ul class="topic-links"><li><a href="#software-2016-q1">第 1 题</a></li><li><a href="#software-2016-q2">第 2 题</a></li><li><a href="#software-2016-q3">第 3 题</a></li><li><a href="#software-2016-q4">第 4 题</a></li><li><a href="#software-2016-q5">第 5 题</a></li><li><a href="#software-2016-q6">第 6 题</a></li><li><a href="#software-2016-q7">第 7 题</a></li><li><a href="#software-2016-q8">第 8 题</a></li><li><a href="#software-2016-q9">第 9 题</a></li><li><a href="#software-2016-q10">第 10 题</a></li></ul></nav><section aria-labelledby="software-2016-q1-title" class="book-problem" id="software-2016-q1"><h4 id="software-2016-q1-title">第 1 题　软件工程、演化与正逆向</h4><p>解释回忆中三个术语，说明它们在项目中处于什么位置。</p><p>软件工程、演化、逆向和正向，见 <a href="#foundation">名词与过程模型</a>。演化适合核心目标明确但细节变化大的项目，过度依据反馈随改会形成构建—修复循环。</p></section><section aria-labelledby="software-2016-q2-title" class="book-problem" id="software-2016-q2"><h4 id="software-2016-q2-title">第 2 题　消费者扫码支付用例</h4><p>从扫码、被扫码与抵扣条件出发，区分系统边界、外部角色、用例关系与异常。</p><p>支付用例图区分参与者、用例、关系、边界。消费者扫描商家码，或商家扫描消费者付款码。若抵扣依支付场景触发，可画条件扩展和相应情景。</p></section><section aria-labelledby="software-2016-q3-title" class="book-problem" id="software-2016-q3"><h4 id="software-2016-q3-title">第 3 题　支付的概念模型</h4><p>识别消费者、商家、支付凭证、付款方式和积分等概念，判断关联及泛化。</p><p>概念类识别付款码、消费者、商家、积分与付款方式。花呗、余额、银行卡等是不同支付实现，只有当领域本身需要区分类型并有共同契约，才在概念层画泛化。</p></section><section aria-labelledby="software-2016-q4-title" class="book-problem" id="software-2016-q4"><h4 id="software-2016-q4-title">第 4 题　支付系统的部署和接口</h4><p>画物理包图，写展示到逻辑、逻辑到数据的服务接口与通信边界。</p><p>客户端展示和服务逻辑跨 HTTP，数据层封装账户和更新。给接口时说明数据和返回语义，例如 <code>PaymentResult pay(PaymentRequest)</code> 与 <code>PaymentRecord save(Payment)</code>。</p></section><section aria-labelledby="software-2016-q5-title" class="book-problem" id="software-2016-q5"><h4 id="software-2016-q5-title">第 5 题　花呗成功后的积分更新</h4><p>画支付对象和积分对象的详细协作，说明何时确保支付成功后再变更余额或积分。</p><p>花呗支付后的积分顺序。界面调用支付服务，支付服务请求支付策略和记录保存；只有确认成功才驱动积分变更。图中单独标第三方失败与“成功但后续记录超时”的恢复边界。</p></section><section aria-labelledby="software-2016-q6-title" class="book-problem" id="software-2016-q6"><h4 id="software-2016-q6-title">第 6 题　印记耦合</h4><p>解释方法接收复合对象但只读取其中一部分的耦合，以及怎样缩小数据契约。</p><p>印记耦合把整个复合对象交给只用几列的方法，按需参数或专用值对象降低结构依赖。见 <a href="#design">耦合对照</a>。</p></section><section aria-labelledby="software-2016-q7-title" class="book-problem" id="software-2016-q7"><h4 id="software-2016-q7-title">第 7 题　等级积分策略</h4><p>不同会员等级按不同规则累计积分，要求便于新增等级，说明类图及变化点。</p><p>等级和积分规则用策略解耦，计算方法约定舍入与金额单位。新增等级的设计和验证见 <a href="#exams">2016 期末回忆</a>。</p></section><section aria-labelledby="software-2016-q8-title" class="book-problem" id="software-2016-q8"><h4 id="software-2016-q8-title">第 8 题　重复分支改成表驱动</h4><p>用稳定映射表达大段同型 if–else，并明确未知键行为。</p><p>表驱动以等级到倍率或处理器的映射替代长链判断，并处理未知键。见 <a href="#construction">表驱动</a>。</p></section><section aria-labelledby="software-2016-q9-title" class="book-problem" id="software-2016-q9"><h4 id="software-2016-q9-title">第 9 题　更改密码的黑盒测试</h4><p>按已知的输入规范和连续失败规则划分用例，写输入、预期结果和失败后的状态。</p><p>黑盒测试更改密码，用符合输入规范、旧凭据不匹配、无效新值、达到失败次数四类，逐一查返回和状态。连续失败用例需要先说明账户锁定的明确业务规则和初始失败次数。</p></section><section aria-labelledby="software-2016-q10-title" class="book-problem" id="software-2016-q10"><h4 id="software-2016-q10-title">第 10 题　语言和字号交互</h4><p>分析语言选择与字号预览的界面，说明如何减少误选并及时反馈。</p><p>语种选择用语言自称便于识别，字号切换配预览体现即时反馈。参考答案中的情境说明用于分析，可复用“控件—原则—影响”的答法。</p></section>
+</section></details><details id="software-paper-2014" name="software-year-papers"><summary>2014 年 · A 卷</summary><details>
+<summary>2014 年 A 卷 · 软件设计与螺旋模型</summary>
+<p>扫描卷首题要求解释软件工程与软件设计，随后要求解释、图示并比较螺旋模型优缺点。画出向外扩展的迭代轮次，每轮说明目标与备选方案、分析与处理风险、开发及确认、计划下一轮。具体例子可先验证关键依赖能否接入，再根据结果决定范围和实现路线。</p>
+<p>综合《NJU 软工真题期末解析》的同年条目还收录分层风格、创建路单的分析类图与 Department 类代码改进。复习时把有限的试卷扫描内容和解析中的归纳分别看待。</p>
+</details><section id="se-audit-2014">
+<h3>2014 A 卷扫描 · 图书馆、协作与 Observer</h3>
+<nav aria-label="2014 年题号"><ul class="topic-links"><li><a href="#software-2014-q1">第 1 题</a></li><li><a href="#software-2014-q2">第 2 题</a></li><li><a href="#software-2014-q3">第 3 题</a></li><li><a href="#software-2014-q4">第 4 题</a></li><li><a href="#software-2014-q5">第 5 题</a></li><li><a href="#software-2014-q6">第 6 题</a></li><li><a href="#software-2014-q7">第 7 题</a></li><li><a href="#software-2014-q8">第 8 题</a></li><li><a href="#software-2014-q9">第 9 题</a></li></ul></nav><section aria-labelledby="software-2014-q1-title" class="book-problem" id="software-2014-q1"><h4 id="software-2014-q1-title">第 1 题　软件工程与软件设计</h4><p>分别解释两个术语，指出设计在生命周期中解决的主要问题。</p><p>软件工程和软件设计的名词解释。前者处理软件生命周期并研究工程方法；后者将分析结果细化为可构建的架构和部件、接口、数据与协作决定。</p></section><section aria-labelledby="software-2014-q2-title" class="book-problem" id="software-2014-q2"><h4 id="software-2014-q2-title">第 2 题　螺旋模型</h4><p>画图说明按风险推进的各阶段，比较优点、成本和适合的项目。</p><p>螺旋模型给出围绕风险推进的迭代图，每圈包含确定目标、评估风险、开发确认和筹划下一轮。用外部账户服务原型在早期消减接入风险，再推进高成本建设。参见 <a href="#foundation">模型表</a>。</p></section><section aria-labelledby="software-2014-q3-title" class="book-problem" id="software-2014-q3"><h4 id="software-2014-q3-title">第 3 题　课程实验中的质量保障</h4><p>结合一次实现说明需求评审、设计复核、测试和缺陷修复怎样配合。</p><p>质量保障结合实验。需求评审发现冲突，设计与代码评审核对边界，自动测试检验正常和失败，集成后的缺陷分流、复测和基线控制形成闭环。可以报告“哪个问题由哪种活动发现并由哪条回归验证”。</p></section><section aria-labelledby="software-2014-q4-title" class="book-problem" id="software-2014-q4"><h4 id="software-2014-q4-title">第 4 题　大学图书馆用例模型</h4><p>借阅者可以检索可借副本、预约、借阅；管理员办理归还并登记新书。结合题面角色、业务和外部大学数据库，说明怎样建立用例模型。</p><p>大学图书馆用例。先圈系统边界，再从借书人得到检索、查看可借副本、预约，从管理员得到办理借还和登记新到图书，从管理者得到目录报表、查看过期，从外部大学库得到借书人信息交换。教职工、研究生、本科生是参与者泛化，预约在无法获得副本时发生。题中的联系方式和优先权是数据，参与者操作目标才形成用例。</p></section><section aria-labelledby="software-2014-q5-title" class="book-problem" id="software-2014-q5"><h4 id="software-2014-q5-title">第 5 题　初始化例程的内聚性</h4><p>题中一个初始化过程同时设置财务报告、天气信息和计数器。判定其内聚类型，再给职责上的拆分办法。</p><p><code>init()</code> 同时建财务报告、天气信息和计数器，是时间内聚，任务因启动时机相同而并列。各自移到对应对象初始化，顶层启动流程只编排三项。</p></section><section aria-labelledby="software-2014-q6-title" class="book-problem" id="software-2014-q6"><h4 id="software-2014-q6-title">第 6 题　CD 推荐对象协作</h4><p>以系统顺序图及题给的分析类为起点，将查询和显示职责分配给对象。画详细顺序图并解释信息专家、控制、高内聚和低耦合。</p><p>CD 推荐职责分配。View 接收查询并展示列表，Control 接收系统事件协调，不持有推荐细则；有约束的查询对象持有条件，具备 CD 数据的目录提供匹配，推荐器组装推荐项。画 <code>顾客→View→Control→Catalog/Recommendation→View</code>，补无结果与显示。若按题给类图指定命名，在同一责任链中映射对象。</p></section><section aria-labelledby="software-2014-q7-title" class="book-problem" id="software-2014-q7"><h4 id="software-2014-q7-title">第 7 题　学生对象的 Observer</h4><p>Student 被修改时，两个视图分别显示编号加姓名、编号加生日。设计观察者注册、发布和刷新。</p><p>Observer。Student 是 Subject，保存监听者。修改三个字段的操作在整体更新后发布本次快照，Display1 读取 ID 与姓名，Display2 读取 ID 与生日，Display3 触发修改。先更新三个字段再通知一次，可避免观察者看到半更新状态。监听者注册、移除和保存引用的方向应画清。</p></section><section aria-labelledby="software-2014-q8-title" class="book-problem" id="software-2014-q8"><h4 id="software-2014-q8-title">第 8 题　打印与 Office 截图</h4><p>按图说明打印设置和 Office 功能区体现或违反了哪些人机交互原则。</p><p>打印对话框把全部、当前页和指定页范围做成互斥选择，防止同时选中冲突规则。逐份打印用纸页图示帮助识别顺序；图示仍可配上更直接的结果预览。Office 截图将剪贴板和字体分组，字体、字号和加粗等状态可直接看到，减少用户在菜单间搜索和记忆的负担。</p></section><section aria-labelledby="software-2014-q9-title" class="book-problem" id="software-2014-q9"><h4 id="software-2014-q9-title">第 9 题　黑盒白盒及路径覆盖</h4><p>比较两类方法，在一段分支包含嵌套和顺序组合的程序上选择覆盖标准并指出局限。</p><p>黑盒从规格构造预期值，白盒按结构选取路径，各能发现对方遗漏的一部分缺陷。题设要求高度正确且含嵌套与顺序分支，若路径数有限可选路径覆盖，并说明不可行路径。存在循环或路径组合爆炸时补基路径、重要条件组合和黑盒断言，不能把高覆盖当成正确性的证明。</p></section>
+</section></details><details id="software-paper-2013" name="software-year-papers"><summary>2013 年 · A 卷与 B 卷</summary><details>
+<summary>2013 年 A、B 卷 · 职责、封装与继承</summary>
+<p>A 卷包括软件工程与过程模型、跨平台应用描述重构、电影租赁积分顺序图、继承设计等。电影积分规则是新片租期超过一天得 2 点，其余得 1 点。原 <code>Customer</code> 沿 Rental、Movie 读取内部细节。可让 Rental 提供 <code>points()</code>，由它同时掌握租期和电影引用，并由 Movie 暴露 <code>isNewRelease()</code> 等业务能力。新顺序图由 Customer → Rental → Movie，针对新片两天、新片一天和旧片两天分别校验结果。</p>
+<p>B 卷用角色借阅权限、销售对象协作和 Rectangle/Square 说明替换约束。父类若承诺修改宽不改变长，维持正方形不变量的子类就不能同时履行该承诺。应保持各自可用的几何类型，或使用不暴露独立宽高写入的公共契约。A 卷的 Stack extends Vector 类似，继承会暴露任意位置插入删除，组合容器可保持明确的栈接口。</p>
+</details><section id="se-audit-2013a">
+<h3>2013 A 卷 · 应用描述、租赁、栈与累进税</h3>
+<nav aria-label="2013 A 卷题号"><ul class="topic-links"><li><a href="#software-2013a-q1">第 1 题</a></li><li><a href="#software-2013a-q2">第 2 题</a></li><li><a href="#software-2013a-q3">第 3 题</a></li><li><a href="#software-2013a-q4">第 4 题</a></li><li><a href="#software-2013a-q5">第 5 题</a></li><li><a href="#software-2013a-q6">第 6 题</a></li><li><a href="#software-2013a-q7">第 7 题</a></li><li><a href="#software-2013a-q8">第 8 题</a></li><li><a href="#software-2013a-q9">第 9 题</a></li></ul></nav><section aria-labelledby="software-2013a-q1-title" class="book-problem" id="software-2013a-q1"><h4 id="software-2013a-q1-title">第 1 题　软件生命周期名词</h4><p>解释软件工程、软件演化开发生命周期模型和螺旋模型。</p><p>软件工程、演化生命周期、螺旋模型见 <a href="#foundation">模型对照</a>；螺旋题补上每轮风险识别与验证产出。</p></section><section aria-labelledby="software-2013a-q2-title" class="book-problem" id="software-2013a-q2"><h4 id="software-2013a-q2-title">第 2 题　跨平台应用介绍</h4><p>比较分别生成 iOS 和 Android 描述的重复代码。指出设计问题，并按不同的商店和展示格式重构。</p><p>跨商店应用介绍。iOS 和 Android 两个方法都列出应用名、新功能和评分，唯商店字样与平台呈现不同。先提取共享的遍历与评分组织，再用 <code>DescriptionFormatter</code> 接口传入平台格式；也可按给定骨架采用模板方法。选择标准是变化是否只在固定算法的几个步骤，或要运行时更换整套格式。</p></section><section aria-labelledby="software-2013a-q3-title" class="book-problem" id="software-2013a-q3"><h4 id="software-2013a-q3-title">第 3 题　电影租赁积分</h4><p>新发行电影借期超过一天得两分，其他得一分。读客户对象获取租期和电影价格类型的代码，画原顺序、改写并画修改后的协作。</p><p>电影积分。原顺序是客户对象读取 Rental、Movie、影片价格类型、租期，客户自行判断。修正后 <code>Customer→Rental.points()→Movie.isNewRelease()</code>。Rental 持有租期和电影引用，客户不再依赖内部价格编码。新片两天得 2 分，新片一天和旧片两天各得 1。</p></section><section aria-labelledby="software-2013a-q4-title" class="book-problem" id="software-2013a-q4"><h4 id="software-2013a-q4-title">第 4 题　栈和员工能否继承</h4><p>分别判断栈继承 Vector 与 Employee 继承 Person。说明何时违反公开契约，以及相应重构。</p><p>栈用 Vector 继承会公开任意插入、删除，破坏 LIFO 契约，改为组合 <code>Deque</code>。Employee→Person 只有当员工满足 Person 的全部公开契约时才合理；若员工只是会变化的角色，用 Person 与 Employment 的关联表达。</p></section><section aria-labelledby="software-2013a-q5-title" class="book-problem" id="software-2013a-q5"><h4 id="software-2013a-q5-title">第 5 题　日期校验的耦合</h4><p>比较传完整日期只检查月份，以及统一校验器通过类型标志分支，这两种方式产生什么耦合。</p><p>检查完整 date 却只用月份，是印记耦合，传 month 即可。后续把字符串、月份检查合并到 <code>valid(value, type)</code>，type 控制被调方法内部路径，属于控制耦合。用各自命名清楚的方法，或让调用端依赖独立验证器。</p></section><section aria-labelledby="software-2013a-q6-title" class="book-problem" id="software-2013a-q6"><h4 id="software-2013a-q6-title">第 6 题　ATM 需求逆向分析</h4><p>从常见 ATM 的存款、取款、查询和转账反推业务、用户和系统要求，再说明还需哪些非功能要求及接口。</p><p>ATM 逆向需求。业务目标是扩大自助服务时段、减少柜台排队；用户任务是取款、存款、查询、转账；系统级取款写成“金额通过校验且余额和钞箱均可满足时扣账、出钞并反馈”。另外列安全权限、响应时间、外部账务接口、硬件约束、对失败或超时的恢复。</p></section><section aria-labelledby="software-2013a-q7-title" class="book-problem" id="software-2013a-q7"><h4 id="software-2013a-q7-title">第 7 题　栈的黑盒测试</h4><p>覆盖压入、弹出、大小、空栈等功能。给出正常、边界与非法操作的预期，并说明测试思路。</p><p>栈的黑盒测试。初始 size=0 且 empty，压 a 后 size=1，压 b 后依次弹 b、a，再次为空。空栈 pop 的行为依契约断言，例如抛异常。再测重复元素、实例隔离和题目若规定的容量边界。断言先后顺序及状态，避免只检查“没有异常”。</p></section><section aria-labelledby="software-2013a-q8-title" class="book-problem" id="software-2013a-q8"><h4 id="software-2013a-q8-title">第 8 题　Eclipse 界面分析</h4><p>用至少三个可观察的操作或控件说明 Eclipse 的人机交互优点和对应原则。</p><p>Eclipse 人机交互。从可验证行为论证三点，例如菜单与快捷键的一致呈现、定位错误时的编辑器标记与问题列表反馈、重构预览或撤销保护。分别指出控件、给任务减少的认知负担，以及该机制的限制。</p></section><section aria-labelledby="software-2013a-q9-title" class="book-problem" id="software-2013a-q9"><h4 id="software-2013a-q9-title">第 9 题　累进税改写</h4><p>原过程以多次分支和跳转计算税额。前四档各宽 10000、税率依次为 10%、12%、15%、18%，剩余按 20%。改写并保持分档语义。</p><p>累进税代码重构。前四段各至多纳入 10,000，税率依次 10%、12%、15%、18%，剩余 20%。收入 30,000 的税为 1000+1200+1500=3700，40,000 为 5500，45,000 为 6500。用有序区间表累加，明确拒绝负收入和舍入规则即可去除 <code>goto</code>。</p><pre class="plain-code"><code>tax = 0
+remaining = income
+for rate in [0.10, 0.12, 0.15, 0.18]:
+    portion = min(remaining, 10000)
+    tax += portion * rate
+    remaining -= portion
+tax += remaining * 0.20</code></pre></section>
+</section><section id="se-audit-2013b">
+<h3>2013 B 卷 · 借阅规则、销售协作与有理数测试</h3>
+<nav aria-label="2013 B 卷题号"><ul class="topic-links"><li><a href="#software-2013b-q1">第 1 题</a></li><li><a href="#software-2013b-q2">第 2 题</a></li><li><a href="#software-2013b-q3">第 3 题</a></li><li><a href="#software-2013b-q4">第 4 题</a></li><li><a href="#software-2013b-q5">第 5 题</a></li><li><a href="#software-2013b-q6">第 6 题</a></li><li><a href="#software-2013b-q7">第 7 题</a></li><li><a href="#software-2013b-q8">第 8 题</a></li><li><a href="#software-2013b-q9">第 9 题</a></li></ul></nav><section aria-labelledby="software-2013b-q1-title" class="book-problem" id="software-2013b-q1"><h4 id="software-2013b-q1-title">第 1 题　验证、确认及模型</h4><p>解释软件工程、验证与确认、增量开发和迭代开发。</p><p>软件工程、验证与确认、增量与迭代。验证检查是否按规格建成，确认判断系统是否满足实际任务；增量是交付范围，迭代是反复细化。参见 <a href="#foundation">工程基础</a>。</p></section><section aria-labelledby="software-2013b-q2-title" class="book-problem" id="software-2013b-q2"><h4 id="software-2013b-q2-title">第 2 题　图书借阅者角色</h4><p>本科生、研究生、教师在借阅限量或可借书类上不同，教师遇到无库存可触发归还提醒。改进以角色常量切换的实现。</p><p>借阅角色。<code>Borrower</code> 保存已有借阅并发起借书，<code>BorrowPolicy</code> 提供限额与允许的书类。三种角色上限 5、10、20；本科生另受普通书限制。教师遇到无库存时发布归还提醒，由通知协作者处理。角色变化频繁时用可替换策略，稳定角色且需不同公开能力时再考虑继承。</p></section><section aria-labelledby="software-2013b-q3-title" class="book-problem" id="software-2013b-q3"><h4 id="software-2013b-q3-title">第 3 题　销售明细小计</h4><p>Sales 先查商品价格，再查销售项购买数量后计算小计。画原顺序，再按职责和内聚改进。</p><p>小计。原 <code>Sales</code> 分别问 Commodity 单价、SalesLineItem 数量后相乘。改为 <code>View→Sales→SalesLineItem.subtotal()</code>，由持有数量与成交价格的明细计算，或从商品取价且立刻记录成交价。例 3 件成交单价 8 元，小计 24；目录价格后来改成 9 元，已有销售小计仍为 24。</p></section><section aria-labelledby="software-2013b-q4-title" class="book-problem" id="software-2013b-q4"><h4 id="software-2013b-q4-title">第 4 题　矩形与正方形</h4><p>在已有独立长宽 setter 的 Rectangle 契约下判断 Square 能否直接继承，必要时构造调用反例。</p><p>可变矩形的两个尺寸能独立更改。正方形若重写一个 setter 同时改另一维，调用方可用 <code>setWidth(3)</code> 后读 height 构造反例。以两个独立类实现只读面积接口可保留共同能力，避开不兼容的变更契约。</p></section><section aria-labelledby="software-2013b-q5-title" class="book-problem" id="software-2013b-q5"><h4 id="software-2013b-q5-title">第 5 题　前 50 名平均绩点</h4><p>分析方法直接接收 ArrayList 并排序后取前 50 项的耦合，给出接口、排序与人数规则的改法。</p><p>前 50 名平均分。卷上有“内容耦合”的标注。应区分被调方法直接依赖具体 ArrayList 和调用公开 API 两种情况，后者本身不足以证明篡改内部实现。面向 <code>Collection&lt;Student&gt;</code> 或由上层投影出分数，复制后排序，使用浮点累计。少于 50 人的策略须声明为报错或按实际有效人数，空集合不可直接除。</p></section><section aria-labelledby="software-2013b-q6-title" class="book-problem" id="software-2013b-q6"><h4 id="software-2013b-q6-title">第 6 题　ATM 用例与系统顺序</h4><p>画 ATM 用例图，选一个用例画系统顺序图，注意题目要求的是黑盒交互。</p><p>ATM 用例图的参与者可含持卡人和外部账务系统。取款系统顺序图以 ATM 系统为一条黑盒生命线，输入认证信息、选择取款金额，系统返回成功与收据或余额不足。题目要求系统顺序图时不展开实现类。</p></section><section aria-labelledby="software-2013b-q7-title" class="book-problem" id="software-2013b-q7"><h4 id="software-2013b-q7-title">第 7 题　有理数的黑盒测试</h4><p>为加法和除法设计输入输出，涵盖约分、负号、零和不可除的输入。</p><p>有理数等价类。<code>1/2 + 1/3 = 5/6</code>、<code>1/4 + (−1/4) = 0/1</code>、<code>2/3 ÷ (−4/5) = −5/6</code>，除以 0 的有理数应按契约拒绝。分别测约分、负号位置、零以及运算是否改变原值，不能从内部实现倒推所有预期。</p></section><section aria-labelledby="software-2013b-q8-title" class="book-problem" id="software-2013b-q8"><h4 id="software-2013b-q8-title">第 8 题　浏览器的易用性</h4><p>以一款常用浏览器为例举三个实际操作，说明所体现的设计原则。</p><p>浏览器人机交互。地址栏显示输入与加载状态体现反馈，前进后退和恢复关闭标签体现可恢复性，共同位置的导航控件体现一致性。答题应选自己确实能描述的一款浏览器，并给出具体操作。</p></section><section aria-labelledby="software-2013b-q9-title" class="book-problem" id="software-2013b-q9"><h4 id="software-2013b-q9-title">第 9 题　月份天数的表驱动</h4><p>不考虑闰年，重写月份判断长链，并说明如何处理 0、13 等无效月份。</p><p>非闰年月天数可用 <code>[31,28,31,30,31,30,31,31,30,31,30,31]</code>，校验 1≤month≤12 后取下标 <code>month−1</code>。覆盖 1、2、4、12 以及非法 0、13。有了闰年要求才能引入年份与世纪规则。</p></section>
+</section></details><details id="software-paper-2012" name="software-year-papers"><summary>2012 年 · 超市销售</summary><details>
+<summary>2012 年卷 · 超市销售、分层与防御式编程</summary>
+<p>试卷的两份 Word 文件内容相同。销售用例从扫描商品到结算、找零和打印收据。分析类图提取 Sale、SalesLineItem、Product 与 Payment，Sale 持有多条明细，明细关联商品并记录数量和成交价格，完成销售后关联付款。详细设计题另约束集中式控制、单模块和文件存储，应按题意画控制对象协调视图和文件持久化。</p>
+<p>另一题用分层原型考查信息隐藏。View 隐藏按钮和结果展示，Logic 隐藏求和规则，Data 隐藏文件读取。当接口名称暴露文件实现时改为存储无关的业务操作。再以 <code>SalesRepository</code> 接口注入文件或数据库实现，说明依赖倒置。题中写文件实例唯一的意图可用单例表达，同一个对象中的线程并发仍需独立保护。</p>
+<p>防御式题要求两个整数分别在 [−1, 22767] 和 [−100, 12767]。拒绝越界输入，合法区间作加法。可用 (−1, −100) → −101 和 (22767, 12767) → 35534 检查边界，用 (−2, 0)、(22768, 0)、(0, −101)、(0, 12768) 分别检查四类非法输入。期望值应独立于被测方法推导。</p>
+</details><section id="se-audit-2012">
+<h3>2012.doc、2012 (1).doc · 同一份试卷</h3>
+<nav aria-label="2012 年题号"><ul class="topic-links"><li><a href="#software-2012-q1">第 1 题</a></li><li><a href="#software-2012-q2">第 2 题</a></li><li><a href="#software-2012-q3">第 3 题</a></li><li><a href="#software-2012-q4">第 4 题</a></li><li><a href="#software-2012-q5">第 5 题</a></li><li><a href="#software-2012-q6">第 6 题</a></li><li><a href="#software-2012-q7">第 7 题</a></li><li><a href="#software-2012-q8">第 8 题</a></li><li><a href="#software-2012-q9">第 9 题</a></li></ul></nav><section aria-labelledby="software-2012-q1-title" class="book-problem" id="software-2012-q1"><h4 id="software-2012-q1-title">第 1 题　名词解释</h4><p>解释软件工程、可用性与功能内聚，说明各术语在什么层面使用。</p><p>软件工程、可用性、功能内聚分别回答方法、使用质量、模块职责。可用性以指定用户和任务下的效果、效率、满意度衡量。功能内聚例子是一个方法只做“计算一笔销售总额”，调用它的地方可以不同。参见 <a href="#foundation">软件工程基础</a>、<a href="#construction">人机交互</a>、<a href="#design">内聚</a>。</p></section><section aria-labelledby="software-2012-q2-title" class="book-problem" id="software-2012-q2"><h4 id="software-2012-q2-title">第 2 题　增量与演化</h4><p>比较增量交付过程模型与演化开发过程模型，给出相同点、差异和适用条件。</p><p>增量交付按功能子集交付可用增量，演化开发允许根据试用结果重定目标和范围。两者都可迭代，比较早期需求稳定假设和后续反馈用途。参见 <a href="#foundation">过程模型</a>。</p></section><section aria-labelledby="software-2012-q3-title" class="book-problem" id="software-2012-q3"><h4 id="software-2012-q3-title">第 3 题　超市销售分析类图</h4><p>从处理销售用例抽取候选类。商品可逐项录入，收银员可中止交易，结算后保存付款与收据。画分析类图并交代建模过程。</p><p>处理销售。选取 <code>Sale</code>、<code>SalesLineItem</code>、<code>Product</code>、<code>Payment</code>、<code>Receipt</code>。Sale 持有多条明细，每条关联一个商品，记录数量与成交单价。售出前可有零笔付款，完成后记录付款并打印。对同类多件按数量追加，取消时保留“已取消”或不产生完成销售记录，须在规格中选定。</p></section><section aria-labelledby="software-2012-q4-title" class="book-problem" id="software-2012-q4"><h4 id="software-2012-q4-title">第 4 题　集中式销售对象协作</h4><p>在单一模块、用文件存储销售数据、采用集中控制的约束下，给出详细设计类图或顺序图。</p><p>限定同一模块、文件存储、集中控制时，<code>SalesView</code> 发送扫码、结束录入、收款事件给 <code>SalesController</code>，Controller 调用 <code>ProductLookup</code>、Sale、<code>SalesFileStore</code> 和打印接口。集中在控制点编排，不要求把界面、业务对象和文件格式塞进同一类。先画输入输出，再放置职责，最终画 <code>loop</code> 扫码和 <code>alt</code> 取消、支付完成两条路径。</p></section><section aria-labelledby="software-2012-q5-title" class="book-problem" id="software-2012-q5"><h4 id="software-2012-q5-title">第 5 题　销售额统计的信息隐藏</h4><p>界面用按钮取前一万笔销售总额，逻辑层循环读取数据层。说明三层各自应隐藏的细节，以及数据层接口泄露了什么。</p><p>View 隐藏控件表示，Logic 隐藏求和规则，Data 隐藏 <code>Sales.txt</code>、记录格式、读取方式。数据接口命名中泄露 <code>FromFile</code> 会使上层依赖表示，改为 <code>totalForSale(id)</code>。</p></section><section aria-labelledby="software-2012-q6-title" class="book-problem" id="software-2012-q6"><h4 id="software-2012-q6-title">第 6 题　从文件存储迁移到数据库</h4><p>解释逻辑层直接依赖文件实现时违反的设计原则，写出能更换数据来源的接口关系。</p><p>业务依赖 <code>SalesRepository</code> 抽象，文本和数据库分别实现，交给组装处注入。增加 SQL 实现后，用同一仓储契约测试校验缺失记录、金额范围及错误语义。</p></section><section aria-labelledby="software-2012-q7-title" class="book-problem" id="software-2012-q7"><h4 id="software-2012-q7-title">第 7 题　单例的数据访问对象</h4><p>题设希望数据访问对象只有一个实例，说明可用模式并给出实例创建与访问方式。</p><p>单例可用私有构造配合 <code>private static final</code> 实例，静态方法返回它；枚举常量也能表达同一类加载器中的唯一实例。进程内对象唯一仍需保证并发文件操作安全。同一资源若可被多个进程访问，不能依赖 JVM 单例。</p></section><section aria-labelledby="software-2012-q8-title" class="book-problem" id="software-2012-q8"><h4 id="software-2012-q8-title">第 8 题　防御式加法与驱动测试</h4><p>给定 a∈[−1,22767]、b∈[−100,12767]，写输入检查和主程序测试，区分有效和刚越界的输入。</p><p>防御式 <code>add(a,b)</code> 拒绝越界后才返回和。有效范围是 <code>a∈[−1,22767]</code>、<code>b∈[−100,12767]</code>。测试最小和 −101、最大和 35534，以及四个刚越界值。旧卷题要求写 main，可在 main 中用失败时抛错的断言，不依赖默认可能关闭的 Java <code>assert</code>。</p></section><section aria-labelledby="software-2012-q9-title" class="book-problem" id="software-2012-q9"><h4 id="software-2012-q9-title">第 9 题　开发团队管理</h4><p>结合一次课程实验，说明如何组织人员、分配职责、检查进度和处理质量问题。</p><p>管理团队用一次实验说明分工、交付、集成和复盘。例如界面、业务、持久化各负责一个接口及测试，接口先行约定，在同一集成分支复核收据和撤销场景，记录缺陷责任人、优先级、回归结果与下一轮改进。</p></section>
+</section></details><details id="software-paper-collection" name="software-year-papers"><summary>历年汇编</summary><details>
+<summary>汇编题源：2015、2017–2019 年题型</summary>
+<p>《NJU 软工真题期末解析》还汇集了 2015 年自驾游建模和多种比较策略、2017 年图书管理需求分层和个人所得税代码职责、2018 年单元与集成测试及体系结构视图、2019 年生命周期与可用性、质量保障和迪米特法则。按汇编记载复习，整卷文字和截图以原题材料为准。</p>
+<p>可把这些题型归为四组练习：分层判断要说明目标与可验收行为，架构题要兼顾关注点与连接件，重构题用一个变化检验职责，测试题给出测试层次、输入与可核对的断言。</p>
+</details><details id="se-audit-collection">
+<summary>NJU-软工-真题-期末解析.pdf · 综合题源</summary>
+<p>汇编重收若干同年题，避免把汇编重合内容计为独立试卷。正文中的 <a href="#se-audit-2013a">租赁积分</a>、<a href="#se-audit-2014">图书馆与推荐</a>、<a href="#se-audit-2016">支付与积分</a>用核对过的题干。汇编另列路单建模、自驾游路线、ATM、所得税、房屋评估和选课等题型。无完整独立试卷时按汇编题源答复。</p>
+<p>补读对象设计问题。路单中“创建”是行为，路单、承运人、车辆、站点、路单明细才是候选对象。先区分谁受到业务约束，再通过路单与明细的生命周期判断组合。路线设计可令 Route 持有有序 RouteStop，RouteStop 关联一个景点或停靠点；按总路程和按时间排序的比较策略分离。汇编中的 Deposit 契约题可以按“金额为正、变更只影响目标余额、非法值或失败不改变状态”写前置、后置与异常测试。</p>
+</details></details></section></section><details id="software-audit">
+<summary>资料索引</summary>
+<nav aria-label="补遗目录"><ul class="topic-links">
+<li><a href="#se-audit-exam-sources">试卷与解析</a></li>
+<li><a href="#se-audit-lecture-sources">课件与项目资料</a></li>
+<li><a href="#se-audit-requirements">需求课件补例</a></li>
+<li><a href="#se-audit-architecture">体系结构与详细设计补例</a></li>
+<li><a href="#se-audit-construction">工程基础、Web 与测试补例</a></li>
+<li><a href="#se-audit-annotation">课程项目补例</a></li>
+<li><a href="#se-chapter-team">团队与配置</a></li><li><a href="#se-chapter-web">Web 实作</a></li><li><a href="#se-chapter-testing">回归与验收</a></li></ul></nav>
+<section id="se-audit-lecture-sources">
+<h3>课件与项目资料</h3>
+<div aria-label="17 份课件与实践资料的阅读定位" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th scope="col">来源</th><th scope="col">独有内容与讲义位置</th></tr></thead>
+<tbody>
+<tr><th scope="row">软工2课程简介 PPTX</th><td>课程阶段串联需求、分析、设计、实现，项目中的需求变更和工件追踪见 <a href="#se-audit-annotation">标注项目验收链</a>。</td></tr>
+<tr><th scope="row">01 软件工程基础</th><td>团队结构、质量活动、配置项和基线，见 <a href="#se-audit-construction">团队与配置审计</a>。</td></tr>
+<tr><th scope="row">02 需求基础</th><td>需求完备性、原始陈述改写、质量需求度量，见 <a href="#requirements">需求层次</a> 与 <a href="#se-audit-requirements">陈述质量</a>。</td></tr>
+<tr><th scope="row">第 9 章 基于用例场景模型开发用户需求</th><td>场景是一次具体执行，用例概括共同目标与分支；主成功场景与异常归属见 <a href="#se-audit-requirements">借阅场景</a>。</td></tr>
+<tr><th scope="row">第 10 章 需求获取方法</th><td>开放式、封闭式、探究式提问，原型、观察和问卷的证据边界，见 <a href="#se-audit-requirements">访谈与验证</a>。</td></tr>
+<tr><th scope="row">第 11 章 面向对象分析</th><td>对象、行为与状态的一致性，区分活动、顺序和状态图，见 <a href="#se-audit-requirements">分析模型</a>。</td></tr>
+<tr><th scope="row">第 12 章 结构化分析</th><td>DFD 分层平衡、数据字典、加工规约，见 <a href="#se-audit-requirements">补货 DFD</a>。</td></tr>
+<tr><th scope="row">第 14 章 后期阶段的需求文档</th><td>用例文档、软件及系统规格的分工，需求评审和追踪见 <a href="#se-audit-requirements">需求规格</a>。</td></tr>
+<tr><th scope="row">体系结构交互课件 ZIP</th><td>三讲的边界/连接件、风格/KWIC/AI、运行与验证分别见 <a href="#se-audit-architecture">体系结构实作</a>。包内导航、图和原制作源码为载体，功能推导在正文。</td></tr>
+<tr><th scope="row">详细设计交互课件 ZIP</th><td>三讲的对象协作、模块化、可演化设计，另含 09 详细设计、10 模块化与信息隐藏、11 面向对象的模块化、12 面向对象的信息隐藏四份 PDF 和退款 Java 示例，见 <a href="#se-audit-detail-design">详细设计实作</a>。</td></tr>
+<tr><th scope="row">17 设计模式</th><td>策略、抽象工厂、单例、迭代器，以及实现修改、扩展、动态配置，见 <a href="#design">模式和变化点</a>、<a href="#se-audit-detail-design">可替换性与迭代器</a>。</td></tr>
+<tr><th scope="row">18 代码设计</th><td>复杂判断、数值与单位、契约、异常和防御，见 <a href="#construction">代码设计</a> 和 <a href="#se-audit-2013a">累进税改写</a>。</td></tr>
+<tr><th scope="row">19 软件测试</th><td>层级、黑白盒、状态转换，以及测试活动、度量和验收证据，见 <a href="#testing">覆盖与决策表</a> 和 <a href="#se-audit-construction">回归与验收判据</a>。</td></tr>
+<tr><th scope="row">00-04 前端开发基础</th><td>从 HTML/CSS/DOM 到事件和 Vue 状态，见 <a href="#web">端到端请求</a> 与 <a href="#se-audit-construction">异步界面状态</a>。</td></tr>
+<tr><th scope="row">00-05 Java Web 后端开发</th><td>Servlet 与 Spring Boot、参数与错误契约、MyBatis/JPA，见 <a href="#architecture">分层接口</a> 与 <a href="#se-audit-construction">持久化与边界</a>。</td></tr>
+<tr><th scope="row">裁判文书论证标注与图示指南 PDF</th><td>文书来源、标注跨度、标签和节点关系，见 <a href="#se-audit-annotation">标注模型</a>。</td></tr>
+<tr><th scope="row">裁判文书论证标注与图示指南修订版 DOCX</th><td>修订文档的认定与版本流转，见 <a href="#se-audit-annotation">规则升版演练</a>。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</details></section><section aria-label="按题型" data-review-label="按题型" data-review-mode="software-topics" id="software-topics"><h2>按题型练习</h2><section id="software-topic-1"><h3>基础</h3><article aria-labelledby="topic-software-2025-q1-title" class="book-problem" data-topic-problem="software-2025-q1" id="topic-software-2025-q1"><h3 id="topic-software-2025-q1-title">2025 年回忆 · 题点 1　软件工程、再工程与开发模型</h3><p>回忆先考软件工程、再工程，并要求比较增量迭代和演化开发。</p><p>软件工程把可量化的工程方法用于开发、运行和维护。再工程以已有系统为对象，分析后改造，例如先恢复原排课规则、再迁移持久化。增量迭代对已知范围分批交付，演化开发允许使用反馈改变下一轮任务和范围。写差别时以“首次交付什么、反馈改变什么”作答。 <a href="#foundation">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q1-title" class="book-problem" data-topic-problem="software-2022-q1" id="topic-software-2022-q1"><h3 id="topic-software-2022-q1-title">2022 年 · 第 1 题　工程基础三问</h3><p>解释软件工程、配置管理的变更控制、迭代增量和演化模型差异。</p><p>软件工程、配置项的基线和变更控制、增量迭代与演化见 <a href="#foundation">软件工程基础</a>。</p></article><article aria-labelledby="topic-software-2020-q1-title" class="book-problem" data-topic-problem="software-2020-q1" id="topic-software-2020-q1"><h3 id="topic-software-2020-q1-title">2020 年 · 第 1 题　软件工程、CI 与生命周期</h3><p>解释软件工程、持续集成的价值与工具链、软件生命周期的含义。</p><p>软件工程和生命周期见 <a href="#foundation">概念与过程</a>。持续集成的工具链可写版本控制触发构建、单测与报告，及时发现接口合并问题。</p></article><article aria-labelledby="topic-software-2016-q1-title" class="book-problem" data-topic-problem="software-2016-q1" id="topic-software-2016-q1"><h3 id="topic-software-2016-q1-title">2016 年回忆 · 第 1 题　软件工程、演化与正逆向</h3><p>解释回忆中三个术语，说明它们在项目中处于什么位置。</p><p>软件工程、演化、逆向和正向，见 <a href="#foundation">名词与过程模型</a>。演化适合核心目标明确但细节变化大的项目，过度依据反馈随改会形成构建—修复循环。</p></article><article aria-labelledby="topic-software-2014-q1-title" class="book-problem" data-topic-problem="software-2014-q1" id="topic-software-2014-q1"><h3 id="topic-software-2014-q1-title">2014 年 · 第 1 题　软件工程与软件设计</h3><p>分别解释两个术语，指出设计在生命周期中解决的主要问题。</p><p>软件工程和软件设计的名词解释。前者处理软件生命周期并研究工程方法；后者将分析结果细化为可构建的架构和部件、接口、数据与协作决定。</p></article><article aria-labelledby="topic-software-2014-q2-title" class="book-problem" data-topic-problem="software-2014-q2" id="topic-software-2014-q2"><h3 id="topic-software-2014-q2-title">2014 年 · 第 2 题　螺旋模型</h3><p>画图说明按风险推进的各阶段，比较优点、成本和适合的项目。</p><p>螺旋模型给出围绕风险推进的迭代图，每圈包含确定目标、评估风险、开发确认和筹划下一轮。用外部账户服务原型在早期消减接入风险，再推进高成本建设。参见 <a href="#foundation">模型表</a>。</p></article><article aria-labelledby="topic-software-2013b-q1-title" class="book-problem" data-topic-problem="software-2013b-q1" id="topic-software-2013b-q1"><h3 id="topic-software-2013b-q1-title">2013 B 卷 · 第 1 题　验证、确认及模型</h3><p>解释软件工程、验证与确认、增量开发和迭代开发。</p><p>软件工程、验证与确认、增量与迭代。验证检查是否按规格建成，确认判断系统是否满足实际任务；增量是交付范围，迭代是反复细化。参见 <a href="#foundation">工程基础</a>。</p></article><article aria-labelledby="topic-software-2013a-q1-title" class="book-problem" data-topic-problem="software-2013a-q1" id="topic-software-2013a-q1"><h3 id="topic-software-2013a-q1-title">2013 A 卷 · 第 1 题　软件生命周期名词</h3><p>解释软件工程、软件演化开发生命周期模型和螺旋模型。</p><p>软件工程、演化生命周期、螺旋模型见 <a href="#foundation">模型对照</a>；螺旋题补上每轮风险识别与验证产出。</p></article><article aria-labelledby="topic-software-2012-q1-title" class="book-problem" data-topic-problem="software-2012-q1" id="topic-software-2012-q1"><h3 id="topic-software-2012-q1-title">2012 年 · 第 1 题　名词解释</h3><p>解释软件工程、可用性与功能内聚，说明各术语在什么层面使用。</p><p>软件工程、可用性、功能内聚分别回答方法、使用质量、模块职责。可用性以指定用户和任务下的效果、效率、满意度衡量。功能内聚例子是一个方法只做“计算一笔销售总额”，调用它的地方可以不同。参见 <a href="#foundation">软件工程基础</a>、<a href="#construction">人机交互</a>、<a href="#design">内聚</a>。</p></article><article aria-labelledby="topic-software-2012-q2-title" class="book-problem" data-topic-problem="software-2012-q2" id="topic-software-2012-q2"><h3 id="topic-software-2012-q2-title">2012 年 · 第 2 题　增量与演化</h3><p>比较增量交付过程模型与演化开发过程模型，给出相同点、差异和适用条件。</p><p>增量交付按功能子集交付可用增量，演化开发允许根据试用结果重定目标和范围。两者都可迭代，比较早期需求稳定假设和后续反馈用途。参见 <a href="#foundation">过程模型</a>。</p></article><article aria-labelledby="topic-software-2012-q9-title" class="book-problem" data-topic-problem="software-2012-q9" id="topic-software-2012-q9"><h3 id="topic-software-2012-q9-title">2012 年 · 第 9 题　开发团队管理</h3><p>结合一次课程实验，说明如何组织人员、分配职责、检查进度和处理质量问题。</p><p>管理团队用一次实验说明分工、交付、集成和复盘。例如界面、业务、持久化各负责一个接口及测试，接口先行约定，在同一集成分支复核收据和撤销场景，记录缺陷责任人、优先级、回归结果与下一轮改进。</p></article></section><section id="software-topic-2"><h3>需求</h3><article aria-labelledby="topic-software-2025-q2-title" class="book-problem" data-topic-problem="software-2025-q2" id="topic-software-2025-q2"><h3 id="topic-software-2025-q2-title">2025 年回忆 · 题点 2　需求层次、类型和推导</h3><p>回忆要求判断给定需求的层次与类型，并解释怎样从用户要求推出系统需求。</p><p>先把“减少人工调课”识别为业务目标，“教务员提交排课”识别为用户任务，再将“发现同教室同时段时拒绝”写为一个可验证行为。功能、数据和性能是另一分类轴，系统级条目可以属于其中任一类。系统需求要包括具体触发、行为、失败反馈和可检查的结果。 <a href="#se-flow-requirement">对应讲解</a></p></article><article aria-labelledby="topic-software-2025-q3-title" class="book-problem" data-topic-problem="software-2025-q3" id="topic-software-2025-q3"><h3 id="topic-software-2025-q3-title">2025 年回忆 · 题点 3　概念类图和系统顺序图</h3><p>回忆要求由排课情境画概念类图及顺序图。</p><p>抽取教学班、教师、教室、时段、排课记录和学生。每条记录各关联一个班、教师、教室和时段，学生通过选课与教学班多对多。先按黑盒画教务员发出排课请求、系统返回成功或冲突，再判断题目是否要求展开内部对象。资产占用规则是带时段的约束，不能用教室到排课记录的全局一对一代替。 <a href="#se-flow-model">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q2-title" class="book-problem" data-topic-problem="software-2022-q2" id="topic-software-2022-q2"><h3 id="topic-software-2022-q2-title">2022 年 · 第 2 题　校园卡充值需求</h3><p>写充值和其他目标用例，列业务、用户和系统级需求，判断外部 API 的类型。</p><p>充值业务目标是减少柜台办理。用户任务是查询余额和完成充值，系统级行为为校验支付信息、收到确认后更新余额并生成记录。管理系统调用的 API 属于对外接口，与外部设备、支付或身份认证的接口同类。</p></article><article aria-labelledby="topic-software-2022-q3-title" class="book-problem" data-topic-problem="software-2022-q3" id="topic-software-2022-q3"><h3 id="topic-software-2022-q3-title">2022 年 · 第 3 题　校园卡概念模型</h3><p>从师生、充值、银行卡绑定、查询余额等描述提取候选类、关系和属性，画概念类图。</p><p>概念模型以 User、Card、BankCard、RechargeRecord 为主。校园卡关联用户，充值记录关联卡与支付结果，银行卡绑定关系与用户账号相关。</p></article><article aria-labelledby="topic-software-2020-q2-title" class="book-problem" data-topic-problem="software-2020-q2" id="topic-software-2020-q2"><h3 id="topic-software-2020-q2-title">2020 年 · 第 2 题　采购补货用例与需求分类</h3><p>从手工询价和自动排程两条路径分离参与者目标。判断非数字时提示和金额只允许数字分别属于什么需求。</p><p>手工建询价单的参与者是采购人员，设置规则的是仓库经理，运行排程的是库管员。手工输入失败提示属于系统行为而为功能需求，金额字段字符限制是数据约束。</p></article><article aria-labelledby="topic-software-2020-q3-title" class="book-problem" data-topic-problem="software-2020-q3" id="topic-software-2020-q3"><h3 id="topic-software-2020-q3-title">2020 年 · 第 3 题　采购排程的概念类图</h3><p>抽取排程、库存、再订货规则、订单和询价单等，给属性和主要关系。</p><p>从排程上下文识别规则、商品、库存、销售订单、采购询价单和询价明细。排程使用规则和数据，询价单持有明细，每个明细关联商品，不把排程步骤当成表字段。</p></article><article aria-labelledby="topic-software-2016-q2-title" class="book-problem" data-topic-problem="software-2016-q2" id="topic-software-2016-q2"><h3 id="topic-software-2016-q2-title">2016 年回忆 · 第 2 题　消费者扫码支付用例</h3><p>从扫码、被扫码与抵扣条件出发，区分系统边界、外部角色、用例关系与异常。</p><p>支付用例图区分参与者、用例、关系、边界。消费者扫描商家码，或商家扫描消费者付款码。若抵扣依支付场景触发，可画条件扩展和相应情景。</p></article><article aria-labelledby="topic-software-2016-q3-title" class="book-problem" data-topic-problem="software-2016-q3" id="topic-software-2016-q3"><h3 id="topic-software-2016-q3-title">2016 年回忆 · 第 3 题　支付的概念模型</h3><p>识别消费者、商家、支付凭证、付款方式和积分等概念，判断关联及泛化。</p><p>概念类识别付款码、消费者、商家、积分与付款方式。花呗、余额、银行卡等是不同支付实现，只有当领域本身需要区分类型并有共同契约，才在概念层画泛化。</p></article><article aria-labelledby="topic-software-2014-q4-title" class="book-problem" data-topic-problem="software-2014-q4" id="topic-software-2014-q4"><h3 id="topic-software-2014-q4-title">2014 年 · 第 4 题　大学图书馆用例模型</h3><p>借阅者可以检索可借副本、预约、借阅；管理员办理归还并登记新书。结合题面角色、业务和外部大学数据库，说明怎样建立用例模型。</p><p>大学图书馆用例。先圈系统边界，再从借书人得到检索、查看可借副本、预约，从管理员得到办理借还和登记新到图书，从管理者得到目录报表、查看过期，从外部大学库得到借书人信息交换。教职工、研究生、本科生是参与者泛化，预约在无法获得副本时发生。题中的联系方式和优先权是数据，参与者操作目标才形成用例。</p></article><article aria-labelledby="topic-software-2013b-q6-title" class="book-problem" data-topic-problem="software-2013b-q6" id="topic-software-2013b-q6"><h3 id="topic-software-2013b-q6-title">2013 B 卷 · 第 6 题　ATM 用例与系统顺序</h3><p>画 ATM 用例图，选一个用例画系统顺序图，注意题目要求的是黑盒交互。</p><p>ATM 用例图的参与者可含持卡人和外部账务系统。取款系统顺序图以 ATM 系统为一条黑盒生命线，输入认证信息、选择取款金额，系统返回成功与收据或余额不足。题目要求系统顺序图时不展开实现类。</p></article><article aria-labelledby="topic-software-2013a-q6-title" class="book-problem" data-topic-problem="software-2013a-q6" id="topic-software-2013a-q6"><h3 id="topic-software-2013a-q6-title">2013 A 卷 · 第 6 题　ATM 需求逆向分析</h3><p>从常见 ATM 的存款、取款、查询和转账反推业务、用户和系统要求，再说明还需哪些非功能要求及接口。</p><p>ATM 逆向需求。业务目标是扩大自助服务时段、减少柜台排队；用户任务是取款、存款、查询、转账；系统级取款写成“金额通过校验且余额和钞箱均可满足时扣账、出钞并反馈”。另外列安全权限、响应时间、外部账务接口、硬件约束、对失败或超时的恢复。</p></article><article aria-labelledby="topic-software-2012-q3-title" class="book-problem" data-topic-problem="software-2012-q3" id="topic-software-2012-q3"><h3 id="topic-software-2012-q3-title">2012 年 · 第 3 题　超市销售分析类图</h3><p>从处理销售用例抽取候选类。商品可逐项录入，收银员可中止交易，结算后保存付款与收据。画分析类图并交代建模过程。</p><p>处理销售。选取 <code>Sale</code>、<code>SalesLineItem</code>、<code>Product</code>、<code>Payment</code>、<code>Receipt</code>。Sale 持有多条明细，每条关联一个商品，记录数量与成交单价。售出前可有零笔付款，完成后记录付款并打印。对同类多件按数量追加，取消时保留“已取消”或不产生完成销售记录，须在规格中选定。</p></article></section><section id="software-topic-3"><h3>架构</h3><article aria-labelledby="topic-software-2025-q4-title" class="book-problem" data-topic-problem="software-2025-q4" id="topic-software-2025-q4"><h3 id="topic-software-2025-q4-title">2025 年回忆 · 题点 4　Spring Boot 三层和接口</h3><p>回忆要求说明 Controller、Service、Repository，给出接口与依赖注入。</p><p>Controller 接收并校验格式，Service 执行业务规则和事务，Repository 暴露查询与保存契约。先列清 Service 所需的输入和输出，再在 Controller 构造函数接收 Service 接口，避免在业务代码中自行创建实现对象。 <a href="#se-flow-layers">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q4-title" class="book-problem" data-topic-problem="software-2022-q4" id="topic-software-2022-q4"><h3 id="topic-software-2022-q4-title">2022 年 · 第 4 题　充值应用物理包图</h3><p>给客户端、展示、逻辑、数据的部署与依赖关系；写充值和查询记录的层间接口。</p><p>浏览器与 HTTP API 分布见 <a href="#architecture">部署和分层</a>。充值服务可定义 <code>recharge(cardId,paymentInfo)</code> 与 <code>listRecharges(cardId)</code>，数据层提供按卡号查找、写流水和更新余额的操作。</p></article><article aria-labelledby="topic-software-2020-q4-title" class="book-problem" data-topic-problem="software-2020-q4" id="topic-software-2020-q4"><h3 id="topic-software-2020-q4-title">2020 年 · 第 4 题　进销存物理包与接口</h3><p>给出浏览器、服务器、HTTP 和 REST 边界，写运行排程用例的两条层间接口及所属包。</p><p>客户端部署展示层，服务器部署 REST、逻辑和数据。展示到逻辑是 <code>runReplenishment()</code>，逻辑到数据调用库存、规则、未满足销售需求查询和询价单保存接口。标出采购、销售和仓库包的依赖。</p></article><article aria-labelledby="topic-software-2016-q4-title" class="book-problem" data-topic-problem="software-2016-q4" id="topic-software-2016-q4"><h3 id="topic-software-2016-q4-title">2016 年回忆 · 第 4 题　支付系统的部署和接口</h3><p>画物理包图，写展示到逻辑、逻辑到数据的服务接口与通信边界。</p><p>客户端展示和服务逻辑跨 HTTP，数据层封装账户和更新。给接口时说明数据和返回语义，例如 <code>PaymentResult pay(PaymentRequest)</code> 与 <code>PaymentRecord save(Payment)</code>。</p></article></section><section id="software-topic-4"><h3>详细设计</h3><article aria-labelledby="topic-software-2025-q5-title" class="book-problem" data-topic-problem="software-2025-q5" id="topic-software-2025-q5"><h3 id="topic-software-2025-q5-title">2025 年回忆 · 题点 5　详细顺序图与三种控制形式</h3><p>回忆要求画三层详细顺序图，并比较集中、分散和委托。</p><p>先定用例控制者为 Service，Controller 发送创建请求，Service 查同一时段的记录并调用各规则。若有冲突走拒绝分支，检查通过才保存。集中式让一个对象完成判断，分散式靠多个对象下游互相推进，委托式保留单一协调者并把各项规则交给掌握该信息的对象。 <a href="#se-flow-collaboration">对应讲解</a></p></article><article aria-labelledby="topic-software-2025-q6-title" class="book-problem" data-topic-problem="software-2025-q6" id="topic-software-2025-q6"><h3 id="topic-software-2025-q6-title">2025 年回忆 · 题点 6　代码评价中的耦合与内聚</h3><p>回忆考比较代码与说明耦合、内聚。未保存原代码。</p><p>给出一个可能变化来验证判断。例如“新增设备冲突”原来要改 HTTP 视图、查询和业务条件三处，拆为规则后，预期只新增设备规则和其必要的数据协作。说明字段或调用链怎样暴露表示，不以代码行数判断耦合。 <a href="#se-flow-change">对应讲解</a></p></article><article aria-labelledby="topic-software-2025-q7-title" class="book-problem" data-topic-problem="software-2025-q7" id="topic-software-2025-q7"><h3 id="topic-software-2025-q7-title">2025 年回忆 · 题点 7　三种冲突采用策略</h3><p>回忆考设计教师、教室、学生冲突的规则与 Context。</p><p>从共有输入“申请、同一时段已有安排”设计冲突策略接口。教师和教室分别比较编号，学生比较集合交集。若题目要列明所有冲突，Context 汇总全部结果，不能在第一项为真时即返回。Service 决定是否保存。 <a href="#design">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q5-title" class="book-problem" data-topic-problem="software-2022-q5" id="topic-software-2022-q5"><h3 id="topic-software-2022-q5-title">2022 年 · 第 5 题　优惠券与支付详细设计</h3><p>建模用户、卡、优惠、支付和流水，支持新增折扣方式并给出充值顺序图。</p><p>优惠券与支付方式是两个变化维度。<code>DiscountRule</code> 支持固定面额、比例折扣；<code>PaymentChannel</code> 处理不同通道。顺序为计算折扣、发起支付、确认结果、据事务或补偿策略写记录和余额。</p></article><article aria-labelledby="topic-software-2022-q6-title" class="book-problem" data-topic-problem="software-2022-q6" id="topic-software-2022-q6"><h3 id="topic-software-2022-q6-title">2022 年 · 第 6 题　用户包与优惠券包</h3><p>识别两个包的循环依赖，以及发券调用中的耦合和重复。画修改后的职责关系。</p><p>赠券编排把“查资格”与“发券”通过两个接口配合，避免用户包和优惠券包互相依赖。<code>addCoupon(user, user.getType())</code> 既传完整对象又传内部控制参数，可改为以用户资格策略返回应发券项，再用用户域的一次 <code>grantCoupons()</code> 维护状态与约束。</p></article><article aria-labelledby="topic-software-2022-q7-title" class="book-problem" data-topic-problem="software-2022-q7" id="topic-software-2022-q7"><h3 id="topic-software-2022-q7-title">2022 年 · 第 7 题　接口隔离与支付方式</h3><p>原图让水、电、餐实现同一宽支付接口，说明设计问题；添加不同支付渠道时选择适合模式。</p><p>原图让水、电、餐三类 Transaction 都实现包含三类缴费操作的 Payment 接口，一个业务类被迫暴露无关操作，违反接口隔离。可按业务拆成窄接口，或统一共同的 <code>pay(PaymentRequest)</code> 契约并将费用类型留在业务侧。第二问把微信、支付宝放在支付策略的不同实现中，交易对象依赖协议而不依赖具体通道。</p></article><article aria-labelledby="topic-software-2020-q5-title" class="book-problem" data-topic-problem="software-2020-q5" id="topic-software-2020-q5"><h3 id="topic-software-2020-q5-title">2020 年 · 第 5 题　订货规则变更</h3><p>比较修改区间阈值与新增按活动规模计算备货量。画规则、上下文和对象顺序。</p><p>改变天数和销量属于配置或参数变更，新增活动公式属于扩展新的算法。设 <code>StockRule.quantity(Context)</code>，区间规则读取阈值表，活动规则计算 <code>活动备货量×规模基数+基础备货量</code>。顺序为排程服务取上下文→策略计算→创建并保存询价单。</p></article><article aria-labelledby="topic-software-2020-q6-title" class="book-problem" data-topic-problem="software-2020-q6" id="topic-software-2020-q6"><h3 id="topic-software-2020-q6-title">2020 年 · 第 6 题　校验方法的耦合</h3><p>读用完整日期校验月份及按类型标志转发的代码，分别说明耦合类型和去除方法。</p><p>完整日期交给只判断月份的方法是印记耦合；传入 <code>STRING/DATE</code> 供统一校验函数切换处理路径是控制耦合。改为 <code>validName</code> 与 <code>validMonth</code>。</p></article><article aria-labelledby="topic-software-2020-q7-title" class="book-problem" data-topic-problem="software-2020-q7" id="topic-software-2020-q7"><h3 id="topic-software-2020-q7-title">2020 年 · 第 7 题　DAO 与数据库替换</h3><p>说明业务层如何适应更换数据库，画出 DAO 和工厂或装配点。</p><p>更换数据库时，以业务侧 DAO 接口隐藏具体 SQL。如果需要一组 DAO 同步切换，抽象工厂分别生产销售、采购、库存 DAO，由 MySQL 工厂或其他工厂统一装配。</p></article><article aria-labelledby="topic-software-2016-q5-title" class="book-problem" data-topic-problem="software-2016-q5" id="topic-software-2016-q5"><h3 id="topic-software-2016-q5-title">2016 年回忆 · 第 5 题　花呗成功后的积分更新</h3><p>画支付对象和积分对象的详细协作，说明何时确保支付成功后再变更余额或积分。</p><p>花呗支付后的积分顺序。界面调用支付服务，支付服务请求支付策略和记录保存；只有确认成功才驱动积分变更。图中单独标第三方失败与“成功但后续记录超时”的恢复边界。</p></article><article aria-labelledby="topic-software-2016-q6-title" class="book-problem" data-topic-problem="software-2016-q6" id="topic-software-2016-q6"><h3 id="topic-software-2016-q6-title">2016 年回忆 · 第 6 题　印记耦合</h3><p>解释方法接收复合对象但只读取其中一部分的耦合，以及怎样缩小数据契约。</p><p>印记耦合把整个复合对象交给只用几列的方法，按需参数或专用值对象降低结构依赖。见 <a href="#design">耦合对照</a>。</p></article><article aria-labelledby="topic-software-2016-q7-title" class="book-problem" data-topic-problem="software-2016-q7" id="topic-software-2016-q7"><h3 id="topic-software-2016-q7-title">2016 年回忆 · 第 7 题　等级积分策略</h3><p>不同会员等级按不同规则累计积分，要求便于新增等级，说明类图及变化点。</p><p>等级和积分规则用策略解耦，计算方法约定舍入与金额单位。新增等级的设计和验证见 <a href="#exams">2016 期末回忆</a>。</p></article><article aria-labelledby="topic-software-2014-q5-title" class="book-problem" data-topic-problem="software-2014-q5" id="topic-software-2014-q5"><h3 id="topic-software-2014-q5-title">2014 年 · 第 5 题　初始化例程的内聚性</h3><p>题中一个初始化过程同时设置财务报告、天气信息和计数器。判定其内聚类型，再给职责上的拆分办法。</p><p><code>init()</code> 同时建财务报告、天气信息和计数器，是时间内聚，任务因启动时机相同而并列。各自移到对应对象初始化，顶层启动流程只编排三项。</p></article><article aria-labelledby="topic-software-2014-q6-title" class="book-problem" data-topic-problem="software-2014-q6" id="topic-software-2014-q6"><h3 id="topic-software-2014-q6-title">2014 年 · 第 6 题　CD 推荐对象协作</h3><p>以系统顺序图及题给的分析类为起点，将查询和显示职责分配给对象。画详细顺序图并解释信息专家、控制、高内聚和低耦合。</p><p>CD 推荐职责分配。View 接收查询并展示列表，Control 接收系统事件协调，不持有推荐细则；有约束的查询对象持有条件，具备 CD 数据的目录提供匹配，推荐器组装推荐项。画 <code>顾客→View→Control→Catalog/Recommendation→View</code>，补无结果与显示。若按题给类图指定命名，在同一责任链中映射对象。</p></article><article aria-labelledby="topic-software-2014-q7-title" class="book-problem" data-topic-problem="software-2014-q7" id="topic-software-2014-q7"><h3 id="topic-software-2014-q7-title">2014 年 · 第 7 题　学生对象的 Observer</h3><p>Student 被修改时，两个视图分别显示编号加姓名、编号加生日。设计观察者注册、发布和刷新。</p><p>Observer。Student 是 Subject，保存监听者。修改三个字段的操作在整体更新后发布本次快照，Display1 读取 ID 与姓名，Display2 读取 ID 与生日，Display3 触发修改。先更新三个字段再通知一次，可避免观察者看到半更新状态。监听者注册、移除和保存引用的方向应画清。</p></article><article aria-labelledby="topic-software-2013b-q2-title" class="book-problem" data-topic-problem="software-2013b-q2" id="topic-software-2013b-q2"><h3 id="topic-software-2013b-q2-title">2013 B 卷 · 第 2 题　图书借阅者角色</h3><p>本科生、研究生、教师在借阅限量或可借书类上不同，教师遇到无库存可触发归还提醒。改进以角色常量切换的实现。</p><p>借阅角色。<code>Borrower</code> 保存已有借阅并发起借书，<code>BorrowPolicy</code> 提供限额与允许的书类。三种角色上限 5、10、20；本科生另受普通书限制。教师遇到无库存时发布归还提醒，由通知协作者处理。角色变化频繁时用可替换策略，稳定角色且需不同公开能力时再考虑继承。</p></article><article aria-labelledby="topic-software-2013b-q3-title" class="book-problem" data-topic-problem="software-2013b-q3" id="topic-software-2013b-q3"><h3 id="topic-software-2013b-q3-title">2013 B 卷 · 第 3 题　销售明细小计</h3><p>Sales 先查商品价格，再查销售项购买数量后计算小计。画原顺序，再按职责和内聚改进。</p><p>小计。原 <code>Sales</code> 分别问 Commodity 单价、SalesLineItem 数量后相乘。改为 <code>View→Sales→SalesLineItem.subtotal()</code>，由持有数量与成交价格的明细计算，或从商品取价且立刻记录成交价。例 3 件成交单价 8 元，小计 24；目录价格后来改成 9 元，已有销售小计仍为 24。</p></article><article aria-labelledby="topic-software-2013b-q4-title" class="book-problem" data-topic-problem="software-2013b-q4" id="topic-software-2013b-q4"><h3 id="topic-software-2013b-q4-title">2013 B 卷 · 第 4 题　矩形与正方形</h3><p>在已有独立长宽 setter 的 Rectangle 契约下判断 Square 能否直接继承，必要时构造调用反例。</p><p>可变矩形的两个尺寸能独立更改。正方形若重写一个 setter 同时改另一维，调用方可用 <code>setWidth(3)</code> 后读 height 构造反例。以两个独立类实现只读面积接口可保留共同能力，避开不兼容的变更契约。</p></article><article aria-labelledby="topic-software-2013b-q5-title" class="book-problem" data-topic-problem="software-2013b-q5" id="topic-software-2013b-q5"><h3 id="topic-software-2013b-q5-title">2013 B 卷 · 第 5 题　前 50 名平均绩点</h3><p>分析方法直接接收 ArrayList 并排序后取前 50 项的耦合，给出接口、排序与人数规则的改法。</p><p>前 50 名平均分。卷上有“内容耦合”的标注。应区分被调方法直接依赖具体 ArrayList 和调用公开 API 两种情况，后者本身不足以证明篡改内部实现。面向 <code>Collection&lt;Student&gt;</code> 或由上层投影出分数，复制后排序，使用浮点累计。少于 50 人的策略须声明为报错或按实际有效人数，空集合不可直接除。</p></article><article aria-labelledby="topic-software-2013a-q2-title" class="book-problem" data-topic-problem="software-2013a-q2" id="topic-software-2013a-q2"><h3 id="topic-software-2013a-q2-title">2013 A 卷 · 第 2 题　跨平台应用介绍</h3><p>比较分别生成 iOS 和 Android 描述的重复代码。指出设计问题，并按不同的商店和展示格式重构。</p><p>跨商店应用介绍。iOS 和 Android 两个方法都列出应用名、新功能和评分，唯商店字样与平台呈现不同。先提取共享的遍历与评分组织，再用 <code>DescriptionFormatter</code> 接口传入平台格式；也可按给定骨架采用模板方法。选择标准是变化是否只在固定算法的几个步骤，或要运行时更换整套格式。</p></article><article aria-labelledby="topic-software-2013a-q3-title" class="book-problem" data-topic-problem="software-2013a-q3" id="topic-software-2013a-q3"><h3 id="topic-software-2013a-q3-title">2013 A 卷 · 第 3 题　电影租赁积分</h3><p>新发行电影借期超过一天得两分，其他得一分。读客户对象获取租期和电影价格类型的代码，画原顺序、改写并画修改后的协作。</p><p>电影积分。原顺序是客户对象读取 Rental、Movie、影片价格类型、租期，客户自行判断。修正后 <code>Customer→Rental.points()→Movie.isNewRelease()</code>。Rental 持有租期和电影引用，客户不再依赖内部价格编码。新片两天得 2 分，新片一天和旧片两天各得 1。</p></article><article aria-labelledby="topic-software-2013a-q4-title" class="book-problem" data-topic-problem="software-2013a-q4" id="topic-software-2013a-q4"><h3 id="topic-software-2013a-q4-title">2013 A 卷 · 第 4 题　栈和员工能否继承</h3><p>分别判断栈继承 Vector 与 Employee 继承 Person。说明何时违反公开契约，以及相应重构。</p><p>栈用 Vector 继承会公开任意插入、删除，破坏 LIFO 契约，改为组合 <code>Deque</code>。Employee→Person 只有当员工满足 Person 的全部公开契约时才合理；若员工只是会变化的角色，用 Person 与 Employment 的关联表达。</p></article><article aria-labelledby="topic-software-2013a-q5-title" class="book-problem" data-topic-problem="software-2013a-q5" id="topic-software-2013a-q5"><h3 id="topic-software-2013a-q5-title">2013 A 卷 · 第 5 题　日期校验的耦合</h3><p>比较传完整日期只检查月份，以及统一校验器通过类型标志分支，这两种方式产生什么耦合。</p><p>检查完整 date 却只用月份，是印记耦合，传 month 即可。后续把字符串、月份检查合并到 <code>valid(value, type)</code>，type 控制被调方法内部路径，属于控制耦合。用各自命名清楚的方法，或让调用端依赖独立验证器。</p></article><article aria-labelledby="topic-software-2012-q4-title" class="book-problem" data-topic-problem="software-2012-q4" id="topic-software-2012-q4"><h3 id="topic-software-2012-q4-title">2012 年 · 第 4 题　集中式销售对象协作</h3><p>在单一模块、用文件存储销售数据、采用集中控制的约束下，给出详细设计类图或顺序图。</p><p>限定同一模块、文件存储、集中控制时，<code>SalesView</code> 发送扫码、结束录入、收款事件给 <code>SalesController</code>，Controller 调用 <code>ProductLookup</code>、Sale、<code>SalesFileStore</code> 和打印接口。集中在控制点编排，不要求把界面、业务对象和文件格式塞进同一类。先画输入输出，再放置职责，最终画 <code>loop</code> 扫码和 <code>alt</code> 取消、支付完成两条路径。</p></article><article aria-labelledby="topic-software-2012-q5-title" class="book-problem" data-topic-problem="software-2012-q5" id="topic-software-2012-q5"><h3 id="topic-software-2012-q5-title">2012 年 · 第 5 题　销售额统计的信息隐藏</h3><p>界面用按钮取前一万笔销售总额，逻辑层循环读取数据层。说明三层各自应隐藏的细节，以及数据层接口泄露了什么。</p><p>View 隐藏控件表示，Logic 隐藏求和规则，Data 隐藏 <code>Sales.txt</code>、记录格式、读取方式。数据接口命名中泄露 <code>FromFile</code> 会使上层依赖表示，改为 <code>totalForSale(id)</code>。</p></article><article aria-labelledby="topic-software-2012-q6-title" class="book-problem" data-topic-problem="software-2012-q6" id="topic-software-2012-q6"><h3 id="topic-software-2012-q6-title">2012 年 · 第 6 题　从文件存储迁移到数据库</h3><p>解释逻辑层直接依赖文件实现时违反的设计原则，写出能更换数据来源的接口关系。</p><p>业务依赖 <code>SalesRepository</code> 抽象，文本和数据库分别实现，交给组装处注入。增加 SQL 实现后，用同一仓储契约测试校验缺失记录、金额范围及错误语义。</p></article><article aria-labelledby="topic-software-2012-q7-title" class="book-problem" data-topic-problem="software-2012-q7" id="topic-software-2012-q7"><h3 id="topic-software-2012-q7-title">2012 年 · 第 7 题　单例的数据访问对象</h3><p>题设希望数据访问对象只有一个实例，说明可用模式并给出实例创建与访问方式。</p><p>单例可用私有构造配合 <code>private static final</code> 实例，静态方法返回它；枚举常量也能表达同一类加载器中的唯一实例。进程内对象唯一仍需保证并发文件操作安全。同一资源若可被多个进程访问，不能依赖 JVM 单例。</p></article></section><section id="software-topic-5"><h3>构造</h3><article aria-labelledby="topic-software-2025-q8-title" class="book-problem" data-topic-problem="software-2025-q8" id="topic-software-2025-q8"><h3 id="topic-software-2025-q8-title">2025 年回忆 · 题点 8　布尔条件重构</h3><p>回忆题要求改写复杂布尔条件，具体表达式未保留。</p><p>先确认运算优先级、求值顺序、重复条件和检查中的副作用。可保留短路并用守卫子句降低缩进，再把纯业务判断提取为有意义的方法。验证权限失败、首条件为真、末条件不同结果的路径。 <a href="#se-flow-refactor">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q8-title" class="book-problem" data-topic-problem="software-2022-q8" id="topic-software-2022-q8"><h3 id="topic-software-2022-q8-title">2022 年 · 第 8 题　Servlet 参数与业务处理</h3><p>分析题给 doPost 的命名、未使用变量、布尔条件、响应处理和职责，再说明可怎样重构。</p><p>构造题的 Servlet 集中读取输入、校验、调用 DAO 和写响应。可先分离参数缺失检查、业务判断和响应映射，删去未使用的 flag，避免重复输出失败。两个互相包含的字符串在非空且按同一字符规则比较时实际是相等，按业务契约命名并化简。保留异常路径并用测试验证重构前后行为。</p></article><article aria-labelledby="topic-software-2020-q8-title" class="book-problem" data-topic-problem="software-2020-q8" id="topic-software-2020-q8"><h3 id="topic-software-2020-q8-title">2020 年 · 第 8 题　订货构造和参数边界</h3><p>评价拼凑的 if 代码，对命名、控制流、未规定区间和上界语义给出改进。</p><p>原订货代码命名不清、默认 0 缺少语义、把“以内”编成排除上限。用有序配置和首条匹配确定区间，将没有定义的区间显式标为待澄清或错误，不补造业务规则。</p></article><article aria-labelledby="topic-software-2016-q8-title" class="book-problem" data-topic-problem="software-2016-q8" id="topic-software-2016-q8"><h3 id="topic-software-2016-q8-title">2016 年回忆 · 第 8 题　重复分支改成表驱动</h3><p>用稳定映射表达大段同型 if–else，并明确未知键行为。</p><p>表驱动以等级到倍率或处理器的映射替代长链判断，并处理未知键。见 <a href="#construction">表驱动</a>。</p></article><article aria-labelledby="topic-software-2013b-q9-title" class="book-problem" data-topic-problem="software-2013b-q9" id="topic-software-2013b-q9"><h3 id="topic-software-2013b-q9-title">2013 B 卷 · 第 9 题　月份天数的表驱动</h3><p>不考虑闰年，重写月份判断长链，并说明如何处理 0、13 等无效月份。</p><p>非闰年月天数可用 <code>[31,28,31,30,31,30,31,31,30,31,30,31]</code>，校验 1≤month≤12 后取下标 <code>month−1</code>。覆盖 1、2、4、12 以及非法 0、13。有了闰年要求才能引入年份与世纪规则。</p></article><article aria-labelledby="topic-software-2013a-q9-title" class="book-problem" data-topic-problem="software-2013a-q9" id="topic-software-2013a-q9"><h3 id="topic-software-2013a-q9-title">2013 A 卷 · 第 9 题　累进税改写</h3><p>原过程以多次分支和跳转计算税额。前四档各宽 10000、税率依次为 10%、12%、15%、18%，剩余按 20%。改写并保持分档语义。</p><p>累进税代码重构。前四段各至多纳入 10,000，税率依次 10%、12%、15%、18%，剩余 20%。收入 30,000 的税为 1000+1200+1500=3700，40,000 为 5500，45,000 为 6500。用有序区间表累加，明确拒绝负收入和舍入规则即可去除 <code>goto</code>。</p><pre class="plain-code"><code>tax = 0
+remaining = income
+for rate in [0.10, 0.12, 0.15, 0.18]:
+    portion = min(remaining, 10000)
+    tax += portion * rate
+    remaining -= portion
+tax += remaining * 0.20</code></pre></article></section><section id="software-topic-6"><h3>测试</h3><article aria-labelledby="topic-software-2025-q9-title" class="book-problem" data-topic-problem="software-2025-q9" id="topic-software-2025-q9"><h3 id="topic-software-2025-q9-title">2025 年回忆 · 题点 9　圈复杂度和分支覆盖</h3><p>回忆考黑盒/白盒中的代码覆盖，原代码未保留。</p><p>先按题给计算口径画控制流，短路表达式决定实际是否求值。覆盖用例同时写输入、走过的边与实际副作用。若需要手算练习，使用讲义明确标为自编的 A、B、C 分支例。 <a href="#se-flow-coverage">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q10-title" class="book-problem" data-topic-problem="software-2022-q10" id="topic-software-2022-q10"><h3 id="topic-software-2022-q10-title">2022 年 · 第 10 题　短路与圈复杂度</h3><p>画包含外层复合 AND 与内层判断的控制流，计算圈复杂度并给出覆盖方案。</p><p>四个基本条件构成短路 AND，外层内还有一个内层判定。按短路控制流，5 个二元判断给 V(G)=6。令外层逐一首次为假覆盖四条拒绝路径，另令全真使内层判定达到；对完整的内层条件覆盖须用账号状态或测试替身让结果各取一次。详见 <a href="#exams">2022 覆盖推演</a>。</p></article><article aria-labelledby="topic-software-2020-q10-title" class="book-problem" data-topic-problem="software-2020-q10" id="topic-software-2020-q10"><h3 id="topic-software-2020-q10-title">2020 年 · 第 10 题　交货日期的边界值</h3><p>根据题给区间给测试输入与备货天数，并说明互相重叠或缺项的规格。</p><p>按“包含上界，短区间优先”作一组边界测试：3→7，4→15，7→15，8→20，10→20，11→30，15→30；16–19 的预期缺定义。20 是否纳入随后区间以“以上”的明确约定为准。批注版保留人工推演，原题缺项不能当成确定答案。</p></article><article aria-labelledby="topic-software-2016-q9-title" class="book-problem" data-topic-problem="software-2016-q9" id="topic-software-2016-q9"><h3 id="topic-software-2016-q9-title">2016 年回忆 · 第 9 题　更改密码的黑盒测试</h3><p>按已知的输入规范和连续失败规则划分用例，写输入、预期结果和失败后的状态。</p><p>黑盒测试更改密码，用符合输入规范、旧凭据不匹配、无效新值、达到失败次数四类，逐一查返回和状态。连续失败用例需要先说明账户锁定的明确业务规则和初始失败次数。</p></article><article aria-labelledby="topic-software-2014-q3-title" class="book-problem" data-topic-problem="software-2014-q3" id="topic-software-2014-q3"><h3 id="topic-software-2014-q3-title">2014 年 · 第 3 题　课程实验中的质量保障</h3><p>结合一次实现说明需求评审、设计复核、测试和缺陷修复怎样配合。</p><p>质量保障结合实验。需求评审发现冲突，设计与代码评审核对边界，自动测试检验正常和失败，集成后的缺陷分流、复测和基线控制形成闭环。可以报告“哪个问题由哪种活动发现并由哪条回归验证”。</p></article><article aria-labelledby="topic-software-2014-q9-title" class="book-problem" data-topic-problem="software-2014-q9" id="topic-software-2014-q9"><h3 id="topic-software-2014-q9-title">2014 年 · 第 9 题　黑盒白盒及路径覆盖</h3><p>比较两类方法，在一段分支包含嵌套和顺序组合的程序上选择覆盖标准并指出局限。</p><p>黑盒从规格构造预期值，白盒按结构选取路径，各能发现对方遗漏的一部分缺陷。题设要求高度正确且含嵌套与顺序分支，若路径数有限可选路径覆盖，并说明不可行路径。存在循环或路径组合爆炸时补基路径、重要条件组合和黑盒断言，不能把高覆盖当成正确性的证明。</p></article><article aria-labelledby="topic-software-2013b-q7-title" class="book-problem" data-topic-problem="software-2013b-q7" id="topic-software-2013b-q7"><h3 id="topic-software-2013b-q7-title">2013 B 卷 · 第 7 题　有理数的黑盒测试</h3><p>为加法和除法设计输入输出，涵盖约分、负号、零和不可除的输入。</p><p>有理数等价类。<code>1/2 + 1/3 = 5/6</code>、<code>1/4 + (−1/4) = 0/1</code>、<code>2/3 ÷ (−4/5) = −5/6</code>，除以 0 的有理数应按契约拒绝。分别测约分、负号位置、零以及运算是否改变原值，不能从内部实现倒推所有预期。</p></article><article aria-labelledby="topic-software-2013a-q7-title" class="book-problem" data-topic-problem="software-2013a-q7" id="topic-software-2013a-q7"><h3 id="topic-software-2013a-q7-title">2013 A 卷 · 第 7 题　栈的黑盒测试</h3><p>覆盖压入、弹出、大小、空栈等功能。给出正常、边界与非法操作的预期，并说明测试思路。</p><p>栈的黑盒测试。初始 size=0 且 empty，压 a 后 size=1，压 b 后依次弹 b、a，再次为空。空栈 pop 的行为依契约断言，例如抛异常。再测重复元素、实例隔离和题目若规定的容量边界。断言先后顺序及状态，避免只检查“没有异常”。</p></article><article aria-labelledby="topic-software-2012-q8-title" class="book-problem" data-topic-problem="software-2012-q8" id="topic-software-2012-q8"><h3 id="topic-software-2012-q8-title">2012 年 · 第 8 题　防御式加法与驱动测试</h3><p>给定 a∈[−1,22767]、b∈[−100,12767]，写输入检查和主程序测试，区分有效和刚越界的输入。</p><p>防御式 <code>add(a,b)</code> 拒绝越界后才返回和。有效范围是 <code>a∈[−1,22767]</code>、<code>b∈[−100,12767]</code>。测试最小和 −101、最大和 35534，以及四个刚越界值。旧卷题要求写 main，可在 main 中用失败时抛错的断言，不依赖默认可能关闭的 Java <code>assert</code>。</p></article></section><section id="software-topic-7"><h3>交互</h3><article aria-labelledby="topic-software-2025-q10-title" class="book-problem" data-topic-problem="software-2025-q10" id="topic-software-2025-q10"><h3 id="topic-software-2025-q10-title">2025 年回忆 · 题点 10　排课界面的人机交互</h3><p>回忆要求结合给定界面说原则，截图未保留。</p><p>按“控件、原则、对用户的影响”写。以自编排课流程为例，提交中显示反馈并防连击，冲突指出教室和占用的教学班，修改时保留原表单，成功后更新课表，令用户不靠记忆找回同一条记录。 <a href="#se-flow-ui">对应讲解</a></p></article><article aria-labelledby="topic-software-2022-q9-title" class="book-problem" data-topic-problem="software-2022-q9" id="topic-software-2022-q9"><h3 id="topic-software-2022-q9-title">2022 年 · 第 9 题　校园卡截图分析</h3><p>按图解释余额、充值额度、反馈和错误恢复等操作，给出可观察的改进。</p><p>校园卡截图可见余额、预设充值金额和成功反馈。分别分析状态可见、减少手工输入与操作反馈，再考虑无效额度预防、失败恢复或状态同步。</p></article><article aria-labelledby="topic-software-2020-q9-title" class="book-problem" data-topic-problem="software-2020-q9" id="topic-software-2020-q9"><h3 id="topic-software-2020-q9-title">2020 年 · 第 9 题　采购单界面点评</h3><p>按给出的进销存截图解释至少三个界面原则，结合具体的状态和常用操作。</p><p>采购单截图的状态流程突出当前阶段，体现状态可见。页面的一组主要操作可集中找到，降低搜索成本。单据编号、日期和金额靠相关信息分组呈现，便于浏览。上一条、下一条等相邻单据导航应保持统一反馈，避免误以为跳转是在编辑当前记录。</p></article><article aria-labelledby="topic-software-2016-q10-title" class="book-problem" data-topic-problem="software-2016-q10" id="topic-software-2016-q10"><h3 id="topic-software-2016-q10-title">2016 年回忆 · 第 10 题　语言和字号交互</h3><p>分析语言选择与字号预览的界面，说明如何减少误选并及时反馈。</p><p>语种选择用语言自称便于识别，字号切换配预览体现即时反馈。参考答案中的情境说明用于分析，可复用“控件—原则—影响”的答法。</p></article><article aria-labelledby="topic-software-2014-q8-title" class="book-problem" data-topic-problem="software-2014-q8" id="topic-software-2014-q8"><h3 id="topic-software-2014-q8-title">2014 年 · 第 8 题　打印与 Office 截图</h3><p>按图说明打印设置和 Office 功能区体现或违反了哪些人机交互原则。</p><p>打印对话框把全部、当前页和指定页范围做成互斥选择，防止同时选中冲突规则。逐份打印用纸页图示帮助识别顺序；图示仍可配上更直接的结果预览。Office 截图将剪贴板和字体分组，字体、字号和加粗等状态可直接看到，减少用户在菜单间搜索和记忆的负担。</p></article><article aria-labelledby="topic-software-2013b-q8-title" class="book-problem" data-topic-problem="software-2013b-q8" id="topic-software-2013b-q8"><h3 id="topic-software-2013b-q8-title">2013 B 卷 · 第 8 题　浏览器的易用性</h3><p>以一款常用浏览器为例举三个实际操作，说明所体现的设计原则。</p><p>浏览器人机交互。地址栏显示输入与加载状态体现反馈，前进后退和恢复关闭标签体现可恢复性，共同位置的导航控件体现一致性。答题应选自己确实能描述的一款浏览器，并给出具体操作。</p></article><article aria-labelledby="topic-software-2013a-q8-title" class="book-problem" data-topic-problem="software-2013a-q8" id="topic-software-2013a-q8"><h3 id="topic-software-2013a-q8-title">2013 A 卷 · 第 8 题　Eclipse 界面分析</h3><p>用至少三个可观察的操作或控件说明 Eclipse 的人机交互优点和对应原则。</p><p>Eclipse 人机交互。从可验证行为论证三点，例如菜单与快捷键的一致呈现、定位错误时的编辑器标记与问题列表反馈、重构预览或撤销保护。分别指出控件、给任务减少的认知负担，以及该机制的限制。</p></article></section></section></section></main>
+<script defer="" src="../reading-nav.js"></script></body>
+</html>
